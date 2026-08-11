@@ -377,7 +377,7 @@ export function Home() {
       />
 
       {/* ── 1. HERO ── */}
-      <section className="relative w-full min-h-[90vh] flex items-center pt-20 pb-28 px-6 overflow-hidden">
+      <section className="relative w-full pt-32 pb-24 px-6 overflow-hidden">
         <div className="absolute inset-0 blueprint-grid pointer-events-none" />
         <div className="max-w-5xl mx-auto relative z-10">
           <motion.div
