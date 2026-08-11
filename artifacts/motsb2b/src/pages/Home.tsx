@@ -497,7 +497,7 @@ export function Home() {
       </section>
 
       {/* ── 3. TARGET AUDIENCE ── */}
-      <section className="py-24 md:py-32 px-6 bg-background">
+      <section className="py-16 md:py-24 px-6 bg-background">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -529,7 +529,7 @@ export function Home() {
       </section>
 
       {/* ── 4. PROBLEM ── */}
-      <section className="py-24 md:py-32 px-6 bg-card border-y border-border">
+      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -564,7 +564,7 @@ export function Home() {
       </section>
 
       {/* ── 5. FEATURES / SERVICES ── */}
-      <section className="py-24 md:py-32 px-6 bg-background">
+      <section className="py-16 md:py-24 px-6 bg-background">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -599,7 +599,7 @@ export function Home() {
       </section>
 
       {/* ── 6. ABM ── */}
-      <section className="py-24 md:py-32 px-6 bg-card border-y border-border">
+      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -635,7 +635,7 @@ export function Home() {
       </section>
 
       {/* ── 7. HOW IT WORKS ── */}
-      <section className="py-24 md:py-32 px-6 bg-background">
+      <section className="py-16 md:py-24 px-6 bg-background">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -668,7 +668,7 @@ export function Home() {
       </section>
 
       {/* ── 8. TEAM OVERVIEW ── */}
-      <section className="py-24 md:py-32 px-6 bg-card border-y border-border">
+      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -703,7 +703,7 @@ export function Home() {
       </section>
 
       {/* ── 9. WHY US ── */}
-      <section className="py-24 md:py-32 px-6 bg-background">
+      <section className="py-16 md:py-24 px-6 bg-background">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -748,7 +748,7 @@ export function Home() {
       </section>
 
       {/* ── 10. TEAM DETAIL ── */}
-      <section className="py-24 md:py-32 px-6 bg-card border-y border-border">
+      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -792,7 +792,7 @@ export function Home() {
       </section>
 
       {/* ── 11. CLIENT OUTCOMES ── */}
-      <section className="py-24 md:py-32 px-6 bg-background">
+      <section className="py-16 md:py-24 px-6 bg-background">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -839,7 +839,7 @@ export function Home() {
       </section>
 
       {/* ── 12. CASE STUDIES ── */}
-      <section className="py-24 md:py-32 px-6 bg-card border-y border-border">
+      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -885,7 +885,7 @@ export function Home() {
       </section>
 
       {/* ── 13. BLOG PREVIEW ── */}
-      <section className="py-24 md:py-32 px-6 bg-background">
+      <section className="py-16 md:py-24 px-6 bg-background">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -939,7 +939,7 @@ export function Home() {
       </section>
 
       {/* ── 14. CONTACT WIDGET ── */}
-      <section className="pt-24 md:pt-32 pb-16 md:pb-20 px-6 bg-card border-t border-border">
+      <section className="pt-16 md:pt-20 pb-12 md:pb-16 px-6 bg-card border-t border-border">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
             {/* Left */}
