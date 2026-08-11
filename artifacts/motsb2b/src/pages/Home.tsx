@@ -377,31 +377,51 @@ export function Home() {
       />
 
       {/* ── 1. HERO ── */}
-      <section className="relative w-full pt-32 pb-24 px-6 overflow-hidden">
-        <div className="absolute inset-0 blueprint-grid pointer-events-none" />
-        <div className="max-w-5xl mx-auto relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="text-eyebrow mb-6 block">B2B GROWTH & SALES EXECUTION</span>
-            <h1 className="heading-1 mb-8 max-w-[820px]">
-              Many businesses have potential.{" "}
-              <span className="text-primary">Few build predictable growth.</span>
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-12 max-w-[620px]">
-              MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contact" className="btn-primary">
-                Get Your B2B Growth Plan
-              </Link>
-              <Link href="/contact?source=strategy" className="btn-secondary">
-                Book a Strategy Call →
-              </Link>
-            </div>
-          </motion.div>
+      <section className="relative w-full min-h-[88vh] flex items-center overflow-hidden">
+        {/* Full-bleed background image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: "url('/images/hero-poster.webp')" }}
+          aria-hidden="true"
+        />
+        {/* Dark gradient scrim — dense on left where text sits, opens to the right */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/82 via-black/55 to-black/18" aria-hidden="true" />
+        {/* Subtle bottom fade into page background */}
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" aria-hidden="true" />
+
+        {/* Content */}
+        <div className="relative z-10 w-full px-6 pt-20 pb-24">
+          <div className="max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-7 block">
+                B2B GROWTH &amp; SALES EXECUTION
+              </span>
+              <h1 className="font-sans font-bold text-[clamp(2.6rem,5.5vw,4.5rem)] leading-[1.05] tracking-tight text-white mb-8 max-w-[780px]">
+                Many businesses have potential.{" "}
+                <span style={{ background: "linear-gradient(135deg,#f0642e,#d90a2c)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                  Few build predictable growth.
+                </span>
+              </h1>
+              <p className="text-lg md:text-xl text-white/72 leading-relaxed mb-12 max-w-[580px]">
+                MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link href="/contact" className="btn-primary">
+                  Get Your B2B Growth Plan
+                </Link>
+                <Link
+                  href="/contact?source=strategy"
+                  className="inline-flex items-center justify-center px-6 py-3 rounded-[6px] font-medium text-white border border-white/40 hover:bg-white/10 hover:border-white/70 transition-colors"
+                >
+                  Book a Strategy Call →
+                </Link>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
