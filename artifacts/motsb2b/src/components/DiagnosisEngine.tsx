@@ -187,8 +187,8 @@ export function DiagnosisEngine() {
                       onClick={() => handleSelect(idx)}
                       className={`text-left p-5 rounded-lg border transition-all duration-200 flex items-center justify-between group
                         ${isSelected
-                          ? 'border-primary bg-[rgba(212,98,42,0.10)]'
-                          : 'border-border bg-card hover:border-primary/60'
+                          ? 'border-primary bg-[rgba(212,98,42,0.10)] shadow-[0_4px_12px_rgba(205,62,45,0.12)]'
+                          : 'border-border bg-card shadow-[0_1px_4px_rgba(0,0,0,0.04)] hover:border-primary/60 hover:shadow-[0_6px_16px_rgba(0,0,0,0.08)]'
                         }`}
                     >
                       <span className="font-medium text-base pr-4">{option}</span>
@@ -210,7 +210,7 @@ export function DiagnosisEngine() {
               transition={{ duration: 0.35 }}
               className="absolute inset-0"
             >
-              <div className="bg-card border border-border rounded-xl p-8 md:p-10 border-l-2 border-l-primary">
+              <div className="bg-card border border-border rounded-xl p-8 md:p-10 border-l-2 border-l-primary shadow-[0_4px_16px_rgba(0,0,0,0.08),0_2px_6px_rgba(0,0,0,0.05)]">
                 <span className="text-eyebrow mb-3 block">Primary Bottleneck Identified</span>
                 <h3 className="text-2xl md:text-3xl font-medium mb-6 text-primary">{result.bottleneck}</h3>
                 <p className="body-text text-foreground leading-relaxed mb-8">

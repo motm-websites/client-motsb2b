@@ -423,7 +423,7 @@ export function Work() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.4, delay: (idx % 2) * 0.06 }}
-                className="p-6 rounded-xl border border-border bg-background flex flex-col gap-3"
+                className="p-6 rounded-xl border border-border bg-background flex flex-col gap-3 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/35 hover:shadow-[0_10px_24px_rgba(0,0,0,0.09),0_3px_7px_rgba(0,0,0,0.05)] transition-[border-color,box-shadow]"
               >
                 <div className="flex items-center gap-3">
                   <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }} />
