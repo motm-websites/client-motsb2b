@@ -3,6 +3,21 @@ import { Link } from "wouter";
 import { DiagnosisEngine } from "@/components/DiagnosisEngine";
 import { ScrollTimeline } from "@/components/ScrollTimeline";
 
+const painPoints = [
+  "No consistent B2B lead generation system — dependent on referrals or personal relationships.",
+  "Opportunities lost due to weak or absent follow-up discipline.",
+  "Wrong targeting — reaching the wrong companies, industries or contacts.",
+  "Poor visibility into pipeline stages, opportunity value and next actions.",
+  "No structured sales approach or process documentation.",
+  "Limited access to decision-makers — procurement heads, plant heads, C-suite, engineering leaders.",
+  "Founder or owner spending 4+ hours per day on sales firefighting.",
+  "Person-dependent selling that cannot scale.",
+  "Long industrial buying cycles (6–18 months) without a system to manage them.",
+  "Fragmented or inconsistent outbound activity.",
+  "Export businesses unable to identify qualified importers or key international stakeholders.",
+  "Low repeat business and unpredictable revenue forecasting.",
+];
+
 export function Home() {
   const fadeInUp = {
     hidden: { opacity: 0, y: 20 },
@@ -10,13 +25,15 @@ export function Home() {
   };
 
   const sectors = [
-    "B2B MANUFACTURING",
-    "ENGINEERING",
-    "INDUSTRIAL",
-    "OEM & TIER-1 SUPPLIERS",
-    "AUTOMATION & MACHINERY",
-    "TECHNOLOGY (B2B)",
-    "PROFESSIONAL SERVICES"
+    "EPC & ENVIRONMENTAL SERVICES",
+    "PRECISION MANUFACTURING",
+    "INDUSTRIAL AUTOMATION",
+    "INDUSTRIAL BELT & EXPORT",
+    "STEEL & ALLOY TRADING",
+    "ENGINEERING PRODUCTS",
+    "MACHINERY",
+    "B2B TECHNOLOGY",
+    "B2B PROFESSIONAL SERVICES",
   ];
 
   const services = [
@@ -31,7 +48,7 @@ export function Home() {
     {
       title: "Sales Outsourcing",
       desc: "End-to-end sales execution as an extension of your internal team — prospecting, outreach, follow-up, qualification, and pipeline management.",
-    }
+    },
   ];
 
   return (
@@ -62,13 +79,22 @@ export function Home() {
               From market research and account targeting to decision-maker outreach, follow-up, qualification, and pipeline management — MOTSB2B combines strategy with execution so growth does not depend on referrals, founders, or inconsistent sales activity.
             </motion.p>
 
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
+            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 mb-16">
               <Link href="/contact" className="btn-primary">
-                Start a Conversation
+                Get Your B2B Growth Plan
               </Link>
               <Link href="/services" className="btn-secondary">
                 See our services →
               </Link>
+            </motion.div>
+
+            {/* Portfolio-level proof points */}
+            <motion.div variants={fadeInUp} className="flex flex-wrap justify-center gap-x-10 gap-y-4 text-sm text-muted-foreground">
+              <span><span className="font-mono tabular-nums text-foreground font-medium">140+</span> businesses supported</span>
+              <span className="hidden sm:inline text-border">·</span>
+              <span><span className="font-mono tabular-nums text-foreground font-medium">100+</span> team members</span>
+              <span className="hidden sm:inline text-border">·</span>
+              <span>Omnichannel: calling, email, LinkedIn, WhatsApp &amp; field visits</span>
             </motion.div>
           </motion.div>
         </div>
@@ -83,7 +109,7 @@ export function Home() {
               ["Referral-dependent", "Market-driven"],
               ["Person-dependent", "System-driven"],
               ["Inconsistent", "Repeatable"],
-              ["Activity-focused", "Qualified-opportunity focused"]
+              ["Activity-focused", "Qualified-opportunity focused"],
             ].map(([from, to], idx) => (
               <span key={idx} className="flex items-center gap-2 whitespace-nowrap">
                 <span className="text-muted-foreground line-through">{from}</span>
@@ -114,13 +140,57 @@ export function Home() {
         </div>
       </section>
 
-      {/* Services Preview */}
+      {/* Pain Points */}
       <section className="w-full py-24 md:py-32 px-6 bg-background">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="mb-16"
+          >
+            <span className="text-eyebrow mb-4 block">CHALLENGES WE SOLVE</span>
+            <h2 className="heading-2 max-w-xl">If any of these sound familiar, we should talk.</h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+            {painPoints.map((point, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.4, delay: (idx % 2) * 0.06 }}
+                className="flex gap-4 items-start py-5 border-b border-border last:border-b-0 md:odd:pr-12 md:even:pl-12 md:even:border-l md:even:border-border"
+              >
+                <span className="text-primary shrink-0 font-mono text-xs mt-1">—</span>
+                <p className="text-foreground text-sm leading-relaxed">{point}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="mt-12"
+          >
+            <Link href="/contact" className="btn-primary">
+              Get Your B2B Growth Plan
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services Preview */}
+      <section className="w-full py-24 md:py-32 px-6 bg-card border-y border-border">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
             className="mb-16"
           >
@@ -134,7 +204,7 @@ export function Home() {
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
+                viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className="card-base p-8 flex flex-col h-full group"
               >
@@ -154,23 +224,23 @@ export function Home() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.4 }}
           >
             <Link href="/services" className="btn-secondary inline-flex">
-              View all services →
+              View all 10 services →
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* What makes MOTSB2B different */}
-      <section className="w-full py-24 md:py-32 px-6 bg-card border-y border-border">
+      {/* Differentiators */}
+      <section className="w-full py-24 md:py-32 px-6 bg-background">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
             className="mb-16"
           >
@@ -178,30 +248,38 @@ export function Home() {
             <h2 className="heading-2">Not a lead vendor. A growth-execution partner.</h2>
           </motion.div>
 
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-0">
             {[
               {
-                label: "PRECISION OVER VOLUME",
-                text: "Account fit, stakeholder relevance, qualification, and brand alignment matter more than raw lead counts. Long industrial buying cycles require months of consistent follow-up and multi-stakeholder engagement."
-              },
-              {
-                label: "INDUSTRIAL DOMAIN DEPTH",
-                text: "We understand industrial products, technical applications, and the distinct logic of manufacturing and engineering procurement — no generalist playbooks, no consumer-marketing thinking."
+                label: "DOMAIN DEPTH",
+                text: "Industrial and engineering domain understanding — not a generic digital agency. We know technical products, application-based selling, and how procurement works in manufacturing and engineering organisations.",
               },
               {
                 label: "STRATEGY + EXECUTION",
-                text: "We do not just advise on what to do. We build the ICP, run the outreach, manage the CRM, and report the pipeline — a fully executed growth system, not a slide deck."
-              }
+                text: "Research, targeting, outreach, follow-up, qualification, and pipeline management combined in one engagement. A cross-functional team — researchers, tele-sales, email marketers, LinkedIn specialists, campaign coordinators, supervisors — not a single freelancer.",
+              },
+              {
+                label: "PRECISION OVER VOLUME",
+                text: "Qualified opportunities, decision-maker access, and account fit prioritised over raw lead counts. Long industrial buying cycles require months of consistent, multi-stakeholder engagement — not a spray of cold messages.",
+              },
+              {
+                label: "TRANSPARENT ACCOUNTABILITY",
+                text: "Weekly dashboards, KPI accountability, and full pipeline visibility. We operate as an embedded extension of your sales team — not an external vendor sending a monthly report.",
+              },
+              {
+                label: "LONG-CYCLE CAPABILITY",
+                text: "Pipeline management designed for 6–18 month industrial sales cycles. We maintain seven or more touchpoints per prospect, manage multi-stakeholder engagement, and track every opportunity through every stage.",
+              },
             ].map((pillar, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="flex flex-col md:flex-row gap-6 md:gap-16 items-start border-b border-border pb-12 last:border-b-0 last:pb-0"
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: idx * 0.06 }}
+                className="flex flex-col md:flex-row gap-6 md:gap-16 items-start border-b border-border py-10 first:pt-0 last:border-b-0"
               >
-                <div className="w-56 shrink-0">
+                <div className="w-52 shrink-0">
                   <span className="text-eyebrow text-primary">{pillar.label}</span>
                 </div>
                 <p className="body-text text-foreground font-medium md:text-lg leading-relaxed">
@@ -214,17 +292,17 @@ export function Home() {
       </section>
 
       {/* Scroll Timeline */}
-      <section className="w-full bg-background border-b border-border">
+      <section className="w-full bg-card border-y border-border">
         <ScrollTimeline />
       </section>
 
       {/* CTA Section */}
-      <section className="w-full py-24 md:py-32 px-6 bg-card">
+      <section className="w-full py-24 md:py-32 px-6 bg-background">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
             <h2 className="heading-2 mb-6">Ready to build a real pipeline?</h2>
@@ -232,7 +310,7 @@ export function Home() {
               Tell us about your business. We will be direct about whether and how we can help — no pitch, no generic proposal.
             </p>
             <Link href="/contact" className="btn-primary">
-              Start a Conversation
+              Get Your B2B Growth Plan
             </Link>
           </motion.div>
         </div>

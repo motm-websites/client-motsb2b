@@ -12,7 +12,7 @@ export function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -52,8 +52,8 @@ export function Navbar() {
                 </Link>
               ))}
             </div>
-            <Link href="/contact" className="btn-primary !px-4 !py-2 !text-sm">
-              Start a Conversation
+            <Link href="/contact" className="btn-primary !px-4 !py-2 !text-sm whitespace-nowrap">
+              Get Your B2B Growth Plan
             </Link>
           </div>
 
@@ -105,9 +105,9 @@ export function Navbar() {
                 <Link
                   href="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="btn-primary w-full text-lg"
+                  className="btn-primary w-full text-base"
                 >
-                  Start a Conversation
+                  Get Your B2B Growth Plan
                 </Link>
               </div>
             </div>

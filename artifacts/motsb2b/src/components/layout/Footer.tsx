@@ -13,11 +13,28 @@ export function Footer() {
   return (
     <footer className="w-full bg-background border-t border-border pt-16 pb-8 px-6">
       <div className="max-w-7xl mx-auto flex flex-col gap-12">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
-          <Link href="/" className="flex items-baseline gap-[2px]">
-            <span className="font-sans font-semibold text-primary text-2xl tracking-tight">MOTS</span>
-            <span className="font-sans font-normal text-muted-foreground text-2xl tracking-tight">B2B</span>
-          </Link>
+        {/* Top row */}
+        <div className="flex flex-col md:flex-row justify-between items-start gap-10">
+          <div className="flex flex-col gap-4">
+            <Link href="/" className="flex items-baseline gap-[2px]">
+              <span className="font-sans font-semibold text-primary text-2xl tracking-tight">MOTS</span>
+              <span className="font-sans font-normal text-muted-foreground text-2xl tracking-tight">B2B</span>
+            </Link>
+            <p className="text-xs text-muted-foreground max-w-[260px] leading-relaxed">
+              B2B Growth &amp; Sales Execution for Indian engineering, manufacturing, and industrial businesses.
+            </p>
+            <p className="text-xs text-muted-foreground">
+              A specialist brand under{" "}
+              <a
+                href="https://motm.tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground hover:text-primary transition-colors"
+              >
+                MOTM Technologies
+              </a>
+            </p>
+          </div>
 
           <div className="flex flex-wrap gap-x-8 gap-y-4">
             {links.map((link) => (
@@ -31,23 +48,23 @@ export function Footer() {
             ))}
           </div>
 
-          <a
-            href="mailto:hello@motsb2b.com"
-            className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-          >
-            hello@motsb2b.com
-          </a>
+          <div className="flex flex-col gap-3 text-sm">
+            <div>
+              <p className="text-eyebrow mb-2">OFFICE</p>
+              <address className="not-italic text-muted-foreground text-xs leading-relaxed max-w-[240px]">
+                Beside Mahindra Showroom, First Floor<br />
+                Reality Warehousing Pvt Ltd<br />
+                Gat No.-1337/1, Pune-Nagar Road<br />
+                Wagholi, Pune – 412207
+              </address>
+            </div>
+          </div>
         </div>
 
+        {/* Bottom row */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs text-muted-foreground pt-8 border-t border-border/50">
-          <p>© {new Date().getFullYear()} MOTSB2B. All rights reserved.</p>
-          <div className="flex gap-4">
-            <span>Mumbai</span>
-            <span>·</span>
-            <span>Pune</span>
-            <span>·</span>
-            <span>Delhi NCR</span>
-          </div>
+          <p>© {new Date().getFullYear()} MOTSB2B · MOTM Technologies. All rights reserved.</p>
+          <p className="font-mono">Wagholi, Pune — India</p>
         </div>
       </div>
     </footer>

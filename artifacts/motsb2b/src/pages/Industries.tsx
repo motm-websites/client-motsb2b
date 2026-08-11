@@ -3,36 +3,40 @@ import { Link } from "wouter";
 
 const industries = [
   {
-    title: "B2B Manufacturing",
-    desc: "Product manufacturers selling to other businesses — components, assemblies, finished goods, and custom-engineered products across industrial supply chains."
+    title: "EPC & Environmental Services",
+    desc: "Engineering, procurement, and construction companies — including ETP and STP turnkey project providers — selling to industrial estates, process industries, and municipal bodies with complex, long-cycle procurement processes."
   },
   {
-    title: "Engineering",
-    desc: "Engineering firms, design houses, EPC contractors, and project-based businesses where technical credibility and long sales cycles define the commercial landscape."
+    title: "Precision Component Manufacturing & OEM Supply",
+    desc: "CNC machined components, forged and cast parts, and precision sub-assemblies supplied to OEMs, Tier-1 manufacturers, and export markets. Businesses competing on quality, tolerance, and technical specification."
   },
   {
-    title: "Industrial",
-    desc: "Industrial product and services companies operating in sectors where relationships, specification, and procurement processes govern purchasing decisions."
+    title: "Industrial Automation",
+    desc: "Systems integrators, PLC/SCADA vendors, automation solution providers, and enterprise-segment capital equipment companies where C-suite and engineering leadership are the primary buying decision-makers."
   },
   {
-    title: "OEM & Tier-1 Suppliers",
-    desc: "Original equipment manufacturers and Tier-1 supply-chain participants who need structured pipelines to enter new OEM relationships or grow within existing ones."
+    title: "Industrial Belt Manufacturing & Export",
+    desc: "Manufacturers and exporters of industrial belts, conveyor systems, and transmission products — including companies seeking to identify qualified importers, distributors, and OEM buyers in international markets."
   },
   {
-    title: "Automation & Machinery",
-    desc: "Automation integrators, machinery manufacturers, systems vendors, and capital equipment companies with technical sales cycles and multi-stakeholder procurement."
+    title: "Steel & Alloy Trading",
+    desc: "B2B steel and alloy traders supplying fabricators, manufacturers, and engineering workshops. Businesses where customer acquisition discipline and repeat-order systems determine revenue predictability."
   },
   {
-    title: "Technology (B2B)",
-    desc: "B2B technology businesses — including industrial software, IoT, and SaaS platforms — selling to manufacturing and industrial enterprises in India."
+    title: "Engineering Product Manufacturing",
+    desc: "Manufacturers of engineered industrial products — valves, pumps, fittings, fasteners, heat exchangers, and related components — selling to process industries, OEMs, and project contractors."
   },
   {
-    title: "Professional Services (B2B)",
-    desc: "B2B-focused professional services firms — testing, certification, consulting, calibration, inspection — where client acquisition is relationship-dependent and underserved."
+    title: "Machinery & Capital Equipment",
+    desc: "Manufacturers and dealers of industrial machinery, production systems, material handling equipment, and test and measurement instruments — where long sales cycles and multi-stakeholder procurement are the norm."
   },
   {
-    title: "Exporters & International Expansion",
-    desc: "Indian manufacturers and exporters seeking to identify and engage importers, distributors, and OEM buyers in international markets through structured outreach."
+    title: "B2B Technology",
+    desc: "Industrial software, IoT, ERP, and SaaS platforms selling to manufacturing and engineering enterprises in India. Companies where technical credibility must be established before commercial discussions begin."
+  },
+  {
+    title: "B2B Professional Services",
+    desc: "Testing, certification, calibration, inspection, consulting, and other industrial professional services companies where client acquisition is relationship-dependent and systematic business development is typically absent."
   }
 ];
 
@@ -61,9 +65,9 @@ export function Industries() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="body-text text-muted-foreground max-w-[600px]"
+            className="body-text text-muted-foreground max-w-[620px]"
           >
-            We operate exclusively in industrial and B2B sectors — no retail, no consumer, no D2C. Domain depth enables better targeting, more relevant outreach, and faster qualification.
+            We operate exclusively in industrial and B2B sectors — no retail, no consumer, no D2C. Domain depth enables better targeting, more relevant outreach, and faster qualification across every engagement.
           </motion.p>
         </div>
       </section>
@@ -77,13 +81,13 @@ export function Industries() {
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
+                viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: (idx % 2) * 0.08 }}
                 className="card-base p-8 md:p-10 flex flex-col"
               >
                 <div className="w-10 h-10 rounded bg-[rgba(212,98,42,0.12)] border border-primary/20 flex items-center justify-center mb-6 shrink-0">
                   <span className="font-mono text-primary text-xs font-bold">
-                    {String(idx + 1).padStart(2, '0')}
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <h3 className="text-xl md:text-2xl font-medium mb-4">{ind.title}</h3>
@@ -98,7 +102,7 @@ export function Industries() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
             className="bg-primary text-primary-foreground p-10 md:p-16 rounded-[24px] text-center"
           >
@@ -115,7 +119,7 @@ export function Industries() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
             className="mb-12"
           >
@@ -125,25 +129,25 @@ export function Industries() {
 
           <div className="flex flex-col gap-0">
             {[
-              "Industrial and engineering product manufacturers seeking to enter new markets or accounts.",
+              "Industrial and engineering product manufacturers seeking to enter new markets or OEM accounts.",
               "Companies with strong delivery capabilities but inconsistent, relationship-dependent sales.",
               "Founder- or owner-driven businesses wanting to systematise and scale their sales function.",
               "Organisations facing conversion and follow-up challenges in long industrial buying cycles.",
               "MSMEs in competitive industrial markets needing market visibility and business development.",
-              "Exporters seeking international importer and OEM identification and outreach.",
+              "Exporters seeking international importer and OEM identification through structured outreach.",
               "Indian subsidiaries of global companies requiring ABM and enterprise-level outreach programs.",
-              "Companies lacking a clear industrial sales strategy or a structured go-to-market process."
+              "Companies lacking a clear industrial sales strategy or a structured go-to-market process.",
             ].map((profile, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, x: -10 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
                 className="flex gap-4 items-start py-5 border-b border-border last:border-b-0"
               >
                 <span className="text-primary shrink-0 font-mono text-sm mt-0.5">—</span>
-                <p className="text-foreground">{profile}</p>
+                <p className="text-foreground text-sm leading-relaxed">{profile}</p>
               </motion.div>
             ))}
           </div>
@@ -156,7 +160,7 @@ export function Industries() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
             <h2 className="heading-2 mb-6">Does your business fit?</h2>
@@ -164,7 +168,7 @@ export function Industries() {
               Tell us about your company, your market, and where your pipeline is underperforming. We will be direct about whether we can help.
             </p>
             <Link href="/contact" className="btn-primary">
-              Start a Conversation
+              Get Your B2B Growth Plan
             </Link>
           </motion.div>
         </div>

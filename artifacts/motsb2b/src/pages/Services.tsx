@@ -11,8 +11,8 @@ const services = [
       "Decision-maker identification and mapping",
       "Multi-channel outreach execution",
       "Lead qualification and handoff",
-      "Weekly pipeline reporting"
-    ]
+      "Weekly pipeline reporting",
+    ],
   },
   {
     title: "Appointment Setting",
@@ -22,21 +22,21 @@ const services = [
       "Stakeholder identification and prioritisation",
       "Personalised outreach and follow-up cadences",
       "Objection handling and qualification",
-      "Calendar coordination and briefing",
-      "Show-rate tracking and rescheduling"
-    ]
+      "Calendar coordination and pre-meeting briefing",
+      "Show-rate tracking and rescheduling management",
+    ],
   },
   {
     title: "Account-Based Marketing (ABM)",
     subhead: "Precision targeting of high-value named accounts.",
-    body: "Build and execute ABM programs targeting specific named accounts, decision-making units, and enterprise prospects. Every touchpoint is account-specific, stakeholder-relevant, and brand-aligned — no spray-and-pray.",
+    body: "Build and execute ABM programs targeting specific named accounts, decision-making units, and enterprise prospects. Every touchpoint is account-specific, stakeholder-relevant, and brand-aligned — no spray-and-pray. Proven in enterprise and premium-segment automation and manufacturing engagements.",
     activities: [
       "Named account selection and tiering",
-      "Decision-making unit mapping",
-      "Account-specific messaging and content",
+      "Decision-making unit mapping (C-suite, engineering, procurement)",
+      "Account-specific messaging and outreach",
       "Multi-stakeholder engagement sequences",
-      "Account penetration tracking"
-    ]
+      "Account penetration and engagement tracking",
+    ],
   },
   {
     title: "Demand Generation",
@@ -47,20 +47,20 @@ const services = [
       "Consistent multi-channel stakeholder communication",
       "Event and trade show pipeline integration",
       "Content-supported outreach sequences",
-      "Brand positioning in target accounts"
-    ]
+      "Brand positioning in target accounts",
+    ],
   },
   {
     title: "Sales Outsourcing",
     subhead: "A fully executed sales function — without the overhead.",
-    body: "Provide end-to-end sales execution as an extension of your internal team. We cover prospecting, outreach, follow-up, qualification, and pipeline management — with full accountability for outcomes, not just activities.",
+    body: "End-to-end sales execution as an extension of your internal team. We cover prospecting, outreach, follow-up, qualification, and pipeline management — with full accountability for outcomes, not just activities. Reduces founder and owner involvement in routine sales conversations.",
     activities: [
       "Full-cycle outbound sales execution",
       "CRM setup and pipeline management",
       "KPI definition and performance tracking",
       "Weekly pipeline reviews and dashboards",
-      "Continuous optimisation based on outcomes"
-    ]
+      "Continuous optimisation based on outcomes",
+    ],
   },
   {
     title: "SDR / BDR Outsourcing",
@@ -71,32 +71,32 @@ const services = [
       "Outbound prospecting and outreach",
       "Decision-maker engagement and qualification",
       "CRM data hygiene and pipeline tracking",
-      "Ramp management and performance review"
-    ]
+      "Ramp management and performance review",
+    ],
   },
   {
     title: "Inside Sales",
     subhead: "Structured inside-sales execution across all channels.",
     body: "Run disciplined inside-sales operations covering calling, email, LinkedIn, WhatsApp, and CRM management. Built for industrial buying cycles that require seven or more touchpoints per prospect and months of consistent follow-up.",
     activities: [
-      "Multi-channel outreach (call, email, LinkedIn, WhatsApp)",
-      "7+ touchpoint cadence management",
+      "Multi-channel outreach: calling, email, LinkedIn, WhatsApp",
+      "7+ touchpoint cadence management per prospect",
       "Qualification and discovery conversations",
       "CRM entry and pipeline progression",
-      "Escalation to field visits where appropriate"
-    ]
+      "Escalation to field visits where appropriate",
+    ],
   },
   {
     title: "Market Research",
     subhead: "Know exactly who to target and why.",
-    body: "Systematic research to identify qualified accounts, importers, OEMs, Tier-1 suppliers, and relevant decision-makers in target markets. The foundation of any effective B2B pipeline — without it, outreach is guesswork.",
+    body: "Systematic research to identify qualified accounts, importers, OEMs, Tier-1 suppliers, and relevant decision-makers in target markets — domestic and international. The foundation of any effective B2B pipeline — without it, outreach is guesswork.",
     activities: [
       "Market and segment mapping",
       "Account identification and profiling",
-      "Importer and OEM identification",
+      "International importer and OEM identification",
       "Decision-maker research and verification",
-      "Addressable market sizing"
-    ]
+      "Addressable market sizing",
+    ],
   },
   {
     title: "Outbound Sales",
@@ -105,10 +105,10 @@ const services = [
     activities: [
       "Multi-channel outbound strategy",
       "Disciplined follow-up cadences",
-      "7+ touchpoints per prospect",
+      "7+ touchpoints per prospect where required",
       "Response handling and conversation management",
-      "Outcome tracking and pipeline qualification"
-    ]
+      "Outcome tracking and pipeline qualification",
+    ],
   },
   {
     title: "Pipeline Management",
@@ -117,11 +117,11 @@ const services = [
     activities: [
       "CRM implementation and configuration",
       "Opportunity-stage tracking and hygiene",
-      "Weekly pipeline dashboards",
+      "Weekly pipeline dashboards and KPI reports",
       "KPI definition and accountability",
-      "Review cadence and optimisation"
-    ]
-  }
+      "Review cadence and continuous optimisation",
+    ],
+  },
 ];
 
 export function Services() {
@@ -165,13 +165,13 @@ export function Services() {
                 key={idx}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
+                viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: (idx % 2) * 0.08 }}
                 className="card-base p-8 md:p-10 flex flex-col"
               >
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="font-mono text-xs text-primary font-medium w-6">
-                    {String(idx + 1).padStart(2, '0')}
+                  <span className="font-mono text-xs text-primary font-medium w-6 tabular-nums">
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
                   <div className="h-px flex-1 bg-border" />
                 </div>
@@ -205,12 +205,12 @@ export function Services() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
             <span className="text-eyebrow mb-4 block">HOW WE ENGAGE</span>
             <p className="text-lg md:text-xl font-medium text-foreground leading-relaxed max-w-3xl">
-              Services are available individually or as a combined program. Most clients begin with a defined scope — a specific market, a target segment, an outbound motion — and scale from there once the system is producing qualified pipeline.
+              Services are available individually or as a combined program. Most clients begin with a defined scope — a specific market, a target segment, an outbound motion — and scale from there once the system is producing qualified pipeline. A retainer plus commission model is available for clients where aligning incentives directly to revenue outcomes makes sense.
             </p>
           </motion.div>
         </div>
@@ -222,7 +222,7 @@ export function Services() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
+            viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
             <h2 className="heading-2 mb-6">Discuss your pipeline constraints.</h2>
@@ -230,7 +230,7 @@ export function Services() {
               Tell us where your pipeline is stalling. We will be direct about which services apply and how they connect.
             </p>
             <Link href="/contact" className="btn-primary">
-              Start a Conversation
+              Get Your B2B Growth Plan
             </Link>
           </motion.div>
         </div>
