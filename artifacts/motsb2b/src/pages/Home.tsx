@@ -386,7 +386,7 @@ export function Home() {
       />
 
       {/* ── 1. HERO ── */}
-      <section className="relative w-full overflow-hidden -mt-20">
+      <section className="relative w-full overflow-hidden -mt-20 min-h-screen flex flex-col">
         {/* Full-bleed background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -395,21 +395,21 @@ export function Home() {
         />
         {/* Dark gradient scrim — dense on left where text sits, opens to the right */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/82 via-black/55 to-black/18" aria-hidden="true" />
-        {/* Subtle bottom fade into page background */}
-        <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-background via-background/55 to-transparent" aria-hidden="true" />
+        {/* Bottom fade into page background */}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/60 to-transparent" aria-hidden="true" />
 
-        {/* Content */}
-        <div className="relative z-10 w-full px-6 pt-36 md:pt-40 pb-24">
-          <div className="max-w-5xl mx-auto">
+        {/* Content — flex-1 + flex col justify-center keeps hero content vertically centred within the viewport */}
+        <div className="relative z-10 flex-1 flex flex-col justify-center w-full px-6 pt-24 pb-16">
+          <div className="max-w-5xl mx-auto w-full">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-7 block">
+              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-5 block">
                 B2B GROWTH &amp; SALES EXECUTION
               </span>
-              <h1 className="heading-1 text-white mb-8 max-w-[780px]">
+              <h1 className="hero-heading text-white mb-6 max-w-[820px]">
                 Many businesses have potential.{" "}
                 <span style={{
                   backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
@@ -440,16 +440,16 @@ export function Home() {
                   </span>{" "}growth.
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-white/72 leading-relaxed mb-12 max-w-[580px]">
+              <p className="text-base md:text-lg text-white/72 leading-relaxed mb-9 max-w-[540px]">
                 MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-3">
                 <Link href="/contact" className="btn-primary">
                   Get Your B2B Growth Plan
                 </Link>
                 <Link
                   href="/contact?source=strategy"
-                  className="inline-flex items-center justify-center px-6 py-3 rounded-[6px] font-medium text-white border border-white/40 hover:bg-white/10 hover:border-white/70 transition-colors"
+                  className="inline-flex items-center justify-center px-6 py-[13px] rounded-xl font-medium text-white/90 border border-white/30 hover:bg-white/10 hover:border-white/55 hover:-translate-y-0.5 transition-all duration-200"
                 >
                   Book a Strategy Call →
                 </Link>

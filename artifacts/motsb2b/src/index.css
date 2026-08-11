@@ -154,6 +154,14 @@
     font-weight: 800;
   }
 
+  /* Hero-specific heading — smaller clamp so the full hero block fits in one viewport */
+  .hero-heading {
+    font-size: clamp(2rem, 3.4vw, 3.4rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    font-weight: 800;
+  }
+
   .heading-2 {
     font-size: clamp(2.2rem, 4.5vw, 4rem);
     letter-spacing: -0.025em;
@@ -227,36 +235,39 @@
   .btn-primary {
     background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%);
     color: white;
-    border-radius: 6px;
-    padding: 12px 24px;
+    border-radius: 12px;
+    padding: 13px 26px;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: filter 0.2s ease, transform 0.15s ease;
+    transition: filter 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     letter-spacing: 0.01em;
   }
 
   .btn-primary:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(205, 62, 45, 0.3);
   }
 
   .btn-secondary {
     background-color: transparent;
     color: hsl(var(--primary));
     border: 1.5px solid hsl(var(--primary) / 0.35);
-    border-radius: 6px;
-    padding: 12px 24px;
+    border-radius: 12px;
+    padding: 13px 26px;
     font-weight: 500;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.22s ease;
   }
 
   .btn-secondary:hover {
     border-color: hsl(var(--primary));
     background-color: hsl(var(--primary) / 0.04);
+    transform: translateY(-1px);
   }
 
   /* Gradient text — applies the brand accent gradient to text content */
