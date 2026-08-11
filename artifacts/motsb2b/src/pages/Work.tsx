@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { ImagePanel } from "@/components/ImagePanel";
+import { images } from "@/data/images";
 
 // All case studies use anonymised client descriptions.
 // Metrics are drawn directly from verified engagement data.
@@ -8,6 +10,7 @@ import { Link } from "wouter";
 
 const caseStudies = [
   {
+    imageId: "case-epc",
     sector: "EPC & Environmental Services",
     tag: "ETP/STP Turnkey Projects · India",
     profile:
@@ -42,6 +45,7 @@ const caseStudies = [
     engagement: "B2B Lead Generation · Appointment Setting · Pipeline Management",
   },
   {
+    imageId: "case-precision-mfg",
     sector: "Precision Component Manufacturing",
     tag: "OEM Supply · India · MNC Standards",
     profile:
@@ -84,6 +88,7 @@ const caseStudies = [
     engagement: "B2B Lead Generation · ABM · Appointment Setting · Pipeline Management",
   },
   {
+    imageId: "case-automation",
     sector: "Industrial Automation",
     tag: "Enterprise ABM · Premium Segment · Indian MNC Subsidiary",
     profile:
@@ -119,10 +124,11 @@ const caseStudies = [
       { value: "3", label: "large FMCG enterprise accounts acquired" },
     ],
     transformation:
-      "The client moved from volume-based outreach — which was misaligned with brand standards and reaching the wrong contacts — to a precision ABM model with verified decision-maker access, premium messaging, and rigorous qualification. The sales team's time shifted from filtering poor-fit enquiries to advancing qualified enterprise opportunities. The objective was not simply more leads — it was better leads with verified buying authority and stronger alignment with enterprise sales priorities.",
+      "The client moved from volume-based outreach — which was misaligned with brand standards and reaching the wrong contacts — to a precision ABM model with verified decision-maker access, premium messaging, and rigorous qualification. The sales team's time shifted from filtering poor-fit enquiries to advancing qualified enterprise opportunities.",
     engagement: "Account-Based Marketing (ABM) · B2B Lead Generation · Inside Sales",
   },
   {
+    imageId: "case-belts",
     sector: "Industrial Belt Manufacturing & Export",
     tag: "International Market Expansion · 3-Year Engagement",
     profile:
@@ -159,10 +165,11 @@ const caseStudies = [
       { value: "4–6", label: "touchpoints per account — disciplined multi-touch cadence" },
     ],
     transformation:
-      "The client built a structured international pipeline from a standing start — moving from fragmented, founder-dependent export development to a systematic importer identification and engagement program with active opportunities at multiple pipeline stages. The client states the partnership began three years ago and describes MOTM as operating like an extension of the internal team, with market research, importer identification, and decision-maker access contributing to sustained international growth.",
+      "The client built a structured international pipeline from a standing start — moving from fragmented, founder-dependent export development to a systematic importer identification and engagement program with active opportunities at multiple pipeline stages.",
     engagement: "Market Research · Outbound Sales · International Expansion",
   },
   {
+    imageId: "case-steel",
     sector: "Steel & Alloy Trading",
     tag: "MSME Sales Transformation · 30+ Year Business",
     profile:
@@ -174,7 +181,6 @@ const caseStudies = [
       "Repeat business below 20% — existing customer base undermonetised.",
       "Owner personally managing 4+ hours of sales activity daily, creating a ceiling on scale.",
       "Zero sales automation — all tracking manual, all follow-up person-dependent.",
-      "Competitive pressure and market saturation made undisciplined outreach ineffective.",
       "Revenue forecasting was nearly impossible without pipeline structure.",
     ],
     whyEngaged: [
@@ -201,7 +207,7 @@ const caseStudies = [
       { value: "7+", label: "average touchpoints per prospect across the sales cycle" },
     ],
     transformation:
-      "The business moved from owner-dependent, unpredictable selling toward a process-driven acquisition system. The result was a broader customer base, more repeat business, stronger revenue performance, and significantly lower day-to-day owner involvement. Revenue became more predictable and the owner's time was freed for higher-value priorities — strategy, operations, and key account relationships.",
+      "The business moved from owner-dependent, unpredictable selling toward a process-driven acquisition system. The result was a broader customer base, more repeat business, stronger revenue performance, and significantly lower day-to-day owner involvement. Revenue became more predictable and the owner's time was freed for higher-value priorities.",
     engagement: "Sales Outsourcing · Inside Sales · Pipeline Management",
   },
 ];
@@ -291,87 +297,97 @@ export function Work() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
-              className="card-base p-8 md:p-12"
+              className="card-base overflow-hidden"
             >
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-8 pb-8 border-b border-border">
-                <div>
-                  <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-1">{study.sector}</h2>
-                  <span className="font-mono text-xs text-muted-foreground">{study.tag}</span>
-                </div>
-                <span className="shrink-0 font-mono text-xs text-primary bg-[rgba(205,62,45,0.10)] border border-primary/20 px-3 py-1.5 rounded self-start">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-              </div>
+              {/* Case image banner */}
+              <ImagePanel
+                entry={images[study.imageId]}
+                aspectClass="aspect-[3/1]"
+                className="rounded-none shrink-0"
+              />
 
-              {/* Engagement type */}
-              <div className="mb-8">
-                <span className="text-eyebrow mb-2 block">Engagement</span>
-                <p className="font-medium text-primary text-sm">{study.engagement}</p>
-              </div>
-
-              {/* Client profile */}
-              <div className="mb-10 p-5 bg-[rgba(255,255,255,0.02)] rounded-lg border border-border">
-                <span className="text-eyebrow mb-2 block">Client profile</span>
-                <p className="text-sm leading-relaxed text-muted-foreground">{study.profile}</p>
-              </div>
-
-              {/* Challenge */}
-              <div className="mb-8">
-                <span className="text-eyebrow mb-2 block">The Challenge</span>
-                <p className="text-foreground font-semibold text-lg leading-snug mb-4">{study.challengeHeadline}</p>
-                <ul className="flex flex-col gap-2">
-                  {study.challenges.map((c, i) => (
-                    <li key={i} className="flex gap-3 items-start">
-                      <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
-                      <span className="text-muted-foreground text-sm leading-relaxed">{c}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Why engaged */}
-              <div className="mb-8 mt-8">
-                <span className="text-eyebrow mb-3 block">Why MOTSB2B was engaged</span>
-                <ul className="flex flex-col gap-2">
-                  {study.whyEngaged.map((w, i) => (
-                    <li key={i} className="flex gap-3 items-start">
-                      <span className="text-primary shrink-0 font-mono text-xs mt-1">→</span>
-                      <span className="text-foreground text-sm leading-relaxed">{w}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Approach */}
-              <div className="mb-10">
-                <span className="text-eyebrow mb-3 block">What We Did</span>
-                <ul className="flex flex-col gap-2">
-                  {study.approach.map((a, i) => (
-                    <li key={i} className="flex gap-3 items-start">
-                      <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
-                      <span className="text-foreground text-sm leading-relaxed">{a}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Metrics */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-5 py-8 mb-8 bg-[rgba(205,62,45,0.04)] rounded-lg border border-primary/10 px-6">
-                {study.metrics.map((m, i) => (
-                  <div key={i} className="flex flex-col gap-1">
-                    <span className="font-sans tabular-nums text-lg md:text-xl font-bold text-foreground leading-none">
-                      {m.value}
-                    </span>
-                    <span className="text-xs text-muted-foreground leading-snug mt-1">{m.label}</span>
+              {/* Card body */}
+              <div className="p-8 md:p-12">
+                {/* Header */}
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-8 pb-8 border-b border-border">
+                  <div>
+                    <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-1">{study.sector}</h2>
+                    <span className="font-mono text-xs text-muted-foreground">{study.tag}</span>
                   </div>
-                ))}
-              </div>
+                  <span className="shrink-0 font-mono text-xs text-primary bg-[rgba(205,62,45,0.10)] border border-primary/20 px-3 py-1.5 rounded self-start">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
 
-              {/* Transformation */}
-              <div className="pt-6 border-t border-border">
-                <span className="text-eyebrow mb-3 block">Business Transformation</span>
-                <p className="text-foreground text-sm leading-relaxed">{study.transformation}</p>
+                {/* Engagement type */}
+                <div className="mb-8">
+                  <span className="text-eyebrow mb-2 block">Engagement</span>
+                  <p className="font-medium text-primary text-sm">{study.engagement}</p>
+                </div>
+
+                {/* Client profile */}
+                <div className="mb-10 p-5 bg-[rgba(255,255,255,0.02)] rounded-lg border border-border">
+                  <span className="text-eyebrow mb-2 block">Client profile</span>
+                  <p className="text-sm leading-relaxed text-muted-foreground">{study.profile}</p>
+                </div>
+
+                {/* Challenge */}
+                <div className="mb-8">
+                  <span className="text-eyebrow mb-2 block">The Challenge</span>
+                  <p className="text-foreground font-semibold text-lg leading-snug mb-4">{study.challengeHeadline}</p>
+                  <ul className="flex flex-col gap-2">
+                    {study.challenges.map((c, i) => (
+                      <li key={i} className="flex gap-3 items-start">
+                        <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
+                        <span className="text-muted-foreground text-sm leading-relaxed">{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Why engaged */}
+                <div className="mb-8 mt-8">
+                  <span className="text-eyebrow mb-3 block">Why MOTSB2B was engaged</span>
+                  <ul className="flex flex-col gap-2">
+                    {study.whyEngaged.map((w, i) => (
+                      <li key={i} className="flex gap-3 items-start">
+                        <span className="text-primary shrink-0 font-mono text-xs mt-1">→</span>
+                        <span className="text-foreground text-sm leading-relaxed">{w}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Approach */}
+                <div className="mb-10">
+                  <span className="text-eyebrow mb-3 block">What We Did</span>
+                  <ul className="flex flex-col gap-2">
+                    {study.approach.map((a, i) => (
+                      <li key={i} className="flex gap-3 items-start">
+                        <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
+                        <span className="text-foreground text-sm leading-relaxed">{a}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Metrics */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-5 py-8 mb-8 bg-[rgba(205,62,45,0.04)] rounded-lg border border-primary/10 px-6">
+                  {study.metrics.map((m, i) => (
+                    <div key={i} className="flex flex-col gap-1">
+                      <span className="font-sans tabular-nums text-lg md:text-xl font-bold text-foreground leading-none">
+                        {m.value}
+                      </span>
+                      <span className="text-xs text-muted-foreground leading-snug mt-1">{m.label}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Transformation */}
+                <div className="pt-6 border-t border-border">
+                  <span className="text-eyebrow mb-3 block">Business Transformation</span>
+                  <p className="text-foreground text-sm leading-relaxed">{study.transformation}</p>
+                </div>
               </div>
             </motion.div>
           ))}

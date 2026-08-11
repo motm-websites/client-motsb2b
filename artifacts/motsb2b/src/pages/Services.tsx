@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { ImagePanel } from "@/components/ImagePanel";
+import { images } from "@/data/images";
 
 const services = [
   {
+    imageId: "service-b2b-lead-gen",
     title: "B2B Lead Generation",
     subhead: "Qualified opportunities, not just contact lists.",
     body: "Identify the right industries, companies, and decision-makers based on a precise ICP. Execute targeted, multi-channel outreach to generate qualified pipeline — measured in meetings and opportunities, not raw lead volume.",
@@ -15,6 +18,7 @@ const services = [
     ],
   },
   {
+    imageId: "service-appointment-setting",
     title: "Appointment Setting",
     subhead: "Qualified conversations with relevant decision-makers.",
     body: "Convert targeted outreach into scheduled meetings with procurement heads, plant managers, and business owners. We manage the full cycle from first contact to confirmed appointment — with context, not cold scripts.",
@@ -27,6 +31,7 @@ const services = [
     ],
   },
   {
+    imageId: "service-abm",
     title: "Account-Based Marketing (ABM)",
     subhead: "Precision targeting of high-value named accounts.",
     body: "Build and execute ABM programs targeting specific named accounts, decision-making units, and enterprise prospects. Every touchpoint is account-specific, stakeholder-relevant, and brand-aligned — no spray-and-pray. Proven in enterprise and premium-segment automation and manufacturing engagements.",
@@ -39,6 +44,7 @@ const services = [
     ],
   },
   {
+    imageId: "service-demand-gen",
     title: "Demand Generation",
     subhead: "Build market awareness before the RFQ lands.",
     body: "Create structured demand through multi-channel engagement — establishing MOTSB2B clients as known, credible vendors before a prospect is ready to buy. Industrial buying decisions are rarely impulse; familiarity and consistent presence drive shortlisting.",
@@ -51,6 +57,7 @@ const services = [
     ],
   },
   {
+    imageId: "service-sales-outsourcing",
     title: "Sales Outsourcing",
     subhead: "A fully executed sales function — without the overhead.",
     body: "End-to-end sales execution as an extension of your internal team. We cover prospecting, outreach, follow-up, qualification, and pipeline management — with full accountability for outcomes, not just activities. Reduces founder and owner involvement in routine sales conversations.",
@@ -63,6 +70,7 @@ const services = [
     ],
   },
   {
+    imageId: "service-sdr-outsourcing",
     title: "SDR / BDR Outsourcing",
     subhead: "Specialist outbound capacity without the ramp time.",
     body: "Deploy trained SDR and BDR resources for outbound prospecting, decision-maker engagement, and pipeline development. Faster to deploy than a hire, accountable for pipeline metrics, and calibrated to your specific ICP and sales motion.",
@@ -75,6 +83,7 @@ const services = [
     ],
   },
   {
+    imageId: "service-inside-sales",
     title: "Inside Sales",
     subhead: "Structured inside-sales execution across all channels.",
     body: "Run disciplined inside-sales operations covering calling, email, LinkedIn, WhatsApp, and CRM management. Built for industrial buying cycles that require seven or more touchpoints per prospect and months of consistent follow-up.",
@@ -87,6 +96,7 @@ const services = [
     ],
   },
   {
+    imageId: "service-market-research",
     title: "Market Research",
     subhead: "Know exactly who to target and why.",
     body: "Systematic research to identify qualified accounts, importers, OEMs, Tier-1 suppliers, and relevant decision-makers in target markets — domestic and international. The foundation of any effective B2B pipeline — without it, outreach is guesswork.",
@@ -99,6 +109,7 @@ const services = [
     ],
   },
   {
+    imageId: "service-outbound-sales",
     title: "Outbound Sales",
     subhead: "Proactive, persistent, and disciplined outreach.",
     body: "Execute structured outbound across multiple channels with consistent cadences and the follow-up discipline that industrial sales demands. Most deals are won on the fifth, sixth, or seventh contact — not the first.",
@@ -111,6 +122,7 @@ const services = [
     ],
   },
   {
+    imageId: "service-pipeline-mgmt",
     title: "Pipeline Management",
     subhead: "Visibility, accountability, and predictability.",
     body: "CRM implementation, opportunity-stage tracking, pipeline reporting, and weekly dashboards. Growth cannot be managed without being measured — we install the infrastructure that makes your pipeline visible and your forecasts reliable.",
@@ -167,31 +179,41 @@ export function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: (idx % 2) * 0.08 }}
-                className="card-base p-8 md:p-10 flex flex-col"
+                className="card-base overflow-hidden flex flex-col"
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="font-mono text-xs text-primary font-medium w-6 tabular-nums">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <div className="h-px flex-1 bg-border" />
-                </div>
+                {/* Service image */}
+                <ImagePanel
+                  entry={images[service.imageId]}
+                  aspectClass="aspect-video"
+                  className="rounded-none shrink-0"
+                />
 
-                <h2 className="text-xl md:text-2xl font-semibold mb-3">{service.title}</h2>
-                <p className="text-primary font-medium text-sm mb-5 leading-snug">{service.subhead}</p>
-                <p className="body-text text-muted-foreground mb-8 text-sm leading-relaxed flex-1">
-                  {service.body}
-                </p>
+                {/* Card content */}
+                <div className="p-8 md:p-10 flex flex-col flex-1">
+                  <div className="flex items-center gap-3 mb-6">
+                    <span className="font-mono text-xs text-primary font-medium w-6 tabular-nums">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div className="h-px flex-1 bg-border" />
+                  </div>
 
-                <div>
-                  <span className="text-eyebrow mb-3 block">Key activities</span>
-                  <ul className="flex flex-col gap-2">
-                    {service.activities.map((item, i) => (
-                      <li key={i} className="flex gap-3 items-start">
-                        <span className="text-primary shrink-0 mt-1 font-mono text-xs">·</span>
-                        <span className="font-mono text-xs text-foreground leading-relaxed">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <h2 className="text-xl md:text-2xl font-semibold mb-3">{service.title}</h2>
+                  <p className="text-primary font-medium text-sm mb-5 leading-snug">{service.subhead}</p>
+                  <p className="body-text text-muted-foreground mb-8 text-sm leading-relaxed flex-1">
+                    {service.body}
+                  </p>
+
+                  <div>
+                    <span className="text-eyebrow mb-3 block">Key activities</span>
+                    <ul className="flex flex-col gap-2">
+                      {service.activities.map((item, i) => (
+                        <li key={i} className="flex gap-3 items-start">
+                          <span className="text-primary shrink-0 mt-1 font-mono text-xs">·</span>
+                          <span className="font-mono text-xs text-foreground leading-relaxed">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </motion.div>
             ))}

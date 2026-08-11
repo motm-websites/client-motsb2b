@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
+import { HeroBackground } from "@/components/HeroBackground";
+import { ImagePanel } from "@/components/ImagePanel";
+import { images } from "@/data/images";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -53,30 +56,35 @@ const problems = [
 const features = [
   {
     id: "targeting",
+    imageId: "service-b2b-lead-gen",
     title: "Target Customer Identification",
     desc: "Build a precise ICP, map the account universe, and identify the right companies, industries, and decision-makers — before any outreach begins. Most industrial outreach fails because it starts with the wrong list.",
     link: "/services",
   },
   {
     id: "abm",
+    imageId: "service-abm",
     title: "Account-Based Marketing",
     desc: "Named-account outreach with decision-unit mapping, personalised messaging, and multi-stakeholder engagement. For enterprise and premium-segment clients where brand alignment and stakeholder precision matter.",
     link: "/services",
   },
   {
     id: "outreach",
+    imageId: "service-inside-sales",
     title: "360° B2B Outreach",
     desc: "Calling, email, LinkedIn, WhatsApp, and field visits — coordinated across channels with consistent cadences. Multi-touch, multi-channel, multi-stakeholder. Not a single email blast.",
     link: "/services",
   },
   {
     id: "followup",
+    imageId: "service-outbound-sales",
     title: "Follow-Up & Lead Nurturing",
     desc: "Seven or more touchpoints per prospect, managed across a 6–18 month industrial sales cycle. Disciplined follow-up is where most industrial deals are won or lost — we run the system so you do not have to.",
     link: "/services",
   },
   {
     id: "visibility",
+    imageId: "service-pipeline-mgmt",
     title: "Pipeline Management & Visibility",
     desc: "CRM setup, opportunity-stage tracking, and weekly dashboards — so leadership always knows what is in the pipeline, what is stalling, and what actions are outstanding. Growth requires measurement.",
     link: "/services",
@@ -177,16 +185,19 @@ const whyUs = [
 
 const caseStudyPreviews = [
   {
+    imageId: "case-epc",
     sector: "EPC & Environmental Services",
     tag: "ETP/STP Turnkey Projects",
     headline: "Moved from 100% referral dependency to a systematic pipeline with 127 new decision-maker conversations and 92% follow-up rate.",
   },
   {
+    imageId: "case-precision-mfg",
     sector: "Precision Component Manufacturing",
     tag: "OEM Supply · MNC",
     headline: "2×–3× revenue growth, 80% increase in decision-maker access, and 60% wider OEM reach over the engagement period.",
   },
   {
+    imageId: "case-automation",
     sector: "Industrial Automation",
     tag: "Enterprise ABM",
     headline: "150+ sales-ready leads, 85% C-suite engagement, 95% qualification rate, and $2.5M+ pipeline value built.",
@@ -213,18 +224,24 @@ const clientOutcomes = [
 
 const blogPreviews = [
   {
+    imageId: "post-referral-pipelines",
+    slug: "why-referral-only-pipelines-are-a-silent-liability",
     tag: "PIPELINE",
     time: "6 min",
     title: "Why Referral-Only Pipelines Are a Silent Liability",
     excerpt: "Most industrial companies do not know they have a pipeline problem until they need growth.",
   },
   {
+    imageId: "post-icp-problem",
+    slug: "the-icp-problem-in-industrial-sales",
     tag: "STRATEGY",
     time: "5 min",
     title: "The ICP Problem in Industrial Sales",
     excerpt: "A precise ICP is the difference between a 30% and a 70% conversion rate on proposals.",
   },
   {
+    imageId: "post-sales-team-structure",
+    slug: "how-to-structure-a-b2b-sales-team-for-an-engineering-company",
     tag: "SALES ORGANISATION",
     time: "8 min",
     title: "How to Structure a B2B Sales Team for an Engineering Company",
@@ -296,29 +313,50 @@ function FeatureTabs() {
         ))}
       </div>
       {/* Content */}
-      <div className="flex-1 p-8 md:p-12 bg-card">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-          >
-            <span className="font-mono text-xs text-primary mb-4 block">
-              {String(active + 1).padStart(2, "0")} — {features[active].id.toUpperCase()}
-            </span>
-            <h3 className="text-2xl md:text-3xl font-sans font-semibold text-foreground mb-5">
-              {features[active].title}
-            </h3>
-            <p className="text-muted-foreground text-base leading-relaxed mb-8 max-w-[50ch]">
-              {features[active].desc}
-            </p>
-            <Link href={features[active].link} className="btn-secondary !px-5 !py-2.5 !text-sm">
-              Explore this service →
-            </Link>
-          </motion.div>
-        </AnimatePresence>
+      <div className="flex-1 bg-card overflow-hidden flex flex-col lg:flex-row">
+        <div className="flex-1 p-8 md:p-12">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <span className="font-mono text-xs text-primary mb-4 block">
+                {String(active + 1).padStart(2, "0")} — {features[active].id.toUpperCase()}
+              </span>
+              <h3 className="text-2xl md:text-3xl font-sans font-semibold text-foreground mb-5">
+                {features[active].title}
+              </h3>
+              <p className="text-muted-foreground text-base leading-relaxed mb-8 max-w-[50ch]">
+                {features[active].desc}
+              </p>
+              <Link href={features[active].link} className="btn-secondary !px-5 !py-2.5 !text-sm">
+                Explore this service →
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        {/* Service image — desktop only */}
+        <div className="hidden lg:block lg:w-72 xl:w-80 shrink-0 border-l border-border">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`img-${active}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="h-full"
+            >
+              <ImagePanel
+                entry={images[features[active].imageId]}
+                aspectClass="h-full w-full"
+                className="rounded-none"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );
@@ -331,7 +369,9 @@ export function Home() {
     <div className="flex flex-col w-full">
 
       {/* ── 1. HERO ── */}
-      <section className="relative w-full min-h-[90vh] flex items-center pt-20 pb-28 px-6 overflow-hidden blueprint-grid">
+      <section className="relative w-full min-h-[90vh] flex items-center pt-20 pb-28 px-6 overflow-hidden">
+        <HeroBackground posterEntry={images["hero-poster"]} />
+        <div className="absolute inset-0 blueprint-grid pointer-events-none" />
         <div className="scan-line" />
         <div className="max-w-5xl mx-auto relative z-10">
           <motion.div
@@ -759,15 +799,22 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-background p-8 flex flex-col hover:border-primary/40 transition-colors"
+                className="rounded-2xl border border-border bg-background flex flex-col hover:border-primary/40 transition-colors overflow-hidden"
               >
-                <span className="font-mono text-xs text-primary mb-2">{String(idx + 1).padStart(2, "0")}</span>
-                <h3 className="font-sans font-semibold text-foreground text-lg mb-1">{cs.sector}</h3>
-                <span className="font-mono text-xs text-muted-foreground mb-5">{cs.tag}</span>
-                <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-6">{cs.headline}</p>
-                <Link href="/work" className="text-primary text-sm font-medium hover:underline inline-flex items-center gap-1">
-                  View case study →
-                </Link>
+                <ImagePanel
+                  entry={images[cs.imageId]}
+                  aspectClass="aspect-video"
+                  className="rounded-none shrink-0"
+                />
+                <div className="p-8 flex flex-col flex-1">
+                  <span className="font-mono text-xs text-primary mb-2">{String(idx + 1).padStart(2, "0")}</span>
+                  <h3 className="font-sans font-semibold text-foreground text-lg mb-1">{cs.sector}</h3>
+                  <span className="font-mono text-xs text-muted-foreground mb-5">{cs.tag}</span>
+                  <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-6">{cs.headline}</p>
+                  <Link href="/work" className="text-primary text-sm font-medium hover:underline inline-flex items-center gap-1">
+                    View case study →
+                  </Link>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -803,17 +850,28 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-card p-7 flex flex-col hover:border-primary/40 transition-colors"
+                className="rounded-2xl border border-border bg-card flex flex-col hover:border-primary/40 transition-colors overflow-hidden group"
               >
-                <div className="flex items-center justify-between mb-5">
-                  <span className="font-mono text-xs text-primary">{post.tag}</span>
-                  <span className="font-mono text-xs text-muted-foreground">{post.time} read</span>
-                </div>
-                <h3 className="font-sans font-semibold text-foreground text-base mb-3 leading-snug flex-1">{post.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">{post.excerpt}</p>
-                <Link href="/insights" className="text-primary text-sm font-medium hover:underline inline-flex items-center gap-1">
-                  Read more →
+                <Link href={`/insights/${post.slug}`} className="block shrink-0">
+                  <ImagePanel
+                    entry={images[post.imageId]}
+                    aspectClass="aspect-video"
+                    className="rounded-none"
+                  />
                 </Link>
+                <div className="p-7 flex flex-col flex-1">
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="font-mono text-xs text-primary">{post.tag}</span>
+                    <span className="font-mono text-xs text-muted-foreground">{post.time} read</span>
+                  </div>
+                  <Link href={`/insights/${post.slug}`}>
+                    <h3 className="font-sans font-semibold text-foreground text-base mb-3 leading-snug group-hover:text-primary transition-colors">{post.title}</h3>
+                  </Link>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">{post.excerpt}</p>
+                  <Link href={`/insights/${post.slug}`} className="text-primary text-sm font-medium hover:underline inline-flex items-center gap-1">
+                    Read more →
+                  </Link>
+                </div>
               </motion.div>
             ))}
           </div>

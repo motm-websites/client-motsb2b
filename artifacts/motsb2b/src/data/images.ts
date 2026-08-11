@@ -1,102 +1,269 @@
 /**
- * Image registry for MOTSB2B site.
- * Each entry defines the intended asset path and a themed CSS-gradient
- * fallback panel used until the real file is present.
+ * MOTSB2B — Central image registry.
  *
- * The `gradient` values are [from, to] CSS colour stops.
- * The `accent` is the tint used for the overlay label/icon.
+ * Every image slot on the site is defined here.
+ * - `path` is the browser URL (served from /public/images/).
+ * - Dropping a real file at public/images/<filename> immediately replaces
+ *   the themed fallback panel with no code changes required.
+ * - The companion image-manifest.json (project root) lists the same filenames
+ *   under "path": "public/images/<filename>" for the generation pipeline.
  *
- * This registry is load-bearing for the automated content pipeline —
- * do not restructure into a different shape.
+ * HARD RULE — 1:1 MANIFEST RULE: every image-bearing card rendered on any
+ * page must have exactly one entry here, and one entry in image-manifest.json.
  */
 
 export type ImageEntry = {
   id: string;
-  /** Intended file path (relative to /public). Fallback panel renders until this exists. */
+  /** Browser URL — passed directly to <img src>. File lives at /public + path. */
   path: string;
   alt: string;
-  /** CSS linear-gradient stops for the fallback panel [from, to] */
+  /** Linear-gradient stops for the themed fallback panel [from, to] */
   gradient: [string, string];
-  /** Optional short label shown in the fallback panel */
+  /** Short eyebrow label shown on the fallback panel */
   label?: string;
 };
 
 export const images: Record<string, ImageEntry> = {
-  // ── Blog / Insights ──────────────────────────────────────────────────────
 
-  "post-referral-pipelines": {
-    id: "post-referral-pipelines",
-    path: "/assets/images/post-referral-pipelines.jpg",
-    alt: "Industrial pipeline systems — referral dependency in B2B sales",
-    gradient: ["#0B1622", "#152033"],
-    label: "PIPELINE",
-  },
+  // ── Hero & OG ────────────────────────────────────────────────────────────
 
-  "post-icp-problem": {
-    id: "post-icp-problem",
-    path: "/assets/images/post-icp-problem.jpg",
-    alt: "Target customer identification — ICP strategy for industrial sales",
-    gradient: ["#0D1A17", "#132A22"],
-    label: "STRATEGY",
-  },
-
-  "post-sales-team-structure": {
-    id: "post-sales-team-structure",
-    path: "/assets/images/post-sales-team-structure.jpg",
-    alt: "B2B sales team structure for engineering companies",
-    gradient: ["#160D1F", "#221330"],
-    label: "SALES ORG",
-  },
-
-  // ── Hero ─────────────────────────────────────────────────────────────────
-
-  "hero-main": {
-    id: "hero-main",
-    path: "/assets/images/hero-main.jpg",
-    alt: "Industrial B2B pipeline — MOTSB2B growth execution",
+  "hero-poster": {
+    id: "hero-poster",
+    path: "/images/hero-poster.png",
+    alt: "MOTSB2B — B2B growth and sales execution for industrial businesses",
     gradient: ["#050B16", "#0C1827"],
     label: "GROWTH",
   },
 
-  // ── Case study cards ──────────────────────────────────────────────────────
+  "og-image": {
+    id: "og-image",
+    path: "/images/og-image.png",
+    alt: "MOTSB2B — Build qualified B2B pipeline for industrial businesses",
+    gradient: ["#050810", "#0A1220"],
+    label: "MOTSB2B",
+  },
+
+  // ── Services (10) ────────────────────────────────────────────────────────
+
+  "service-b2b-lead-gen": {
+    id: "service-b2b-lead-gen",
+    path: "/images/service-b2b-lead-gen.png",
+    alt: "B2B lead generation — decision-maker targeting and account mapping",
+    gradient: ["#0B1420", "#0F1A2B"],
+    label: "LEAD GEN",
+  },
+
+  "service-appointment-setting": {
+    id: "service-appointment-setting",
+    path: "/images/service-appointment-setting.png",
+    alt: "Appointment setting — qualified decision-maker meetings",
+    gradient: ["#0D1220", "#111825"],
+    label: "APPOINTMENTS",
+  },
+
+  "service-abm": {
+    id: "service-abm",
+    path: "/images/service-abm.png",
+    alt: "Account-based marketing — named account targeting and stakeholder mapping",
+    gradient: ["#0B1028", "#101630"],
+    label: "ABM",
+  },
+
+  "service-demand-gen": {
+    id: "service-demand-gen",
+    path: "/images/service-demand-gen.png",
+    alt: "Demand generation — B2B market awareness and visibility",
+    gradient: ["#0A1220", "#0E1A2A"],
+    label: "DEMAND GEN",
+  },
+
+  "service-sales-outsourcing": {
+    id: "service-sales-outsourcing",
+    path: "/images/service-sales-outsourcing.png",
+    alt: "Sales outsourcing — full-cycle B2B sales execution as an embedded team",
+    gradient: ["#101420", "#161C28"],
+    label: "OUTSOURCING",
+  },
+
+  "service-sdr-outsourcing": {
+    id: "service-sdr-outsourcing",
+    path: "/images/service-sdr-outsourcing.png",
+    alt: "SDR and BDR outsourcing — outbound prospecting and pipeline development",
+    gradient: ["#0C1220", "#121A28"],
+    label: "SDR / BDR",
+  },
+
+  "service-inside-sales": {
+    id: "service-inside-sales",
+    path: "/images/service-inside-sales.png",
+    alt: "Inside sales — multi-channel outreach across calling, email and LinkedIn",
+    gradient: ["#0E1022", "#141820"],
+    label: "INSIDE SALES",
+  },
+
+  "service-market-research": {
+    id: "service-market-research",
+    path: "/images/service-market-research.png",
+    alt: "Market research — account universe building and decision-maker intelligence",
+    gradient: ["#0B1018", "#111820"],
+    label: "RESEARCH",
+  },
+
+  "service-outbound-sales": {
+    id: "service-outbound-sales",
+    path: "/images/service-outbound-sales.png",
+    alt: "Outbound sales — structured multi-touch follow-up and prospecting",
+    gradient: ["#0D1120", "#131A28"],
+    label: "OUTBOUND",
+  },
+
+  "service-pipeline-mgmt": {
+    id: "service-pipeline-mgmt",
+    path: "/images/service-pipeline-mgmt.png",
+    alt: "Pipeline management — CRM tracking, dashboards and KPI accountability",
+    gradient: ["#091220", "#0F1A2A"],
+    label: "PIPELINE",
+  },
+
+  // ── Industries (9) ───────────────────────────────────────────────────────
+
+  "industry-epc": {
+    id: "industry-epc",
+    path: "/images/industry-epc.png",
+    alt: "EPC and environmental services — effluent and sewage treatment plant projects",
+    gradient: ["#0A1812", "#0F2018"],
+    label: "EPC",
+  },
+
+  "industry-precision-mfg": {
+    id: "industry-precision-mfg",
+    path: "/images/industry-precision-mfg.png",
+    alt: "Precision component manufacturing — OEM supply and CNC machined parts",
+    gradient: ["#101418", "#181C22"],
+    label: "PRECISION",
+  },
+
+  "industry-automation": {
+    id: "industry-automation",
+    path: "/images/industry-automation.png",
+    alt: "Industrial automation — enterprise automation systems and control",
+    gradient: ["#0F0D20", "#18162A"],
+    label: "AUTOMATION",
+  },
+
+  "industry-belts": {
+    id: "industry-belts",
+    path: "/images/industry-belts.png",
+    alt: "Industrial belt manufacturing — V belts, Poly V and export markets",
+    gradient: ["#1A1008", "#221608"],
+    label: "BELTS",
+  },
+
+  "industry-steel": {
+    id: "industry-steel",
+    path: "/images/industry-steel.png",
+    alt: "Steel and alloy trading — B2B distribution and MSME supply chain",
+    gradient: ["#141212", "#1E1818"],
+    label: "STEEL",
+  },
+
+  "industry-engineering-products": {
+    id: "industry-engineering-products",
+    path: "/images/industry-engineering-products.png",
+    alt: "Engineering product manufacturing — valves, pumps, fittings and components",
+    gradient: ["#0C1420", "#121C2A"],
+    label: "ENG. PRODUCTS",
+  },
+
+  "industry-machinery": {
+    id: "industry-machinery",
+    path: "/images/industry-machinery.png",
+    alt: "Machinery and capital equipment — industrial production and material handling",
+    gradient: ["#100E1C", "#181626"],
+    label: "MACHINERY",
+  },
+
+  "industry-b2b-tech": {
+    id: "industry-b2b-tech",
+    path: "/images/industry-b2b-tech.png",
+    alt: "B2B technology — industrial IoT, ERP and SaaS for manufacturing",
+    gradient: ["#081018", "#0E1820"],
+    label: "B2B TECH",
+  },
+
+  "industry-professional-services": {
+    id: "industry-professional-services",
+    path: "/images/industry-professional-services.png",
+    alt: "B2B professional services — testing, certification and industrial consulting",
+    gradient: ["#101418", "#161C22"],
+    label: "PROF. SERVICES",
+  },
+
+  // ── Case Studies (5) ─────────────────────────────────────────────────────
 
   "case-epc": {
     id: "case-epc",
-    path: "/assets/images/case-epc.jpg",
-    alt: "EPC and environmental services — effluent treatment plant project",
+    path: "/images/case-epc.png",
+    alt: "EPC & environmental services case study — pipeline development from referral dependency",
     gradient: ["#0A1A10", "#122A18"],
     label: "EPC",
   },
 
   "case-precision-mfg": {
     id: "case-precision-mfg",
-    path: "/assets/images/case-precision-mfg.jpg",
-    alt: "Precision component manufacturing — OEM supply chain",
+    path: "/images/case-precision-mfg.png",
+    alt: "Precision manufacturing MNC case study — OEM reach and decision-maker access",
     gradient: ["#0F1520", "#1A2030"],
     label: "MFG",
   },
 
   "case-automation": {
     id: "case-automation",
-    path: "/assets/images/case-automation.jpg",
-    alt: "Industrial automation — enterprise ABM engagement",
+    path: "/images/case-automation.png",
+    alt: "Industrial automation case study — enterprise ABM and C-suite engagement",
     gradient: ["#0D0A1C", "#18122C"],
     label: "ABM",
   },
 
   "case-belts": {
     id: "case-belts",
-    path: "/assets/images/case-belts.jpg",
-    alt: "Industrial belt manufacturing — international export expansion",
+    path: "/images/case-belts.png",
+    alt: "Industrial belt export case study — international importer identification",
     gradient: ["#1A0E08", "#2A1A10"],
     label: "EXPORT",
   },
 
   "case-steel": {
     id: "case-steel",
-    path: "/assets/images/case-steel.jpg",
-    alt: "Steel and alloy trading — MSME sales transformation",
+    path: "/images/case-steel.png",
+    alt: "Steel and alloy trading case study — MSME sales transformation",
     gradient: ["#161010", "#261A1A"],
     label: "TRADING",
+  },
+
+  // ── Blog / Insights (3) ──────────────────────────────────────────────────
+
+  "post-referral-pipelines": {
+    id: "post-referral-pipelines",
+    path: "/images/post-referral-pipelines.png",
+    alt: "Referral pipeline dependency — B2B industrial sales strategy",
+    gradient: ["#0B1622", "#152033"],
+    label: "PIPELINE",
+  },
+
+  "post-icp-problem": {
+    id: "post-icp-problem",
+    path: "/images/post-icp-problem.png",
+    alt: "ICP strategy for industrial sales — ideal customer profile",
+    gradient: ["#0D1A17", "#132A22"],
+    label: "STRATEGY",
+  },
+
+  "post-sales-team-structure": {
+    id: "post-sales-team-structure",
+    path: "/images/post-sales-team-structure.png",
+    alt: "B2B sales team structure for engineering companies",
+    gradient: ["#160D1F", "#221330"],
+    label: "SALES ORG",
   },
 };

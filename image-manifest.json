@@ -1,0 +1,263 @@
+[
+  {
+    "id": "hero-poster",
+    "prompt": "Wide interior of a modern Indian precision manufacturing facility seen from a low angle — long parallel rows of CNC machining centers under cool-white overhead LED lighting, warm deep-red (#cd3e2d) accent uplighting from floor-level strips along the base of each machine row, highly polished concrete floor reflecting both light sources with sharp mirror clarity, foreground machine in sharp focus, depth of field gradually softening toward the far end, cinematic sense of industrial scale and precision. No text, no logos, no watermarks anywhere in the frame. Sharp foreground detail, professional high-resolution photography, well-lit, avoid blur or haze except natural depth-of-field.",
+    "aspect": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "section": "hero",
+    "path": "public/images/hero-poster.png"
+  },
+  {
+    "id": "og-image",
+    "prompt": "A single premium matte-black leather portfolio folder open on a dark brushed-steel desk surface, a slim mechanical pencil placed diagonally across the open page, a small architectural succulent plant softly out of focus in the upper right background, a narrow warm deep-red (#cd3e2d) accent light from a desk lamp just off the left edge of frame casting a precise glow along the pencil barrel. Clean minimalist composition, landscape orientation, stark directional studio overhead with strong shadow definition. No text, no logos, no watermarks. Crisp sharp focus on folder and pencil, professional product photography, no blur.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 630,
+    "section": "og",
+    "path": "public/images/og-image.png"
+  },
+  {
+    "id": "service-b2b-lead-gen",
+    "prompt": "Overhead flat-lay shot looking straight down onto a dark slate surface — a precision engineering compass opened at 60 degrees positioned over a clean printed map showing India's industrial corridors (map place-names intentionally blurred and unreadable), surrounded by four small blank ceramic discs representing target companies, a single fine red (#cd3e2d) thread connecting two compass points. One sharp directional overhead studio light source from the upper left casting clean single shadows from every object. Tight editorial composition. No text, no logos, no watermarks. Crisp sharp detail across all elements, professional commercial flat-lay photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-b2b-lead-gen.png"
+  },
+  {
+    "id": "service-appointment-setting",
+    "prompt": "Side-profile portrait of a professional man in a well-fitted dark business shirt wearing a modern wireless headset, mid-call, seated at a clean minimal desk — strong warm rim-light from a tall window to his left creating a defined edge light on his face and shoulder, the background a softly blurred open-plan office with a large monthly calendar on the far wall (calendar dates visible as shapes but numerals non-readable). Short telephoto compression, shallow depth of field with sharp face and headset. No text, no logos, no watermarks. Sharp focus on subject, professional corporate portrait photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-appointment-setting.png"
+  },
+  {
+    "id": "service-abm",
+    "prompt": "Close-up still-life on a premium dark walnut desk — an open matte-black hardcover notebook with blank cream pages, a gold-nib fountain pen resting diagonally across the center of the open spread, and a small tight stack of three identical sealed dark-grey envelopes fanned slightly at the corner, one corner of the top envelope catching a warm deep-red (#cd3e2d) point-source accent light from just off the left frame edge. Tight macro composition, shallow depth of field graduated from sharp pen nib to soft envelope edges. No text, no logos, no watermarks. Sharp foreground detail, professional editorial still-life photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-abm.png"
+  },
+  {
+    "id": "service-demand-gen",
+    "prompt": "Wide-angle shot from a slightly elevated position looking across a large B2B industrial trade exhibition hall — two long parallel rows of exhibition stands with large backlit panel displays (all panel content intentionally blurred and unreadable), hundreds of professional visitors filling the aisles, overhead spot lights in a grid pattern creating warm amber pools on the aisle floor at regular intervals, a large hall ceiling with steel truss structure visible above. Slight motion blur on foreground visitors suggesting busy energy. No text, no logos, no watermarks. Sharp environmental architectural photography, well-lit throughout.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-demand-gen.png"
+  },
+  {
+    "id": "service-sales-outsourcing",
+    "prompt": "A focused team of three professionals — two women and one man — standing in a glass-walled meeting room around a portable whiteboard covered in colored sticky notes and connection lines (note text intentionally non-readable), all three pointing at different sections of the board with animated collaborative body language. Shot from just outside the glass wall using a short telephoto lens — the glass creates a very slight reflective sheen. Afternoon window light floods the room from behind the team with warm LED fill from ceiling above. No text, no logos, no watermarks. Sharp documentary corporate photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-sales-outsourcing.png"
+  },
+  {
+    "id": "service-sdr-outsourcing",
+    "prompt": "Close-up shot centered on a single open laptop screen showing a colorful CRM outreach pipeline dashboard — stage columns in dark teal and red (#cd3e2d) tones, card-style deal tiles visible as colored rectangles (all interface text intentionally blurred and non-readable), a professional woman's hand holding a fine-tip stylus hovering just above the trackpad beside the keyboard. Shallow depth of field with sharp hand and laptop bezel, warm desk-lamp glow from the right creating a subtle gradient on the desk surface. No text, no logos, no watermarks. Sharp on hand and screen, professional business photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-sdr-outsourcing.png"
+  },
+  {
+    "id": "service-inside-sales",
+    "prompt": "Low-angle wide shot sweeping across a modern open-plan sales floor — four professionals visible standing at height-adjustable desks with dual monitors, the space housed in an industrial loft with exposed dark steel beams above, warm Edison pendant bulbs hanging at intervals creating pools of amber light, the nearest figure's back and headset in sharp focus, mid-ground colleagues blurred but posturally recognizable as active and engaged. Shot from approximately knee height looking slightly upward. No text, no logos, no watermarks. Cinematic wide-angle, sharp foreground, professional architectural/corporate photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-inside-sales.png"
+  },
+  {
+    "id": "service-market-research",
+    "prompt": "Overhead looking-straight-down shot of a large printed world map spread across a dark conference table, with clusters of small deep-red (#cd3e2d) push-pins grouped around industrial cities in western India, fine red threads connecting pin clusters to secondary locations in the Middle East and Southeast Asia, three of the threads held taut by a small glass paperweight at the center. One directional overhead light source from upper left casting sharp individual shadows from each pin. No text, no logos, no watermarks. Sharp detail on map geography (place-names blurred) and pins, professional flat-lay photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-market-research.png"
+  },
+  {
+    "id": "service-outbound-sales",
+    "prompt": "Close-up of a professional man's hand holding a modern flagship smartphone in portrait orientation, the screen showing an active phone call interface (call duration digits intentionally blurred, contact name area blank), the other hand resting beside a small spiral-bound notepad with a roller pen — notepad pages blank — on a warm walnut desk, natural afternoon light entering from a window to the left creating strong directional sidelight. Shallow depth of field, sharp on both hands and device, soft background. No text, no logos, no watermarks. Professional lifestyle business photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-outbound-sales.png"
+  },
+  {
+    "id": "service-pipeline-mgmt",
+    "prompt": "Close-up of a large 34-inch curved ultrawide monitor in a dim, focused workspace — the screen showing a business pipeline analytics dashboard with a prominent funnel visualization in warm red-orange (#cd3e2d) gradient tones, a bar chart and KPI tiles visible (all chart labels and numbers intentionally blurred and non-readable). The monitor's warm display glow reflects softly off a cylindrical glass of water placed beside the keyboard, casting a diffuse red-amber tint on the dark desk surface to the right. No text, no logos, no watermarks. Sharp screen bezel and desk foreground, cinematic business technology photography, no external ambient light sources visible.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "services",
+    "path": "public/images/service-pipeline-mgmt.png"
+  },
+  {
+    "id": "industry-epc",
+    "prompt": "Aerial drone photograph taken at approximately 60 metres above a large effluent treatment plant — three circular concrete clarifier tanks in a triangular arrangement connected by raised walkway bridges, the water in the central clarifier showing pale turquoise-green, surrounding infrastructure including dosing buildings and pipe manifolds visible. Photographed at golden hour with the sun low on the horizon creating long warm orange shadows across the tank walls and walkways against a deep blue sky with scattered clouds. No text, no logos, no watermarks. Sharp detail, professional aerial photography, crisp high resolution.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-epc.png"
+  },
+  {
+    "id": "industry-precision-mfg",
+    "prompt": "Extreme close-up macro photograph of a freshly CNC-machined stainless steel precision-turned component — a cylindrical shaft with fine metric threads running across the center two-thirds of the frame, the thread ridges in razor-sharp focus with a bright cool studio specular highlight running as a clean line along the thread crest. The component rests on a gradient surface from near-white to very light grey. Shot with professional macro lens with studio three-point lighting — key from upper right, subtle fill from left. No text, no logos, no watermarks. Ultra-sharp macro photography, commercial product quality finish.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-precision-mfg.png"
+  },
+  {
+    "id": "industry-automation",
+    "prompt": "Wide shot of a modern industrial robotics manufacturing cell — one large orange-painted multi-axis industrial robot arm captured at mid-motion with intentional motion blur on the wrist and end-effector only (arm body sharp), surrounded by black aluminum safety fencing with three red column-mounted safety warning indicator lights (no text visible), dark polished factory floor reflecting the robot's form, dramatic cool-white LED uplighting from floor level on the robot body creating sharp shadow definition underneath each joint. No text, no logos, no watermarks. Professional industrial photography, sharp environment with selective motion blur on moving arm.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-automation.png"
+  },
+  {
+    "id": "industry-belts",
+    "prompt": "Commercial studio product shot of a single large industrial V-belt standing upright on a dark mirror-polished surface, photographed from a 25-degree low angle — the textured ribbed rubber surface across the upper arc of the belt in perfect sharp focus, a bright three-point studio lighting setup creating a crisp specular highlight line running along the top edge and a clean cast shadow on the reflective surface below, background fading to pure black from the right side. No text, no logos, no watermarks. Sharp commercial product photography, premium finish quality.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-belts.png"
+  },
+  {
+    "id": "industry-steel",
+    "prompt": "Ground-level wide-angle interior of a large B2B steel distribution warehouse — heavy steel coil rolls stacked on industrial racking to the viewer's left, flat-stock sheet metal bundles stacked vertically on the right, a single overhead sodium vapour luminaire casting a warm amber pool of light on the concrete floor at the midpoint of the aisle, linear perspective drawing the eye toward a large open loading bay door at the far end with cool exterior daylight beyond. Shot from ground level at approximately 18mm equivalent, full depth of field. No text, no logos, no watermarks. Sharp throughout, professional industrial architectural photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-steel.png"
+  },
+  {
+    "id": "industry-engineering-products",
+    "prompt": "Clean overhead flat-lay photography looking straight down at seven precision-engineered industrial valves and fittings — a mix of gate valves, ball valves, and flanged connectors — arranged in a loose balanced grid on a large brushed aluminium sheet. Large-format overhead diffuse studio lighting eliminating harsh shadows, each valve casting only a soft shadow, all surfaces showing natural silver-grey color of machined stainless steel and cast iron with clear finish differentiation between polished and brushed areas. No text, no logos, no watermarks. Sharp across all elements, professional commercial product photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-engineering-products.png"
+  },
+  {
+    "id": "industry-machinery",
+    "prompt": "Wide shot of a large CNC gantry milling machine in full operation inside a clean industrial workshop — visible coolant spray catching and scattering in the bright machine-tool lighting above the cutting zone, creating a fine metallic mist, a machinist in a blue work coat visible in the far background (out of focus) observing from behind a safety guard. Shot from floor level at a slightly upward 10-degree angle emphasizing the machine's height and mass, perspective lines converging to the rear. No text, no logos, no watermarks. Sharp foreground with realistic machining mist, professional industrial photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-machinery.png"
+  },
+  {
+    "id": "industry-b2b-tech",
+    "prompt": "Close-up of four compact IIoT gateway sensor modules mounted side-by-side on a standard DIN rail inside an open industrial control panel cabinet — the panel door open toward the viewer showing neatly bundled grey and red (#cd3e2d) wiring in cable channels, two of the sensors displaying small indicator LEDs glowing deep red and bright green, the nearest sensor in sharp macro focus, the rearmost in soft bokeh. Neutral overhead workshop lighting. No text, no logos, no watermarks. Sharp foreground detail, professional technical photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-b2b-tech.png"
+  },
+  {
+    "id": "industry-professional-services",
+    "prompt": "Documentary-style environmental portrait of two professionals inside a large industrial facility — one person in full orange PPE (hard hat, high-visibility vest, safety gloves) holding a metal clipboard at waist level, one person in business attire holding a slim dark tablet (screen off). Both figures are looking at the same point off-camera to the right, bodies angled slightly toward each other. Strong morning light streams down through a factory skylight above them forming a defined column of light in which both figures partially stand, the factory floor and machinery receding into shadow behind. No text, no logos, no watermarks. Sharp documentary corporate photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-professional-services.png"
+  },
+  {
+    "id": "case-epc",
+    "prompt": "Wide interior shot of an operating effluent treatment plant pump room — a long bank of six stainless steel centrifugal chemical dosing pumps mounted on a structural steel frame, thick grey and red (#cd3e2d) pipework rising from each pump head and connecting via manifold above, polished pipe flanges catching warm amber sodium overhead light, the floor below the pump array showing a wet epoxy surface with a shallow puddle reflecting the lights. Shot from a low side angle looking along the pump bank to emphasize repetition and scale. No text, no logos, no watermarks. Sharp, professional industrial photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "cases",
+    "path": "public/images/case-epc.png"
+  },
+  {
+    "id": "case-precision-mfg",
+    "prompt": "A pair of gloved hands (grey nitrile gloves) lifting a single small precision-machined aluminium component from a flat quality inspection tray under bright cool clinical inspection lighting — the component a 40mm turned part with a collar feature held between thumb and forefinger with the machined surface catching the light, a row of six identical components in the background tray slightly blurred, crisp hard shadow beneath the lifted component on the tray surface. Shot from eye level at a slight downward angle. No text, no logos, no watermarks. Sharp macro foreground, professional industrial quality-control photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "cases",
+    "path": "public/images/case-precision-mfg.png"
+  },
+  {
+    "id": "case-automation",
+    "prompt": "A premium industrial automation control panel photographed from a low frontal angle looking slightly upward — the panel face showing a symmetrical grid of illuminated tactile push buttons in alternating cool blue and warm deep-red (#cd3e2d) colors, a large landscape HMI touchscreen mounted flush in the upper center section of the panel (screen surface showing only a subtle reflection of studio lights, interface not readable), the panel enclosure finished in dark charcoal powder coat with brushed stainless steel trim. Dramatic two-source studio lighting from upper left key and right-side fill. No text, no logos, no watermarks. Sharp commercial industrial product photography, premium finish.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "cases",
+    "path": "public/images/case-automation.png"
+  },
+  {
+    "id": "case-belts",
+    "prompt": "A loaded wooden shipping pallet stacked with uniformly boxed industrial products (boxes plain brown kraft, no text) in the foreground of a large warehouse loading bay, photographed from mid-distance showing the full pallet height. Through the open loading bay roller door behind and to the right, the tail end of a container truck is partially visible in late afternoon golden light flooding into the bay. A yellow forklift is partially visible at the extreme left edge, slightly out of focus. Industrial overhead lights inside the bay supplement the warm exterior light. No text, no logos, no watermarks. Sharp foreground pallet detail, professional logistics and industrial photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "cases",
+    "path": "public/images/case-belts.png"
+  },
+  {
+    "id": "case-steel",
+    "prompt": "Ground-level shot inside a steel service center — a yellow industrial counterbalance forklift carrying a bundle of four steel I-beams captured during a turn, the beam bundle and forks showing intentional lateral motion blur while the background racking remains sharp, depth of perspective showing heavy-duty steel racking loaded with sections and coils receding toward the far end, a grid of cool industrial LED luminaires above creating pools of blue-white light on the concrete floor with orange forklift safety zone markings (no text). No text, no logos, no watermarks. Sharp background environment, selective motion blur on forklift, professional industrial photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "cases",
+    "path": "public/images/case-steel.png"
+  },
+  {
+    "id": "post-referral-pipelines",
+    "prompt": "Long-exposure aerial night photograph of a major multi-level highway interchange — multiple lanes of vehicle light trails forming smooth curving arcs of warm orange (outbound) and cool white (inbound) against dark grey asphalt surfaces, captured from a drone at approximately 80 metres with a 4-second exposure. The complexity of intersecting flows is visible: on-ramps spiralling, main lanes sweeping wide, exit arcs curving. No text, no logos, no watermarks. Sharp structural detail of the road surfaces with smooth light trail streaks, professional aerial long-exposure photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/post-referral-pipelines.png"
+  },
+  {
+    "id": "post-icp-problem",
+    "prompt": "Close-up of a professional optical surveying level or precision theodolite instrument — the focusing ring and eyepiece assembly in razor-sharp macro focus, the engraved calibration markings on the instrument's horizontal circle visible as decorative geometric marks (non-readable at this scale), the instrument body finished in matte black and polished aluminium, warm directional sidelight from the left creating a strong specular highlight along the eyepiece barrel and a clean shadow on the right side. Blurred industrial workshop environment softly visible behind. No text, no logos, no watermarks. Sharp precision instrument macro photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/post-icp-problem.png"
+  },
+  {
+    "id": "post-sales-team-structure",
+    "prompt": "A focused four-person professional team — two women and two men in smart business attire — standing around a standing-height round table in a bright modern corporate office, all four people leaning in toward the center of the table where flat printed documents lie face-down (contents not visible), animated but clearly collaborative body language with one person gesturing toward another. Bright natural window light streaming from floor-to-ceiling glazing on the right side of the frame, supplemented by warm pendant lights above. Shot from a mid-distance eye-level angle. No text, no logos, no watermarks. Sharp, professional corporate photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/post-sales-team-structure.png"
+  }
+]

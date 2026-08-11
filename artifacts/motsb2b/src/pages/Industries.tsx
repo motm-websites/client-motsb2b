@@ -1,43 +1,54 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { ImagePanel } from "@/components/ImagePanel";
+import { images } from "@/data/images";
 
 const industries = [
   {
+    imageId: "industry-epc",
     title: "EPC & Environmental Services",
-    desc: "Engineering, procurement, and construction companies — including ETP and STP turnkey project providers — selling to industrial estates, process industries, and municipal bodies with complex, long-cycle procurement processes."
+    desc: "Engineering, procurement, and construction companies — including ETP and STP turnkey project providers — selling to industrial estates, process industries, and municipal bodies with complex, long-cycle procurement processes.",
   },
   {
+    imageId: "industry-precision-mfg",
     title: "Precision Component Manufacturing & OEM Supply",
-    desc: "CNC machined components, forged and cast parts, and precision sub-assemblies supplied to OEMs, Tier-1 manufacturers, and export markets. Businesses competing on quality, tolerance, and technical specification."
+    desc: "CNC machined components, forged and cast parts, and precision sub-assemblies supplied to OEMs, Tier-1 manufacturers, and export markets. Businesses competing on quality, tolerance, and technical specification.",
   },
   {
+    imageId: "industry-automation",
     title: "Industrial Automation",
-    desc: "Systems integrators, PLC/SCADA vendors, automation solution providers, and enterprise-segment capital equipment companies where C-suite and engineering leadership are the primary buying decision-makers."
+    desc: "Systems integrators, PLC/SCADA vendors, automation solution providers, and enterprise-segment capital equipment companies where C-suite and engineering leadership are the primary buying decision-makers.",
   },
   {
+    imageId: "industry-belts",
     title: "Industrial Belt Manufacturing & Export",
-    desc: "Manufacturers and exporters of industrial belts, conveyor systems, and transmission products — including companies seeking to identify qualified importers, distributors, and OEM buyers in international markets."
+    desc: "Manufacturers and exporters of industrial belts, conveyor systems, and transmission products — including companies seeking to identify qualified importers, distributors, and OEM buyers in international markets.",
   },
   {
+    imageId: "industry-steel",
     title: "Steel & Alloy Trading",
-    desc: "B2B steel and alloy traders supplying fabricators, manufacturers, and engineering workshops. Businesses where customer acquisition discipline and repeat-order systems determine revenue predictability."
+    desc: "B2B steel and alloy traders supplying fabricators, manufacturers, and engineering workshops. Businesses where customer acquisition discipline and repeat-order systems determine revenue predictability.",
   },
   {
+    imageId: "industry-engineering-products",
     title: "Engineering Product Manufacturing",
-    desc: "Manufacturers of engineered industrial products — valves, pumps, fittings, fasteners, heat exchangers, and related components — selling to process industries, OEMs, and project contractors."
+    desc: "Manufacturers of engineered industrial products — valves, pumps, fittings, fasteners, heat exchangers, and related components — selling to process industries, OEMs, and project contractors.",
   },
   {
+    imageId: "industry-machinery",
     title: "Machinery & Capital Equipment",
-    desc: "Manufacturers and dealers of industrial machinery, production systems, material handling equipment, and test and measurement instruments — where long sales cycles and multi-stakeholder procurement are the norm."
+    desc: "Manufacturers and dealers of industrial machinery, production systems, material handling equipment, and test and measurement instruments — where long sales cycles and multi-stakeholder procurement are the norm.",
   },
   {
+    imageId: "industry-b2b-tech",
     title: "B2B Technology",
-    desc: "Industrial software, IoT, ERP, and SaaS platforms selling to manufacturing and engineering enterprises in India. Companies where technical credibility must be established before commercial discussions begin."
+    desc: "Industrial software, IoT, ERP, and SaaS platforms selling to manufacturing and engineering enterprises in India. Companies where technical credibility must be established before commercial discussions begin.",
   },
   {
+    imageId: "industry-professional-services",
     title: "B2B Professional Services",
-    desc: "Testing, certification, calibration, inspection, consulting, and other industrial professional services companies where client acquisition is relationship-dependent and systematic business development is typically absent."
-  }
+    desc: "Testing, certification, calibration, inspection, consulting, and other industrial professional services companies where client acquisition is relationship-dependent and systematic business development is typically absent.",
+  },
 ];
 
 export function Industries() {
@@ -83,17 +94,27 @@ export function Industries() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: (idx % 2) * 0.08 }}
-                className="card-base p-8 md:p-10 flex flex-col"
+                className="card-base overflow-hidden flex flex-col"
               >
-                <div className="w-10 h-10 rounded bg-[rgba(212,98,42,0.12)] border border-primary/20 flex items-center justify-center mb-6 shrink-0">
-                  <span className="font-mono text-primary text-xs font-bold">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
+                {/* Industry image */}
+                <ImagePanel
+                  entry={images[ind.imageId]}
+                  aspectClass="aspect-video"
+                  className="rounded-none shrink-0"
+                />
+
+                {/* Card content */}
+                <div className="p-8 md:p-10 flex flex-col flex-1">
+                  <div className="w-10 h-10 rounded bg-[rgba(212,98,42,0.12)] border border-primary/20 flex items-center justify-center mb-5 shrink-0">
+                    <span className="font-mono text-primary text-xs font-bold">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3 className="text-xl md:text-2xl font-medium mb-4">{ind.title}</h3>
+                  <p className="body-text text-muted-foreground text-sm leading-relaxed">
+                    {ind.desc}
+                  </p>
                 </div>
-                <h3 className="text-xl md:text-2xl font-medium mb-4">{ind.title}</h3>
-                <p className="body-text text-muted-foreground text-sm leading-relaxed">
-                  {ind.desc}
-                </p>
               </motion.div>
             ))}
           </div>
