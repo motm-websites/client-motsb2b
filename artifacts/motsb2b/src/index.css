@@ -65,7 +65,7 @@
   --foreground: 0 0% 10%;           /* #1a1a1a — dark charcoal body text */
 
   --border: 0 0% 86%;               /* #dbdbdb — refined, slightly crisper border */
-  --card: 34 14% 97%;               /* #f8f7f4 — warm off-white card surfaces */
+  --card: 0 0% 100%;                /* #ffffff — pure white card surfaces */
   --card-foreground: 0 0% 10%;
   --card-border: 0 0% 86%;
 

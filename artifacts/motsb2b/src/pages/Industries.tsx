@@ -143,7 +143,7 @@ export function Industries() {
       </section>
 
       {/* Company Profiles */}
-      <section className="py-24 px-6 bg-card border-t border-border">
+      <section className="py-24 px-6 bg-[#f8f8f8] border-t border-border">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

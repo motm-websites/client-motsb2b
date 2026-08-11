@@ -402,7 +402,7 @@ export function Work() {
       </section>
 
       {/* Cross-Case Proof Themes */}
-      <section className="py-24 px-6 bg-card border-y border-border">
+      <section className="py-24 px-6 bg-[#f8f8f8] border-y border-border">
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

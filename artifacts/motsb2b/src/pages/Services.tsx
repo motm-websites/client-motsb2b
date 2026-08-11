@@ -174,62 +174,101 @@ export function Services() {
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="pb-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {services.map((service, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -5, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.55, delay: Math.min(idx * 0.09, 0.36) }}
-                className="card-base overflow-hidden flex flex-col"
-              >
-                {/* Service image */}
-                <ImagePanel
-                  entry={images[service.imageId]}
-                  aspectClass="aspect-video"
-                  className="rounded-none shrink-0"
-                />
+      {/* Services — Alternating Editorial */}
+      <section className="px-6 pb-8">
+        <div className="max-w-7xl mx-auto divide-y divide-border">
+          {services.map((service, idx) => (
+            <div key={idx} className="py-16 md:py-24">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-24 items-center">
 
-                {/* Card content */}
-                <div className="p-8 md:p-10 flex flex-col flex-1">
-                  <div className="flex items-center gap-3 mb-6">
-                    <span className="font-mono text-xs text-primary font-medium w-6 tabular-nums">
+                {/* ── Image ── */}
+                <motion.div
+                  className={idx % 2 === 1 ? "md:order-2" : ""}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  {/* Shadow wrapper — keeps shadow visible outside overflow-hidden boundary */}
+                  <div className="rounded-2xl shadow-[0_14px_48px_rgba(0,0,0,0.14),0_3px_12px_rgba(0,0,0,0.07)]">
+                    <ImagePanel
+                      entry={images[service.imageId]}
+                      aspectClass="aspect-[4/3]"
+                      className="rounded-2xl"
+                    />
+                  </div>
+                </motion.div>
+
+                {/* ── Content ── */}
+                <motion.div
+                  className={idx % 2 === 1 ? "md:order-1" : ""}
+                  initial={{ opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+                >
+                  {/* Large display number */}
+                  <div className="mb-1 leading-none select-none">
+                    <span
+                      className="font-mono font-black leading-none"
+                      style={{
+                        fontSize: "clamp(4rem, 7vw, 6.5rem)",
+                        backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        backgroundClip: "text",
+                        opacity: 0.82,
+                      }}
+                    >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <div className="h-px flex-1 bg-border" />
                   </div>
 
-                  <h2 className="text-2xl md:text-3xl font-semibold mb-3">{service.title}</h2>
-                  <p className="text-primary font-medium text-sm mb-5 leading-snug">{service.subhead}</p>
-                  <p className="body-text text-muted-foreground mb-8 text-sm leading-relaxed flex-1">
+                  <h2
+                    className="font-bold font-sans text-foreground mb-3 leading-tight tracking-tight"
+                    style={{ fontSize: "clamp(1.75rem, 2.8vw, 2.25rem)" }}
+                  >
+                    {service.title}
+                  </h2>
+
+                  <p className="text-primary font-semibold text-[0.9375rem] mb-5 leading-snug">
+                    {service.subhead}
+                  </p>
+
+                  <p className="text-muted-foreground text-[0.9375rem] leading-relaxed mb-8 max-w-[52ch]">
                     {service.body}
                   </p>
 
+                  {/* Key Activities */}
                   <div>
-                    <span className="text-eyebrow mb-3 block">Key activities</span>
-                    <ul className="flex flex-col gap-2">
+                    <span className="text-eyebrow mb-4 block">Key Activities</span>
+                    <ul className="flex flex-col gap-[10px]">
                       {service.activities.map((item, i) => (
                         <li key={i} className="flex gap-3 items-start">
-                          <span className="text-primary shrink-0 mt-1 font-mono text-xs">·</span>
-                          <span className="font-mono text-xs text-foreground leading-relaxed">{item}</span>
+                          {/* Gradient dot marker */}
+                          <span
+                            className="shrink-0 rounded-full mt-[7px]"
+                            style={{
+                              width: "6px",
+                              height: "6px",
+                              background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                            }}
+                          />
+                          <span className="text-sm text-foreground leading-relaxed">{item}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                </motion.div>
+
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* Operating Model */}
-      <section className="py-16 px-6 bg-card border-y border-border">
+      <section className="py-16 px-6 bg-[#f8f8f8] border-y border-border">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -352,7 +391,7 @@ export function Services() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 px-6 bg-card border-t border-border">
+      <section className="py-24 px-6 bg-[#f8f8f8] border-t border-border">
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
