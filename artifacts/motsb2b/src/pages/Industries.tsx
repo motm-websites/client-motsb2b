@@ -117,7 +117,7 @@ export function Industries() {
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h3 className="text-xl md:text-2xl font-medium mb-4">{ind.title}</h3>
+                  <h3 className="text-2xl md:text-3xl font-semibold mb-4">{ind.title}</h3>
                   <p className="body-text text-muted-foreground text-sm leading-relaxed">
                     {ind.desc}
                   </p>

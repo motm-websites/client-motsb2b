@@ -204,7 +204,7 @@ export function Services() {
                     <div className="h-px flex-1 bg-border" />
                   </div>
 
-                  <h2 className="text-xl md:text-2xl font-semibold mb-3">{service.title}</h2>
+                  <h2 className="text-2xl md:text-3xl font-semibold mb-3">{service.title}</h2>
                   <p className="text-primary font-medium text-sm mb-5 leading-snug">{service.subhead}</p>
                   <p className="body-text text-muted-foreground mb-8 text-sm leading-relaxed flex-1">
                     {service.body}

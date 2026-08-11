@@ -318,7 +318,7 @@ export function Work() {
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-8 pb-8 border-b border-border">
                   <div>
-                    <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-1">{study.sector}</h2>
+                    <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-1">{study.sector}</h2>
                     <span className="font-mono text-xs text-muted-foreground">{study.tag}</span>
                   </div>
                   <span className="shrink-0 font-mono text-xs text-primary bg-[rgba(205,62,45,0.10)] border border-primary/20 px-3 py-1.5 rounded self-start">
@@ -427,7 +427,7 @@ export function Work() {
               >
                 <div className="flex items-center gap-3">
                   <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
-                  <h3 className="font-semibold text-foreground text-sm">{t.theme}</h3>
+                  <h3 className="font-semibold text-foreground text-base">{t.theme}</h3>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed pl-5">{t.detail}</p>
               </motion.div>

@@ -263,7 +263,7 @@ function Accordion({ items }: { items: { q: string; a: string }[] }) {
             onClick={() => setOpen(open === idx ? null : idx)}
             className="w-full flex items-center justify-between gap-6 py-6 text-left"
           >
-            <span className="font-sans font-semibold text-foreground text-base md:text-lg">{item.q}</span>
+            <span className="font-sans font-semibold text-foreground text-lg md:text-xl">{item.q}</span>
             <span
               className={`shrink-0 w-6 h-6 rounded-full border border-border flex items-center justify-center text-primary transition-transform duration-200 ${open === idx ? "rotate-45" : ""}`}
             >
@@ -409,7 +409,7 @@ export function Home() {
               <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-7 block">
                 B2B GROWTH &amp; SALES EXECUTION
               </span>
-              <h1 className="font-sans font-bold text-[clamp(2.6rem,5.5vw,4.5rem)] leading-[1.05] tracking-tight text-white mb-8 max-w-[780px]">
+              <h1 className="heading-1 text-white mb-8 max-w-[780px]">
                 Many businesses have potential.{" "}
                 <span style={{ color: "#d90a2c" }}>
                   Few build{" "}
@@ -526,7 +526,7 @@ export function Home() {
                 className="rounded-2xl border border-border bg-card p-8 hover:border-primary/40 transition-colors"
               >
                 <span className="font-mono text-xs text-primary mb-4 block">{String(idx + 1).padStart(2, "0")}</span>
-                <h3 className="font-sans font-semibold text-xl text-foreground mb-3">{p.title}</h3>
+                <h3 className="font-sans font-semibold text-2xl text-foreground mb-4">{p.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{p.desc}</p>
               </motion.div>
             ))}
@@ -641,7 +641,7 @@ export function Home() {
                 className="rounded-2xl border border-border bg-background p-7 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
                 <span className="font-mono text-2xl font-bold text-primary block mb-4">{step.n}</span>
-                <h3 className="font-sans font-semibold text-foreground text-base mb-3">{step.title}</h3>
+                <h3 className="font-sans font-semibold text-foreground text-xl mb-3">{step.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
@@ -677,7 +677,7 @@ export function Home() {
                 className="rounded-2xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
                 <span className="font-mono text-3xl font-bold text-primary block mb-5">{step.n}</span>
-                <h3 className="font-sans font-semibold text-foreground text-xl mb-3">{step.title}</h3>
+                <h3 className="font-sans font-semibold text-foreground text-2xl mb-3">{step.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
@@ -715,7 +715,7 @@ export function Home() {
                 transition={{ duration: 0.5, delay: idx * 0.07 }}
                 className="rounded-2xl border border-border bg-background p-7 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
-                <h3 className="font-sans font-semibold text-foreground text-lg mb-3">{t.role}</h3>
+                <h3 className="font-sans font-semibold text-foreground text-xl mb-3">{t.role}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{t.desc}</p>
               </motion.div>
             ))}
@@ -807,7 +807,7 @@ export function Home() {
                 <div className="w-10 h-10 rounded-full bg-[rgba(205,62,45,0.12)] border border-primary/20 flex items-center justify-center mx-auto mb-4">
                   <span className="font-mono text-primary text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
                 </div>
-                <h3 className="font-sans font-semibold text-foreground text-sm mb-2">{team.name}</h3>
+                <h3 className="font-sans font-semibold text-foreground text-base mb-2">{team.name}</h3>
                 <p className="text-muted-foreground text-xs leading-snug">{team.sub}</p>
               </motion.div>
             ))}
@@ -904,7 +904,7 @@ export function Home() {
                 />
                 <div className="p-8 flex flex-col flex-1">
                   <span className="font-mono text-xs text-primary mb-2">{String(idx + 1).padStart(2, "0")}</span>
-                  <h3 className="font-sans font-semibold text-foreground text-lg mb-1">{cs.sector}</h3>
+                  <h3 className="font-sans font-semibold text-foreground text-2xl mb-1">{cs.sector}</h3>
                   <span className="font-mono text-xs text-muted-foreground mb-5">{cs.tag}</span>
                   <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-6">{cs.headline}</p>
                   <Link href="/work" className="text-primary text-sm font-medium hover:underline inline-flex items-center gap-1">
@@ -964,7 +964,7 @@ export function Home() {
                     <span className="font-mono text-xs text-muted-foreground">{post.time} read</span>
                   </div>
                   <Link href={`/insights/${post.slug}`}>
-                    <h3 className="font-sans font-semibold text-foreground text-base mb-3 leading-snug group-hover:text-primary transition-colors">{post.title}</h3>
+                    <h3 className="font-sans font-semibold text-foreground text-xl mb-3 leading-snug group-hover:text-primary transition-colors">{post.title}</h3>
                   </Link>
                   <p className="text-muted-foreground text-sm leading-relaxed mb-6">{post.excerpt}</p>
                   <Link href={`/insights/${post.slug}`} className="text-primary text-sm font-medium hover:underline inline-flex items-center gap-1">
