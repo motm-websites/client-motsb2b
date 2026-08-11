@@ -307,7 +307,7 @@ function FeatureTabs() {
             className={`px-5 py-4 text-left text-sm font-medium transition-colors shrink-0 border-r md:border-r-0 md:border-b border-border last:border-0 ${
               active === idx
                 ? "bg-[rgba(205,62,45,0.10)] text-primary border-r-2 md:border-r-0 md:border-l-2 border-primary"
-                : "text-muted-foreground hover:text-foreground hover:bg-[rgba(255,255,255,0.02)]"
+                : "text-muted-foreground hover:text-foreground hover:bg-[rgba(0,0,0,0.04)]"
             }`}
           >
             <span className="font-mono text-xs text-primary block mb-1">{String(idx + 1).padStart(2, "0")}</span>
@@ -980,7 +980,7 @@ function QuickContactForm() {
       className="rounded-2xl border border-border bg-background p-8 flex flex-col gap-5"
     >
       {isError && (
-        <div role="alert" className="p-3 bg-red-950/40 border border-red-800/50 rounded-md text-xs text-red-300">
+        <div role="alert" className="p-3 bg-red-50 border border-red-200 rounded-md text-xs text-red-700">
           {errorMsg}
         </div>
       )}

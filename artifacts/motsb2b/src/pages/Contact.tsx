@@ -167,7 +167,7 @@ export function Contact() {
                 <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
                   {/* Error banner */}
                   {isError && (
-                    <div role="alert" className="p-4 bg-red-950/40 border border-red-800/50 rounded-lg text-sm text-red-300">
+                    <div role="alert" className="p-4 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
                       {errorMsg}
                     </div>
                   )}

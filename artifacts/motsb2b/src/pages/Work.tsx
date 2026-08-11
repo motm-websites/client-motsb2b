@@ -332,7 +332,7 @@ export function Work() {
                 </div>
 
                 {/* Client profile */}
-                <div className="mb-10 p-5 bg-[rgba(255,255,255,0.02)] rounded-lg border border-border">
+                <div className="mb-10 p-5 bg-[rgba(0,0,0,0.02)] rounded-lg border border-border">
                   <span className="text-eyebrow mb-2 block">Client profile</span>
                   <p className="text-sm leading-relaxed text-muted-foreground">{study.profile}</p>
                 </div>

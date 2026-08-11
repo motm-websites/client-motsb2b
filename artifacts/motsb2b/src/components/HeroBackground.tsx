@@ -87,8 +87,8 @@ export function HeroBackground({ posterEntry, clips = [] }: HeroBackgroundProps)
         </video>
       )}
 
-      {/* Dark overlay — keeps text readable over any background */}
-      <div className="absolute inset-0 bg-background/65" />
+      {/* Light overlay — keeps dark charcoal text readable over any background image */}
+      <div className="absolute inset-0 bg-background/88" />
     </div>
   );
 }
