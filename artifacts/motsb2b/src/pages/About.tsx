@@ -17,6 +17,19 @@ const differentiators = [
   "Retainer plus commission model available — aligns MOTSB2B incentives with client revenue outcomes.",
 ];
 
+const principles = [
+  "Customer success first.",
+  "Protect trust.",
+  "Be transparent.",
+  "Never overpromise.",
+  "Focus on long-term relationships.",
+  "Build systems rather than heroics.",
+  "Continuously improve.",
+  "Measure performance.",
+  "Learn from failures.",
+  "Create value before seeking rewards.",
+];
+
 export function About() {
   const fadeInUp = {
     hidden: { opacity: 0, y: 20 },
@@ -64,7 +77,7 @@ export function About() {
         </div>
       </section>
 
-      {/* Core Principles */}
+      {/* Core Principles / Approach */}
       <section className="py-24 px-6 bg-card border-y border-border">
         <div className="max-w-4xl mx-auto">
           <motion.div
@@ -117,8 +130,42 @@ export function About() {
         </div>
       </section>
 
-      {/* What makes us different */}
-      <section className="py-24 md:py-32 px-6">
+      {/* Operating Principles */}
+      <section className="py-24 md:py-32 px-6 bg-background">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="mb-16"
+          >
+            <span className="text-eyebrow mb-4 block">HOW WE OPERATE</span>
+            <h2 className="heading-2">Our internal principles.</h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+            {principles.map((principle, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.4, delay: (idx % 2) * 0.06 }}
+                className="flex gap-4 items-start py-5 border-b border-border last:border-b-0 md:odd:pr-12 md:even:pl-12 md:even:border-l md:even:border-border"
+              >
+                <span className="font-mono text-primary text-xs shrink-0 mt-1 tabular-nums font-medium">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <p className="text-foreground font-medium text-sm leading-relaxed">{principle}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Differentiators */}
+      <section className="py-24 px-6 bg-card border-y border-border">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -152,7 +199,7 @@ export function About() {
       </section>
 
       {/* What we are not */}
-      <section className="py-24 px-6 bg-card border-y border-border">
+      <section className="py-24 px-6 bg-background">
         <div className="max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -181,7 +228,7 @@ export function About() {
       </section>
 
       {/* Team */}
-      <section className="py-24 px-6">
+      <section className="py-24 px-6 bg-card border-t border-border">
         <div className="max-w-3xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

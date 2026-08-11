@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -48,19 +48,16 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root {
-  --background: 16 17% 17%; /* #0E0F0F mapped closely to 16 17 17 HSL but adjusting for lightness slightly to represent 0E0F0F: HSL is 180, 4%, 6% actually, wait. 0E0F0F -> H:180 S:4 L:6 */
-  /* Actually:
-  #0E0F0F -> H=180, S=4%, L=6%
-  #161818 -> H=180, S=5%, L=9%
-  #1F2121 -> H=180, S=4%, L=13%
-  #2A2D2D -> H=180, S=4%, L=17%
-  #F0EEEB -> H=40, S=13%, L=93%
-  #8A9090 -> H=180, S=4%, L=55%
-  #545C5C -> H=180, S=4%, L=35%
-  #D4622A -> H=19, S=67%, L=50%
-  */
+/*
+  Brand palette (detected from source site):
+  Primary accent: #cd3e2d  → HSL(6, 64%, 49%)
+  Background:     #0E0F0F  → HSL(180, 4%, 6%)
+  Card:           #161818  → HSL(180, 5%, 9%)
+  Foreground:     #F0EEEB  → HSL(40, 13%, 93%)
+  Fonts: Figtree (headings) + Outfit (body)
+*/
 
+:root {
   --background: 180 4% 6%;
   --foreground: 40 13% 93%;
 
@@ -73,7 +70,8 @@
   --popover-foreground: 40 13% 93%;
   --popover-border: 180 4% 17%;
 
-  --primary: 19 67% 50%;
+  /* #cd3e2d — brand red detected from source site */
+  --primary: 6 64% 49%;
   --primary-foreground: 0 0% 100%;
 
   --secondary: 180 4% 35%;
@@ -82,17 +80,17 @@
   --muted: 180 4% 13%;
   --muted-foreground: 180 4% 55%;
 
-  --accent: 19 67% 50%;
+  --accent: 6 64% 49%;
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 70% 50%;
   --destructive-foreground: 0 0% 100%;
 
   --input: 180 4% 17%;
-  --ring: 19 67% 50%;
+  --ring: 6 64% 49%;
 
-  --app-font-sans: 'Space Grotesk', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --app-font-sans: 'Figtree', sans-serif;
+  --font-body: 'Outfit', sans-serif;
   --app-font-mono: Menlo, monospace;
   --radius: 14px;
 }
@@ -107,18 +105,18 @@
   --popover: 180 5% 9%;
   --popover-foreground: 40 13% 93%;
   --popover-border: 180 4% 17%;
-  --primary: 19 67% 50%;
+  --primary: 6 64% 49%;
   --primary-foreground: 0 0% 100%;
   --secondary: 180 4% 35%;
   --secondary-foreground: 40 13% 93%;
   --muted: 180 4% 13%;
   --muted-foreground: 180 4% 55%;
-  --accent: 19 67% 50%;
+  --accent: 6 64% 49%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 70% 50%;
   --destructive-foreground: 0 0% 100%;
   --input: 180 4% 17%;
-  --ring: 19 67% 50%;
+  --ring: 6 64% 49%;
 }
 
 @layer base {
@@ -148,17 +146,19 @@
     font-size: clamp(3rem, 6vw, 6rem);
     letter-spacing: -0.02em;
     line-height: 1.1;
+    font-weight: 700;
   }
 
   .heading-2 {
     font-size: clamp(2rem, 4vw, 3.5rem);
     letter-spacing: -0.01em;
     line-height: 1.2;
+    font-weight: 600;
   }
 
   .body-text {
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
     max-width: 70ch;
   }
   @media (min-width: 768px) {
@@ -173,9 +173,9 @@
     border-radius: var(--radius);
     transition: border-color 0.2s ease;
   }
-  
+
   .card-base:hover {
-    border-color: hsl(var(--accent));
+    border-color: hsl(var(--accent) / 0.6);
   }
 
   .btn-primary {
@@ -183,15 +183,16 @@
     color: white;
     border-radius: 6px;
     padding: 12px 24px;
-    font-weight: 500;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    letter-spacing: 0.01em;
   }
 
   .btn-primary:hover {
-    background-color: #E07040;
+    background-color: hsl(6 64% 56%);
   }
 
   .btn-secondary {
@@ -208,14 +209,14 @@
   }
 
   .btn-secondary:hover {
-    border-color: hsl(var(--accent));
+    border-color: hsl(var(--accent) / 0.6);
   }
-  
+
   .blueprint-grid {
     background-size: 40px 40px;
     background-image:
-      linear-gradient(to right, rgba(212, 98, 42, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(212, 98, 42, 0.03) 1px, transparent 1px);
+      linear-gradient(to right, rgba(205, 62, 45, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(205, 62, 45, 0.03) 1px, transparent 1px);
   }
 }
 
@@ -231,7 +232,7 @@
   width: 100%;
   height: 2px;
   background-color: hsl(var(--accent));
-  opacity: 0.15;
+  opacity: 0.12;
   animation: scanline 8s linear infinite;
   pointer-events: none;
 }

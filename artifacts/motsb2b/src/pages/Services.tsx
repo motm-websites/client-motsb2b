@@ -101,7 +101,7 @@ const services = [
   {
     title: "Outbound Sales",
     subhead: "Proactive, persistent, and disciplined outreach.",
-    body: "Execute structured outbound across multiple channels with consistent cadences and the follow-up discipline that Indian industrial sales actually demands. Most deals are won on the fifth, sixth, or seventh contact — not the first.",
+    body: "Execute structured outbound across multiple channels with consistent cadences and the follow-up discipline that industrial sales demands. Most deals are won on the fifth, sixth, or seventh contact — not the first.",
     activities: [
       "Multi-channel outbound strategy",
       "Disciplined follow-up cadences",
@@ -157,7 +157,7 @@ export function Services() {
       </section>
 
       {/* Services Grid */}
-      <section className="pb-32 px-6">
+      <section className="pb-16 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {services.map((service, idx) => (
@@ -176,7 +176,7 @@ export function Services() {
                   <div className="h-px flex-1 bg-border" />
                 </div>
 
-                <h2 className="text-xl md:text-2xl font-medium mb-3">{service.title}</h2>
+                <h2 className="text-xl md:text-2xl font-semibold mb-3">{service.title}</h2>
                 <p className="text-primary font-medium text-sm mb-5 leading-snug">{service.subhead}</p>
                 <p className="body-text text-muted-foreground mb-8 text-sm leading-relaxed flex-1">
                   {service.body}
@@ -199,7 +199,7 @@ export function Services() {
         </div>
       </section>
 
-      {/* Operating Model Note */}
+      {/* Operating Model */}
       <section className="py-16 px-6 bg-card border-y border-border">
         <div className="max-w-4xl mx-auto">
           <motion.div
@@ -216,8 +216,114 @@ export function Services() {
         </div>
       </section>
 
+      {/* Pricing */}
+      <section className="py-24 px-6 bg-background">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="mb-16"
+          >
+            <span className="text-eyebrow mb-4 block">INVESTMENT</span>
+            <h2 className="heading-2">What an engagement costs.</h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            {/* Retainer model */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5 }}
+              className="card-base p-8 md:p-10 flex flex-col"
+            >
+              <span className="text-eyebrow mb-4 block">RETAINER MODEL</span>
+              <div className="mb-6">
+                <span className="text-3xl md:text-4xl font-bold font-sans text-foreground">₹35,000 – ₹75,000</span>
+                <span className="text-muted-foreground text-sm ml-2">/ month</span>
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                Scope, resources, and complexity determine where within the range your engagement falls. A retainer covers a cross-functional team — not a single individual.
+              </p>
+              <div className="mt-auto pt-6 border-t border-border">
+                <span className="text-eyebrow mb-3 block">What the retainer funds</span>
+                <ul className="flex flex-col gap-2">
+                  {[
+                    "Researchers and market intelligence",
+                    "Tele-sales resources",
+                    "Email marketers",
+                    "LinkedIn specialists",
+                    "Campaign coordinators",
+                    "Supervisors and management oversight",
+                    "Reporting systems and dashboards",
+                  ].map((item, i) => (
+                    <li key={i} className="flex gap-3 items-start">
+                      <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
+                      <span className="text-sm text-foreground leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+
+            {/* Retainer + Commission model */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="card-base p-8 md:p-10 flex flex-col border-primary/30"
+            >
+              <div className="flex items-start justify-between mb-4">
+                <span className="text-eyebrow block">RETAINER + COMMISSION</span>
+                <span className="text-xs font-mono text-primary bg-[rgba(205,62,45,0.10)] border border-primary/20 px-2 py-1 rounded">Available</span>
+              </div>
+              <div className="mb-6">
+                <span className="text-xl font-semibold font-sans text-foreground">Fixed retainer</span>
+                <span className="text-muted-foreground text-sm block mt-1">+ commission tied to revenue outcomes</span>
+              </div>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+                The fixed monthly retainer funds execution, systems, and manpower. The commission component aligns MOTSB2B with the client's revenue objectives — balancing commitment from both parties and encouraging long-term collaboration.
+              </p>
+              <div className="mt-auto pt-6 border-t border-border">
+                <span className="text-eyebrow mb-3 block">Best suited for</span>
+                <ul className="flex flex-col gap-2">
+                  {[
+                    "Clients with clear revenue targets and defined sales cycles",
+                    "Engagements where pipeline value is trackable and attributable",
+                    "Long-term growth partnerships rather than one-off campaigns",
+                    "Situations where aligning incentives on both sides drives commitment",
+                  ].map((item, i) => (
+                    <li key={i} className="flex gap-3 items-start">
+                      <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
+                      <span className="text-sm text-foreground leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Pricing context note */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="p-6 rounded-xl border border-border bg-card"
+          >
+            <span className="text-eyebrow mb-3 block">A NOTE ON HOW INDUSTRIAL BUSINESSES THINK ABOUT THIS</span>
+            <p className="text-sm text-foreground leading-relaxed max-w-3xl">
+              Many industrial businesses are accustomed to paying only on order receipt — a commission-only model. We do not operate that way, and we are direct about it. Business development creates value long before revenue is visible: market research, stakeholder mapping, outreach, multi-touch follow-up, and pipeline building all happen weeks or months before a conversion. A retainer funds that execution. We focus on education and trust-building as essential parts of the engagement process — and we are transparent about what each investment covers.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* CTA */}
-      <section className="py-24 px-6">
+      <section className="py-24 px-6 bg-card border-t border-border">
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -227,7 +333,7 @@ export function Services() {
           >
             <h2 className="heading-2 mb-6">Discuss your pipeline constraints.</h2>
             <p className="body-text text-muted-foreground mb-10 max-w-[480px] mx-auto">
-              Tell us where your pipeline is stalling. We will be direct about which services apply and how they connect.
+              Tell us where your pipeline is stalling. We will be direct about which services apply and what a realistic engagement looks like for your business.
             </p>
             <Link href="/contact" className="btn-primary">
               Get Your B2B Growth Plan

@@ -35,7 +35,7 @@ const caseStudies = [
       { value: "127", label: "new EPC decision-maker conversations initiated" },
       { value: "92%", label: "follow-up rate across all open opportunities" },
       { value: "100%", label: "pipeline visibility across all active engagements" },
-      { value: "0→Active", label: "systematic outbound — from zero to a running pipeline" },
+      { value: "0 → Active", label: "systematic outbound — from zero to a running pipeline" },
     ],
     transformation:
       "The business moved from waiting for referrals toward actively shaping its sales pipeline. Leadership gained visibility into opportunity value, stage progression, and next actions — enabling better resource allocation and more confident forecasting. The sales function evolved from a reactive, bandwidth-constrained operation toward a process-driven growth role.",
@@ -77,7 +77,7 @@ const caseStudies = [
       { value: "10", label: "serious OEM discussions progressed (2× increase in qualified conversations)" },
       { value: "2×–3×", label: "revenue growth over the engagement period" },
       { value: "2×–3×", label: "improvement in pipeline depth and visibility" },
-      { value: "~70%", label: "of sales activity shifted to process-led execution from person-dependent" },
+      { value: "~70%", label: "of sales activity shifted to process-led from person-dependent" },
     ],
     transformation:
       "The company expanded OEM reach, improved access to decision-makers, increased qualified OEM discussions, and achieved 2×–3× revenue growth. Sales outcomes shifted from person-dependent toward system-driven execution — creating a multi-year growth foundation. Referral-led acquisition reduced as a share of total new business by 20–25 percentage points over the engagement period.",
@@ -110,7 +110,7 @@ const caseStudies = [
     ],
     metrics: [
       { value: "<5%→Active", label: "target segment penetration — from below 5% to structured ABM coverage" },
-      { value: "85%", label: "C-suite and senior-level engagement rate (from below 20%)" },
+      { value: "85%", label: "C-suite and senior-level engagement rate (from under 20%)" },
       { value: "150+", label: "sales-ready leads generated" },
       { value: "90%", label: "lead acceptance rate by the sales team" },
       { value: "95%", label: "lead qualification rate — measured against defined ICP criteria" },
@@ -156,35 +156,39 @@ const caseStudies = [
       { value: "60+", label: "active importer conversations initiated" },
       { value: "12–15", label: "qualified export opportunities developed per cycle" },
       { value: "20–30%", label: "annual growth sustained over 3 years of engagement" },
-      { value: "4–6", label: "touchpoints per account — disciplined multi-touch follow-up cadence" },
+      { value: "4–6", label: "touchpoints per account — disciplined multi-touch cadence" },
     ],
     transformation:
-      "The client built a structured international pipeline from a standing start — moving from fragmented, founder-dependent export development to a systematic importer identification and engagement program with active opportunities at multiple pipeline stages. The client states the partnership began three years ago and describes MOTM as operating like an extension of the internal team — with engineering expertise, market targeting, market research, importer identification, and decision-maker access contributing to sustained international growth. Structured methodology created a sustainable international funnel improving visibility and predictability for export revenue.",
+      "The client built a structured international pipeline from a standing start — moving from fragmented, founder-dependent export development to a systematic importer identification and engagement program with active opportunities at multiple pipeline stages. The client states the partnership began three years ago and describes MOTM as operating like an extension of the internal team, with market research, importer identification, and decision-maker access contributing to sustained international growth.",
     engagement: "Market Research · Outbound Sales · International Expansion",
   },
   {
     sector: "Steel & Alloy Trading",
-    tag: "Customer Acquisition & Revenue Predictability",
+    tag: "MSME Sales Transformation · 30+ Year Business",
     profile:
-      "A steel and alloy trading business growing through opportunistic transactions rather than a structured customer acquisition system. Revenue was unpredictable, repeat business was low relative to potential, and the owner was personally managing most sales conversations — a ceiling that could not be resolved without a system.",
-    challengeHeadline: "Owner-dependent. Low repeat business. Unpredictable revenue.",
+      "A mid-sized Indian steel and alloy trading company in the MSME segment. Volume-driven, price-sensitive model. 30+ years in business — a highly competitive, thin-margin environment where customer acquisition was unpredictable and reactive. Changing procurement teams at customer accounts made relationship continuity difficult.",
+    challengeHeadline: "Owner-dependent. Reactive selling. Revenue impossible to forecast.",
     challenges: [
-      "Growth through opportunistic transactions — no systematic customer acquisition program.",
-      "Revenue unpredictable; forecasting unreliable.",
-      "Repeat order rate lower than the client base warranted.",
-      "Owner personally managing most sales conversations, creating a hard scale ceiling.",
+      "Average conversion rate of 15% before engagement — opportunities were lost not through poor product fit but through absent follow-up discipline.",
+      "Sales target attainment at 60% — consistent underperformance against plan.",
+      "Repeat business below 20% — existing customer base undermonetised.",
+      "Owner personally managing 4+ hours of sales activity daily, creating a ceiling on scale.",
+      "Zero sales automation — all tracking manual, all follow-up person-dependent.",
+      "Competitive pressure and market saturation made undisciplined outreach ineffective.",
+      "Revenue forecasting was nearly impossible without pipeline structure.",
     ],
     whyEngaged: [
-      "Build a structured outbound acquisition program for manufacturing and fabrication buyers.",
+      "Build a structured outbound acquisition system targeting manufacturing and fabrication buyers.",
       "Increase repeat orders through disciplined account management.",
-      "Reduce owner involvement in routine sales activity.",
+      "Reduce owner involvement in routine sales — target reduction of 70%.",
+      "Replace ad-hoc sales effort with a system — target 85% reduction in unstructured activity.",
     ],
     approach: [
-      "Structured outbound acquisition targeting industrial buyers across manufacturing and fabrication segments.",
-      "Inside-sales execution across calling, email, and WhatsApp with disciplined follow-up cadences.",
-      "Account management discipline to grow repeat orders from existing customers.",
-      "CRM tracking with weekly pipeline dashboards and KPI accountability.",
-      "Systematic reduction of owner involvement in routine sales conversations.",
+      "Daily calling and structured follow-ups — 95% prospect follow-up completion achieved.",
+      "Multi-channel outreach across phone, email, field visits, and messaging.",
+      "Average 7+ touchpoints per prospect — sustained engagement through the full decision cycle.",
+      "Daily customer tracking and pipeline reporting with full opportunity-stage visibility.",
+      "Full MOTM execution ownership, reducing client sales-team involvement by 80%.",
     ],
     metrics: [
       { value: "70+", label: "new customers onboarded" },
@@ -193,10 +197,55 @@ const caseStudies = [
       { value: "+25%", label: "expansion in active customer base" },
       { value: "+40%", label: "improvement in sales predictability" },
       { value: "75%", label: "reduction in owner's direct involvement in sales" },
+      { value: "95%", label: "prospect follow-up completion rate" },
+      { value: "7+", label: "average touchpoints per prospect across the sales cycle" },
     ],
     transformation:
-      "The business moved from ad-hoc, owner-driven selling to a process-led acquisition and account management system. Revenue became more predictable, repeat business improved substantially, and the owner's time was freed for higher-value priorities — strategy, operations, and key account relationships.",
+      "The business moved from owner-dependent, unpredictable selling toward a process-driven acquisition system. The result was a broader customer base, more repeat business, stronger revenue performance, and significantly lower day-to-day owner involvement. Revenue became more predictable and the owner's time was freed for higher-value priorities — strategy, operations, and key account relationships.",
     engagement: "Sales Outsourcing · Inside Sales · Pipeline Management",
+  },
+];
+
+const proofThemes = [
+  {
+    theme: "Referral Dependency Broken",
+    detail:
+      "EPC began at 100% referral dependency. Precision manufacturing was referral-led. Export expansion was founder-dependent. In every case, MOTSB2B built a proactive acquisition system to replace relationship-driven growth.",
+  },
+  {
+    theme: "Decision-Maker Access",
+    detail:
+      "C-suite, VP, procurement, purchase, engineering, plant-head, and importer stakeholders systematically targeted across all five cases — not gatekeepers or junior contacts.",
+  },
+  {
+    theme: "Follow-Up Discipline",
+    detail:
+      "EPC: 92% follow-up rate. Steel: 95% follow-up completion. Export: 4–6 touches per account. OEM: long-cycle systems for 6–18 month sales processes. Steel: 7+ touchpoints per prospect.",
+  },
+  {
+    theme: "Pipeline Visibility",
+    detail:
+      "EPC: 100% pipeline visibility. Precision: 2×–3× improvement. Export: active international pipeline established. Steel: +40% predictability improvement.",
+  },
+  {
+    theme: "Owner & Founder Dependency Reduced",
+    detail:
+      "Steel: −75% owner time. Precision: ~70% process-led execution. Export: embedded sales-team model replacing founder dependency. Each engagement reduced person-dependency as a core outcome.",
+  },
+  {
+    theme: "Multi-Channel Execution",
+    detail:
+      "Calling, email, LinkedIn, WhatsApp, field visits, CRM, and account-based engagement appear across all five cases — matched to the channel preferences and buying contexts of each sector.",
+  },
+  {
+    theme: "Precision Over Volume",
+    detail:
+      "Especially clear in premium automation and precision manufacturing — account fit, stakeholder relevance, qualification, and brand alignment were prioritised. Raw lead counts were not the objective.",
+  },
+  {
+    theme: "Industrial Specialisation",
+    detail:
+      "Cases span EPC, environmental services, precision manufacturing, OEM components, industrial automation, industrial belt manufacturing, export markets, and steel and alloy trading.",
   },
 ];
 
@@ -233,7 +282,7 @@ export function Work() {
       </section>
 
       {/* Case Studies */}
-      <section className="pb-32 px-6">
+      <section className="pb-24 px-6">
         <div className="max-w-5xl mx-auto flex flex-col gap-12 md:gap-16">
           {caseStudies.map((study, idx) => (
             <motion.div
@@ -250,7 +299,7 @@ export function Work() {
                   <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-1">{study.sector}</h2>
                   <span className="font-mono text-xs text-muted-foreground">{study.tag}</span>
                 </div>
-                <span className="shrink-0 font-mono text-xs text-primary bg-[rgba(212,98,42,0.10)] border border-primary/20 px-3 py-1.5 rounded self-start">
+                <span className="shrink-0 font-mono text-xs text-primary bg-[rgba(205,62,45,0.10)] border border-primary/20 px-3 py-1.5 rounded self-start">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -270,7 +319,7 @@ export function Work() {
               {/* Challenge */}
               <div className="mb-8">
                 <span className="text-eyebrow mb-2 block">The Challenge</span>
-                <p className="text-foreground font-medium text-lg leading-snug mb-4">{study.challengeHeadline}</p>
+                <p className="text-foreground font-semibold text-lg leading-snug mb-4">{study.challengeHeadline}</p>
                 <ul className="flex flex-col gap-2">
                   {study.challenges.map((c, i) => (
                     <li key={i} className="flex gap-3 items-start">
@@ -308,10 +357,10 @@ export function Work() {
               </div>
 
               {/* Metrics */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 mb-8 bg-[rgba(212,98,42,0.04)] rounded-lg border border-primary/10 px-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-5 py-8 mb-8 bg-[rgba(205,62,45,0.04)] rounded-lg border border-primary/10 px-6">
                 {study.metrics.map((m, i) => (
                   <div key={i} className="flex flex-col gap-1">
-                    <span className="font-mono tabular-nums text-lg md:text-2xl font-medium text-foreground leading-none">
+                    <span className="font-sans tabular-nums text-lg md:text-xl font-bold text-foreground leading-none">
                       {m.value}
                     </span>
                     <span className="text-xs text-muted-foreground leading-snug mt-1">{m.label}</span>
@@ -329,8 +378,43 @@ export function Work() {
         </div>
       </section>
 
+      {/* Cross-Case Proof Themes */}
+      <section className="py-24 px-6 bg-card border-y border-border">
+        <div className="max-w-5xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="mb-16"
+          >
+            <span className="text-eyebrow mb-4 block">PATTERNS ACROSS ENGAGEMENTS</span>
+            <h2 className="heading-2 max-w-2xl">What every case has in common.</h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {proofThemes.map((t, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.4, delay: (idx % 2) * 0.06 }}
+                className="p-6 rounded-xl border border-border bg-background flex flex-col gap-3"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                  <h3 className="font-semibold text-foreground text-sm">{t.theme}</h3>
+                </div>
+                <p className="text-muted-foreground text-sm leading-relaxed pl-5">{t.detail}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
-      <section className="py-24 px-6 bg-card border-t border-border">
+      <section className="py-24 px-6">
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
