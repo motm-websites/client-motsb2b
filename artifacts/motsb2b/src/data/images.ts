@@ -29,7 +29,7 @@ export const images: Record<string, ImageEntry> = {
 
   "hero-poster": {
     id: "hero-poster",
-    path: "/images/hero-poster.png",
+    path: "/images/hero-poster.webp",
     alt: "MOTSB2B — B2B growth and sales execution for industrial businesses",
     gradient: ["#050B16", "#0C1827"],
     label: "GROWTH",
@@ -37,7 +37,7 @@ export const images: Record<string, ImageEntry> = {
 
   "og-image": {
     id: "og-image",
-    path: "/images/og-image.png",
+    path: "/images/og-image.webp",
     alt: "MOTSB2B — Build qualified B2B pipeline for industrial businesses",
     gradient: ["#050810", "#0A1220"],
     label: "MOTSB2B",
@@ -47,7 +47,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-b2b-lead-gen": {
     id: "service-b2b-lead-gen",
-    path: "/images/service-b2b-lead-gen.png",
+    path: "/images/service-b2b-lead-gen.webp",
     alt: "B2B lead generation — decision-maker targeting and account mapping",
     gradient: ["#0B1420", "#0F1A2B"],
     label: "LEAD GEN",
@@ -55,7 +55,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-appointment-setting": {
     id: "service-appointment-setting",
-    path: "/images/service-appointment-setting.png",
+    path: "/images/service-appointment-setting.webp",
     alt: "Appointment setting — qualified decision-maker meetings",
     gradient: ["#0D1220", "#111825"],
     label: "APPOINTMENTS",
@@ -63,7 +63,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-abm": {
     id: "service-abm",
-    path: "/images/service-abm.png",
+    path: "/images/service-abm.webp",
     alt: "Account-based marketing — named account targeting and stakeholder mapping",
     gradient: ["#0B1028", "#101630"],
     label: "ABM",
@@ -71,7 +71,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-demand-gen": {
     id: "service-demand-gen",
-    path: "/images/service-demand-gen.png",
+    path: "/images/service-demand-gen.webp",
     alt: "Demand generation — B2B market awareness and visibility",
     gradient: ["#0A1220", "#0E1A2A"],
     label: "DEMAND GEN",
@@ -79,7 +79,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-sales-outsourcing": {
     id: "service-sales-outsourcing",
-    path: "/images/service-sales-outsourcing.png",
+    path: "/images/service-sales-outsourcing.webp",
     alt: "Sales outsourcing — full-cycle B2B sales execution as an embedded team",
     gradient: ["#101420", "#161C28"],
     label: "OUTSOURCING",
@@ -87,7 +87,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-sdr-outsourcing": {
     id: "service-sdr-outsourcing",
-    path: "/images/service-sdr-outsourcing.png",
+    path: "/images/service-sdr-outsourcing.webp",
     alt: "SDR and BDR outsourcing — outbound prospecting and pipeline development",
     gradient: ["#0C1220", "#121A28"],
     label: "SDR / BDR",
@@ -95,7 +95,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-inside-sales": {
     id: "service-inside-sales",
-    path: "/images/service-inside-sales.png",
+    path: "/images/service-inside-sales.webp",
     alt: "Inside sales — multi-channel outreach across calling, email and LinkedIn",
     gradient: ["#0E1022", "#141820"],
     label: "INSIDE SALES",
@@ -103,7 +103,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-market-research": {
     id: "service-market-research",
-    path: "/images/service-market-research.png",
+    path: "/images/service-market-research.webp",
     alt: "Market research — account universe building and decision-maker intelligence",
     gradient: ["#0B1018", "#111820"],
     label: "RESEARCH",
@@ -111,7 +111,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-outbound-sales": {
     id: "service-outbound-sales",
-    path: "/images/service-outbound-sales.png",
+    path: "/images/service-outbound-sales.webp",
     alt: "Outbound sales — structured multi-touch follow-up and prospecting",
     gradient: ["#0D1120", "#131A28"],
     label: "OUTBOUND",
@@ -119,7 +119,7 @@ export const images: Record<string, ImageEntry> = {
 
   "service-pipeline-mgmt": {
     id: "service-pipeline-mgmt",
-    path: "/images/service-pipeline-mgmt.png",
+    path: "/images/service-pipeline-mgmt.webp",
     alt: "Pipeline management — CRM tracking, dashboards and KPI accountability",
     gradient: ["#091220", "#0F1A2A"],
     label: "PIPELINE",
@@ -129,7 +129,7 @@ export const images: Record<string, ImageEntry> = {
 
   "industry-epc": {
     id: "industry-epc",
-    path: "/images/industry-epc.png",
+    path: "/images/industry-epc.webp",
     alt: "EPC and environmental services — effluent and sewage treatment plant projects",
     gradient: ["#0A1812", "#0F2018"],
     label: "EPC",
@@ -137,7 +137,7 @@ export const images: Record<string, ImageEntry> = {
 
   "industry-precision-mfg": {
     id: "industry-precision-mfg",
-    path: "/images/industry-precision-mfg.png",
+    path: "/images/industry-precision-mfg.webp",
     alt: "Precision component manufacturing — OEM supply and CNC machined parts",
     gradient: ["#101418", "#181C22"],
     label: "PRECISION",
@@ -145,7 +145,7 @@ export const images: Record<string, ImageEntry> = {
 
   "industry-automation": {
     id: "industry-automation",
-    path: "/images/industry-automation.png",
+    path: "/images/industry-automation.webp",
     alt: "Industrial automation — enterprise automation systems and control",
     gradient: ["#0F0D20", "#18162A"],
     label: "AUTOMATION",
@@ -153,7 +153,7 @@ export const images: Record<string, ImageEntry> = {
 
   "industry-belts": {
     id: "industry-belts",
-    path: "/images/industry-belts.png",
+    path: "/images/industry-belts.webp",
     alt: "Industrial belt manufacturing — V belts, Poly V and export markets",
     gradient: ["#1A1008", "#221608"],
     label: "BELTS",
@@ -161,7 +161,7 @@ export const images: Record<string, ImageEntry> = {
 
   "industry-steel": {
     id: "industry-steel",
-    path: "/images/industry-steel.png",
+    path: "/images/industry-steel.webp",
     alt: "Steel and alloy trading — B2B distribution and MSME supply chain",
     gradient: ["#141212", "#1E1818"],
     label: "STEEL",
@@ -169,7 +169,7 @@ export const images: Record<string, ImageEntry> = {
 
   "industry-engineering-products": {
     id: "industry-engineering-products",
-    path: "/images/industry-engineering-products.png",
+    path: "/images/industry-engineering-products.webp",
     alt: "Engineering product manufacturing — valves, pumps, fittings and components",
     gradient: ["#0C1420", "#121C2A"],
     label: "ENG. PRODUCTS",
@@ -177,7 +177,7 @@ export const images: Record<string, ImageEntry> = {
 
   "industry-machinery": {
     id: "industry-machinery",
-    path: "/images/industry-machinery.png",
+    path: "/images/industry-machinery.webp",
     alt: "Machinery and capital equipment — industrial production and material handling",
     gradient: ["#100E1C", "#181626"],
     label: "MACHINERY",
@@ -185,7 +185,7 @@ export const images: Record<string, ImageEntry> = {
 
   "industry-b2b-tech": {
     id: "industry-b2b-tech",
-    path: "/images/industry-b2b-tech.png",
+    path: "/images/industry-b2b-tech.webp",
     alt: "B2B technology — industrial IoT, ERP and SaaS for manufacturing",
     gradient: ["#081018", "#0E1820"],
     label: "B2B TECH",
@@ -193,7 +193,7 @@ export const images: Record<string, ImageEntry> = {
 
   "industry-professional-services": {
     id: "industry-professional-services",
-    path: "/images/industry-professional-services.png",
+    path: "/images/industry-professional-services.webp",
     alt: "B2B professional services — testing, certification and industrial consulting",
     gradient: ["#101418", "#161C22"],
     label: "PROF. SERVICES",
@@ -203,7 +203,7 @@ export const images: Record<string, ImageEntry> = {
 
   "case-epc": {
     id: "case-epc",
-    path: "/images/case-epc.png",
+    path: "/images/case-epc.webp",
     alt: "EPC & environmental services case study — pipeline development from referral dependency",
     gradient: ["#0A1A10", "#122A18"],
     label: "EPC",
@@ -211,7 +211,7 @@ export const images: Record<string, ImageEntry> = {
 
   "case-precision-mfg": {
     id: "case-precision-mfg",
-    path: "/images/case-precision-mfg.png",
+    path: "/images/case-precision-mfg.webp",
     alt: "Precision manufacturing MNC case study — OEM reach and decision-maker access",
     gradient: ["#0F1520", "#1A2030"],
     label: "MFG",
@@ -219,7 +219,7 @@ export const images: Record<string, ImageEntry> = {
 
   "case-automation": {
     id: "case-automation",
-    path: "/images/case-automation.png",
+    path: "/images/case-automation.webp",
     alt: "Industrial automation case study — enterprise ABM and C-suite engagement",
     gradient: ["#0D0A1C", "#18122C"],
     label: "ABM",
@@ -227,7 +227,7 @@ export const images: Record<string, ImageEntry> = {
 
   "case-belts": {
     id: "case-belts",
-    path: "/images/case-belts.png",
+    path: "/images/case-belts.webp",
     alt: "Industrial belt export case study — international importer identification",
     gradient: ["#1A0E08", "#2A1A10"],
     label: "EXPORT",
@@ -235,7 +235,7 @@ export const images: Record<string, ImageEntry> = {
 
   "case-steel": {
     id: "case-steel",
-    path: "/images/case-steel.png",
+    path: "/images/case-steel.webp",
     alt: "Steel and alloy trading case study — MSME sales transformation",
     gradient: ["#161010", "#261A1A"],
     label: "TRADING",
@@ -245,7 +245,7 @@ export const images: Record<string, ImageEntry> = {
 
   "post-referral-pipelines": {
     id: "post-referral-pipelines",
-    path: "/images/post-referral-pipelines.png",
+    path: "/images/post-referral-pipelines.webp",
     alt: "Referral pipeline dependency — B2B industrial sales strategy",
     gradient: ["#0B1622", "#152033"],
     label: "PIPELINE",
@@ -253,7 +253,7 @@ export const images: Record<string, ImageEntry> = {
 
   "post-icp-problem": {
     id: "post-icp-problem",
-    path: "/images/post-icp-problem.png",
+    path: "/images/post-icp-problem.webp",
     alt: "ICP strategy for industrial sales — ideal customer profile",
     gradient: ["#0D1A17", "#132A22"],
     label: "STRATEGY",
@@ -261,7 +261,7 @@ export const images: Record<string, ImageEntry> = {
 
   "post-sales-team-structure": {
     id: "post-sales-team-structure",
-    path: "/images/post-sales-team-structure.png",
+    path: "/images/post-sales-team-structure.webp",
     alt: "B2B sales team structure for engineering companies",
     gradient: ["#160D1F", "#221330"],
     label: "SALES ORG",
