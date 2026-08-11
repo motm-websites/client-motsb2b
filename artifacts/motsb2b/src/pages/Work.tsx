@@ -35,10 +35,10 @@ const caseStudies = [
       { value: "127", label: "new EPC decision-maker conversations initiated" },
       { value: "92%", label: "follow-up rate across all open opportunities" },
       { value: "100%", label: "pipeline visibility across all active engagements" },
-      { value: "100%→0%", label: "referral dependency before engagement; systematic outbound was zero" },
+      { value: "0→Active", label: "systematic outbound — from zero to a running pipeline" },
     ],
     transformation:
-      "The business moved from waiting for referrals toward actively shaping its sales pipeline. Leadership gained visibility into opportunity value, stage progression, and next actions — enabling better resource allocation and more confident forecasting. The sales function evolved from a reactive, bandwidth-constrained operation toward a process-driven growth role. Testimonial themes: accountability, consistency, disciplined calling, email follow-up, timely reporting, and improved access to the right decision-makers.",
+      "The business moved from waiting for referrals toward actively shaping its sales pipeline. Leadership gained visibility into opportunity value, stage progression, and next actions — enabling better resource allocation and more confident forecasting. The sales function evolved from a reactive, bandwidth-constrained operation toward a process-driven growth role.",
     engagement: "B2B Lead Generation · Appointment Setting · Pipeline Management",
   },
   {
@@ -74,7 +74,7 @@ const caseStudies = [
       { value: "80%", label: "increase in decision-maker access across target accounts" },
       { value: "60%", label: "wider OEM account reach — new segments accessed" },
       { value: "1.5×–2×", label: "improvement in decision-maker engagement volume" },
-      { value: "10", label: "serious OEM discussions progressed — 2× increase in qualified conversations" },
+      { value: "10", label: "serious OEM discussions progressed (2× increase in qualified conversations)" },
       { value: "2×–3×", label: "revenue growth over the engagement period" },
       { value: "2×–3×", label: "improvement in pipeline depth and visibility" },
       { value: "~70%", label: "of sales activity shifted to process-led execution from person-dependent" },
@@ -85,84 +85,93 @@ const caseStudies = [
   },
   {
     sector: "Industrial Automation",
-    tag: "Enterprise & Premium Segment",
+    tag: "Enterprise ABM · Premium Segment · Indian MNC Subsidiary",
     profile:
-      "A premium-segment automation solutions provider selling to large industrial enterprises. Existing outreach produced low-quality enquiries and wasted sales team time on poorly qualified meetings. Target buyers — C-suite and senior engineering decision-makers — are notoriously difficult to access through standard outreach methods.",
-    challengeHeadline: "Premium product. Wrong contacts. Poorly qualified pipeline.",
+      "Indian subsidiary of a leading global automation company operating in the premium enterprise technology segment. Success depended on reaching the right decision-makers — not maximising contact volume. Brand required precise, premium-aligned messaging; generic outreach was incompatible with enterprise positioning.",
+    challengeHeadline: "Premium brand. Wrong contacts. Volume outreach was damaging, not helpful.",
     challenges: [
-      "Reaching C-suite and senior engineering decision-makers in large industrial enterprises.",
-      "Low-quality inbound enquiries consuming sales team bandwidth.",
-      "No qualification discipline — meetings were volume-based, not fit-based.",
-      "Pipeline lacked depth: few opportunities advanced past first conversation.",
+      "Target segment penetration below 5% before engagement — the right accounts were not being reached.",
+      "Only 15% of leads reached were actual decision-makers; the majority were gatekeepers or wrong contacts.",
+      "C-suite and VP-level engagement below 20% — insufficient for enterprise-level sales conversations.",
+      "Generic outreach was misaligned with premium brand standards — risking brand perception at target accounts.",
+      "Insufficient access to senior procurement, engineering, and executive decision-makers in enterprise accounts.",
     ],
     whyEngaged: [
-      "Access enterprise-level C-suite and VP decision-makers systematically.",
-      "Apply ABM methodology to named high-value accounts.",
-      "Build a pipeline measured by opportunity quality, not raw lead count.",
+      "Access C-suite, VP-level, and senior procurement decision-makers in named enterprise accounts.",
+      "Apply ABM methodology — account-fit, intent-based targeting, and decision-unit mapping.",
+      "Protect brand alignment through premium, precise, account-specific messaging.",
+      "Qualify rigorously so only sales-ready opportunities reached the sales team.",
     ],
     approach: [
-      "Defined a precise ICP targeting enterprise-scale manufacturing and process industry accounts.",
-      "Deployed ABM methodology — personalised, account-specific outreach at C-suite and VP level.",
-      "Multi-channel engagement across calling, email, LinkedIn, and WhatsApp.",
-      "Rigorous qualification criteria applied before advancing any opportunity.",
-      "CRM pipeline management with full opportunity-stage tracking.",
+      "Account-Based Marketing strategy based on account fit, intent signals, and opportunity size.",
+      "Stakeholder-level targeting with decision-making-unit mapping within each named account.",
+      "Brand-aligned, account-specific messaging and creative designed for premium enterprise positioning.",
+      "Rigorous lead qualification — only sales-ready opportunities with verified buying authority progressed to the sales team.",
     ],
     metrics: [
+      { value: "<5%→Active", label: "target segment penetration — from below 5% to structured ABM coverage" },
+      { value: "85%", label: "C-suite and senior-level engagement rate (from below 20%)" },
       { value: "150+", label: "sales-ready leads generated" },
-      { value: "85%", label: "C-suite and senior-level engagement rate" },
+      { value: "90%", label: "lead acceptance rate by the sales team" },
       { value: "95%", label: "lead qualification rate — measured against defined ICP criteria" },
+      { value: "60%", label: "reduction in wasted sales team effort on poor-fit enquiries" },
       { value: "$2.5M+", label: "pipeline value built" },
+      { value: "3", label: "large FMCG enterprise accounts acquired" },
     ],
     transformation:
-      "The client moved from volume-based outreach to a precision ABM model — fewer conversations, better contacts, higher conversion potential. The sales team's time shifted to advancing qualified opportunities rather than filtering poor-fit enquiries.",
+      "The client moved from volume-based outreach — which was misaligned with brand standards and reaching the wrong contacts — to a precision ABM model with verified decision-maker access, premium messaging, and rigorous qualification. The sales team's time shifted from filtering poor-fit enquiries to advancing qualified enterprise opportunities. The objective was not simply more leads — it was better leads with verified buying authority and stronger alignment with enterprise sales priorities.",
     engagement: "Account-Based Marketing (ABM) · B2B Lead Generation · Inside Sales",
   },
   {
     sector: "Industrial Belt Manufacturing & Export",
-    tag: "International Market Expansion",
+    tag: "International Market Expansion · 3-Year Engagement",
     profile:
-      "An established industrial belt manufacturer with a strong domestic market position seeking to develop international export markets — identifying qualified importers, distributors, and OEM buyers across geographies. No existing international sales infrastructure or structured process for importer identification.",
-    challengeHeadline: "Strong product. No international pipeline. No importer intelligence.",
+      "An established Indian industrial belt manufacturer with 20+ years of manufacturing experience. Products include V belts, cogged/narrow/wrapped variants, Poly V belts, Hexagonal V belts, Harvester and Lawn Mower belts, and Kevlar Cord belts. Export presence across the United States, Russia, Egypt, and other markets. Strong domestic position, but international expansion was fragmented and founder-dependent before the MOTM engagement.",
+    challengeHeadline: "Export growth limited by founder bandwidth and manual importer research.",
     challenges: [
-      "No existing international sales infrastructure or outreach capability.",
-      "No process for identifying qualified importers, distributors, or OEM buyers internationally.",
-      "Stakeholder mapping across multiple geographies and time zones.",
-      "Multi-channel international outreach adapted to different business norms.",
+      "International market expansion was fragmented and heavily reliant on founder bandwidth.",
+      "Inconsistent engagement with potential international buyers across target markets.",
+      "Manual, time-intensive importer identification with no systematic research methodology.",
+      "Limited access to key decision-makers — C-level executives and procurement leaders at target importers.",
+      "No systematic lead-nurturing or follow-up process for international prospects.",
+      "Low transparency into export opportunities and pipeline status.",
     ],
     whyEngaged: [
-      "Build an international prospect and importer universe from scratch.",
-      "Execute structured outreach across geographies and time zones.",
-      "Develop qualified export opportunities through a managed pipeline.",
+      "Build a structured importer identification and qualification process across international geographies.",
+      "Access C-level and procurement decision-makers at target importers systematically.",
+      "Operate as an embedded extension of the client's export sales capability.",
     ],
     approach: [
-      "Systematic research across target geographies to identify qualified importers and distributors.",
-      "Stakeholder mapping — purchasing leads, technical managers, and commercial decision-makers — at each account.",
-      "Multi-channel international outreach adapted for time zones and local business norms.",
-      "Disciplined follow-up management across 60+ simultaneous importer conversations.",
-      "Qualified export opportunities tracked through a structured pipeline.",
+      "Systematic research to identify and qualify importers in target geographies — 300+ companies mapped.",
+      "Shortlisting and profiling of 120+ qualified importers based on fit and potential.",
+      "Decision-maker access targeting C-level executives and senior procurement leaders.",
+      "Stakeholder mapping — 80+ decision-makers identified and engaged across target accounts.",
+      "Multi-touch engagement adapted for time zones and cultural contexts — 4–6 touchpoints per account.",
+      "Operated as an embedded extension of the client's internal export sales capability throughout.",
     ],
     metrics: [
-      { value: "300+", label: "companies researched across target export markets" },
+      { value: "300+", label: "companies researched across target export geographies" },
       { value: "120+", label: "qualified importers identified and profiled" },
       { value: "80+", label: "decision-maker stakeholders mapped" },
       { value: "60+", label: "active importer conversations initiated" },
-      { value: "12–15", label: "qualified export opportunities developed" },
+      { value: "12–15", label: "qualified export opportunities developed per cycle" },
       { value: "20–30%", label: "annual growth sustained over 3 years of engagement" },
+      { value: "4–6", label: "touchpoints per account — disciplined multi-touch follow-up cadence" },
     ],
     transformation:
-      "The client built an international pipeline from a standing start — moving from zero structured export outreach to 60+ simultaneous importer conversations and a qualified opportunity pipeline that supported 20–30% annual growth over three consecutive years.",
+      "The client built a structured international pipeline from a standing start — moving from fragmented, founder-dependent export development to a systematic importer identification and engagement program with active opportunities at multiple pipeline stages. The client states the partnership began three years ago and describes MOTM as operating like an extension of the internal team — with engineering expertise, market targeting, market research, importer identification, and decision-maker access contributing to sustained international growth. Structured methodology created a sustainable international funnel improving visibility and predictability for export revenue.",
     engagement: "Market Research · Outbound Sales · International Expansion",
   },
   {
     sector: "Steel & Alloy Trading",
     tag: "Customer Acquisition & Revenue Predictability",
     profile:
-      "A steel and alloy trading business growing through opportunistic transactions rather than a structured customer acquisition system. Revenue was unpredictable, repeat business was low relative to potential, and the owner was personally involved in most sales conversations — a ceiling that could not be resolved without a system.",
+      "A steel and alloy trading business growing through opportunistic transactions rather than a structured customer acquisition system. Revenue was unpredictable, repeat business was low relative to potential, and the owner was personally managing most sales conversations — a ceiling that could not be resolved without a system.",
     challengeHeadline: "Owner-dependent. Low repeat business. Unpredictable revenue.",
     challenges: [
       "Growth through opportunistic transactions — no systematic customer acquisition program.",
       "Revenue unpredictable; forecasting unreliable.",
-      "Repeat order rate lower than client base warranted.",
+      "Repeat order rate lower than the client base warranted.",
       "Owner personally managing most sales conversations, creating a hard scale ceiling.",
     ],
     whyEngaged: [
@@ -258,8 +267,8 @@ export function Work() {
                 <p className="text-sm leading-relaxed text-muted-foreground">{study.profile}</p>
               </div>
 
-              {/* Challenge headline */}
-              <div className="mb-6">
+              {/* Challenge */}
+              <div className="mb-8">
                 <span className="text-eyebrow mb-2 block">The Challenge</span>
                 <p className="text-foreground font-medium text-lg leading-snug mb-4">{study.challengeHeadline}</p>
                 <ul className="flex flex-col gap-2">
@@ -273,7 +282,7 @@ export function Work() {
               </div>
 
               {/* Why engaged */}
-              <div className="mb-10 mt-8">
+              <div className="mb-8 mt-8">
                 <span className="text-eyebrow mb-3 block">Why MOTSB2B was engaged</span>
                 <ul className="flex flex-col gap-2">
                   {study.whyEngaged.map((w, i) => (
@@ -302,7 +311,7 @@ export function Work() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 mb-8 bg-[rgba(212,98,42,0.04)] rounded-lg border border-primary/10 px-6">
                 {study.metrics.map((m, i) => (
                   <div key={i} className="flex flex-col gap-1">
-                    <span className="font-mono tabular-nums text-xl md:text-2xl font-medium text-foreground leading-none">
+                    <span className="font-mono tabular-nums text-lg md:text-2xl font-medium text-foreground leading-none">
                       {m.value}
                     </span>
                     <span className="text-xs text-muted-foreground leading-snug mt-1">{m.label}</span>
@@ -313,7 +322,7 @@ export function Work() {
               {/* Transformation */}
               <div className="pt-6 border-t border-border">
                 <span className="text-eyebrow mb-3 block">Business Transformation</span>
-                <p className="text-foreground text-sm leading-relaxed italic">{study.transformation}</p>
+                <p className="text-foreground text-sm leading-relaxed">{study.transformation}</p>
               </div>
             </motion.div>
           ))}
