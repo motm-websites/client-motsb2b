@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
-import { HeroBackground } from "@/components/HeroBackground";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { useLeadCapture } from "@/hooks/useLeadCapture";
@@ -379,9 +378,7 @@ export function Home() {
 
       {/* ── 1. HERO ── */}
       <section className="relative w-full min-h-[90vh] flex items-center pt-20 pb-28 px-6 overflow-hidden">
-        <HeroBackground posterEntry={images["hero-poster"]} />
         <div className="absolute inset-0 blueprint-grid pointer-events-none" />
-        <div className="scan-line" />
         <div className="max-w-5xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
