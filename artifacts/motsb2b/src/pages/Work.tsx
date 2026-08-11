@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { SEO } from "@/components/SEO";
 
 // All case studies use anonymised client descriptions.
 // Metrics are drawn directly from verified engagement data.
@@ -258,6 +259,11 @@ const proofThemes = [
 export function Work() {
   return (
     <div className="w-full">
+      <SEO
+        title="Client Work & Case Studies"
+        description="Real case studies from MOTSB2B engagements — how Indian engineering and manufacturing businesses built qualified pipelines, entered new markets, and fixed broken conversion funnels."
+        canonical="/work"
+      />
       {/* Header */}
       <section className="py-24 md:py-32 px-6">
         <div className="max-w-4xl mx-auto">

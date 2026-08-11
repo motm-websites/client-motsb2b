@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link, useParams } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { SEO } from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Full long-form article content — one entry per slug
@@ -12,6 +13,8 @@ type FAQ = { q: string; a: string };
 type Article = {
   slug: string;
   title: string;
+  /** Used for meta description and OG tags — keep under 160 characters */
+  description: string;
   category: string;
   readTime: string;
   date: string;
@@ -28,6 +31,7 @@ const articles: Article[] = [
   {
     slug: "why-referral-only-pipelines-are-a-silent-liability",
     title: "Why Referral-Only Pipelines Are a Silent Liability",
+    description: "Most Indian B2B companies rely entirely on referrals for new business. This article explains why that is a structural vulnerability — and what to build instead.",
     category: "Pipeline",
     readTime: "6 min",
     date: "2026-07-14",
@@ -142,6 +146,7 @@ const articles: Article[] = [
   {
     slug: "the-icp-problem-in-industrial-sales",
     title: "The ICP Problem in Industrial Sales",
+    description: "Without a clear Ideal Customer Profile, industrial sales teams waste capacity on prospects who will never convert. Here is how to define ICP for engineering and manufacturing businesses.",
     category: "Strategy",
     readTime: "5 min",
     date: "2026-07-28",
@@ -254,6 +259,7 @@ const articles: Article[] = [
   {
     slug: "how-to-structure-a-b2b-sales-team-for-an-engineering-company",
     title: "How to Structure a B2B Sales Team for an Engineering Company",
+    description: "Most engineering companies structure their sales team around relationships, not process. This article outlines the right structure for building a scalable B2B sales function.",
     category: "Sales Organisation",
     readTime: "8 min",
     date: "2026-08-04",
@@ -449,8 +455,37 @@ export function InsightsPostPage() {
     );
   }
 
+  // Per-article Article schema for GEO/AEO
+  const articleJsonLd = {
+    "@type": "Article",
+    "@id": `https://motsb2b.in/insights/${article.slug}`,
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    author: { "@type": "Organization", name: "MOTSB2B", url: "https://motsb2b.in" },
+    publisher: { "@type": "Organization", name: "MOTSB2B", url: "https://motsb2b.in" },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `https://motsb2b.in/insights/${article.slug}` },
+  };
+
+  const faqJsonLd = {
+    "@type": "FAQPage",
+    mainEntity: article.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <div className="w-full">
+      <SEO
+        title={article.title}
+        description={article.description}
+        canonical={`/insights/${article.slug}`}
+        type="article"
+        article={{ publishedTime: article.date, author: "MOTSB2B" }}
+        jsonLd={[articleJsonLd, faqJsonLd]}
+      />
       {/* Hero image */}
       <div className="w-full max-w-5xl mx-auto px-6 pt-24 md:pt-32">
         <motion.div

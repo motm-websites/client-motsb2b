@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { TrendingDown, Target, Users } from "lucide-react";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { SEO } from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LOAD-BEARING: field names slug / title / excerpt / date / category /
@@ -57,6 +58,11 @@ function formatDate(iso: string) {
 export function Insights() {
   return (
     <div className="w-full">
+      <SEO
+        title="B2B Sales & Pipeline Insights for Industrial Businesses"
+        description="Practical articles on B2B pipeline development, ICP targeting, referral strategy, and sales team structure for Indian engineering and manufacturing companies."
+        canonical="/insights"
+      />
       {/* Header */}
       <section className="py-24 md:py-32 px-6">
         <div className="max-w-4xl mx-auto">

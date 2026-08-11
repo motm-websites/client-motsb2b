@@ -2,6 +2,7 @@ import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { BrandMark } from "@/components/BrandMark";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -32,9 +33,9 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-baseline gap-[2px]">
-            <span className="font-sans font-semibold text-primary text-xl tracking-tight">MOTS</span>
-            <span className="font-sans font-normal text-muted-foreground text-xl tracking-tight">B2B</span>
+          {/* Fixed-height brand-mark slot — h-10 container never changes */}
+          <Link href="/" aria-label="MOTSB2B — Home">
+            <BrandMark />
           </Link>
 
           {/* Desktop Nav */}
@@ -87,6 +88,11 @@ export function Navbar() {
             >
               <X className="w-6 h-6" />
             </button>
+
+            {/* Brand mark visible in mobile overlay too */}
+            <div className="absolute top-6 left-6">
+              <BrandMark />
+            </div>
 
             <div className="flex flex-col gap-8 mt-12">
               {links.map((link) => (

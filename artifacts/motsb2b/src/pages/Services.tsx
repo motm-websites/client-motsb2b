@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { SEO } from "@/components/SEO";
 
 const services = [
   {
@@ -139,6 +140,11 @@ const services = [
 export function Services() {
   return (
     <div className="w-full">
+      <SEO
+        title="B2B Growth Services — Pipeline, ICP & Sales Execution"
+        description="10 specialist B2B services for Indian engineering and manufacturing companies — ICP targeting, pipeline architecture, outbound execution, account management, and export market access."
+        canonical="/services"
+      />
       {/* Header */}
       <section className="py-24 md:py-32 px-6">
         <div className="max-w-4xl mx-auto">

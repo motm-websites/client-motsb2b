@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { SEO } from "@/components/SEO";
 
 const differentiators = [
   "Industrial and engineering domain understanding — not a generic digital agency.",
@@ -38,6 +39,11 @@ export function About() {
 
   return (
     <div className="w-full">
+      <SEO
+        title="About MOTSB2B — Our Approach to B2B Growth"
+        description="We are not a vendor or a lead-generation agency. MOTSB2B is an execution partner for Indian industrial businesses that need to build real B2B pipeline — strategy and execution in one engagement."
+        canonical="/about"
+      />
       {/* Hero */}
       <section className="py-24 md:py-32 px-6">
         <div className="max-w-3xl mx-auto">

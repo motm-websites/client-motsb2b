@@ -1,0 +1,1 @@
+- [MOTSB2B site architecture](motsb2b-architecture.md) — lead capture, logo slot, SEO, and load-bearing field names for the content pipeline

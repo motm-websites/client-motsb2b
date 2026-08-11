@@ -1,5 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import { useLeadCapture } from "@/hooks/useLeadCapture";
+import { SEO } from "@/components/SEO";
 
 const issueLabels: Record<string, string> = {
   "market-access-gap": "Market Access Gap",
@@ -9,17 +11,58 @@ const issueLabels: Record<string, string> = {
   "process-gap": "Process Gap",
 };
 
+const CONTACT_FAQ_JSONLD = {
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What happens after I submit the contact form?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We review your submission and respond within 48 hours to schedule a structured 45-minute conversation — not a sales call. We will be direct about whether and how we can help.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Is MOTSB2B right for my engineering or manufacturing business?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "MOTSB2B works with Indian engineering, manufacturing, and industrial B2B businesses with annual revenues between Rs.2Cr and Rs.200Cr+ that are looking to build qualified pipeline beyond referrals. If that describes your business, submit your details and we will assess fit honestly.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Where is MOTSB2B located?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "MOTSB2B is based at Wagholi, Pune — Beside Mahindra Showroom, First Floor, Reality Warehousing Pvt Ltd, Gat No.-1337/1, Pune-Nagar Road, Pune 412207. It is a specialist brand under MOTM Technologies (motm.tech).",
+      },
+    },
+  ],
+};
+
 export function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const { isLoading, isSuccess, isError, errorMsg, submit } = useLeadCapture();
+
   const [source, setSource] = useState<string | null>(null);
   const [issue, setIssue] = useState<string | null>(null);
   const [issueLabel, setIssueLabel] = useState<string>("");
+
+  // Controlled fields — preserved on error so visitor never loses input
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [company, setCompany] = useState("");
+  const [industry, setIndustry] = useState("");
+  const [revenue, setRevenue] = useState("");
+  const [challenge, setChallenge] = useState("");
+
+  const firstFieldRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const sourceParam = params.get("source");
     const issueParam = params.get("issue");
-
     if (sourceParam === "diagnosis" && issueParam) {
       setSource(sourceParam);
       setIssue(issueParam);
@@ -27,13 +70,41 @@ export function Contact() {
     }
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Focus first field on error so visitor can correct and re-submit
+  useEffect(() => {
+    if (isError) firstFieldRef.current?.focus();
+  }, [isError]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    // Build message that captures the full context of the form
+    const contextLines = [
+      challenge,
+      industry ? `Industry: ${industry}` : "",
+      revenue ? `Revenue range: ${revenue}` : "",
+      source === "diagnosis" && issueLabel ? `Diagnosis issue: ${issueLabel}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    await submit({
+      name,
+      email,
+      phone: phone || undefined,
+      company,
+      message: contextLines,
+    });
   };
 
   return (
     <div className="w-full">
+      <SEO
+        title="Get Your B2B Growth Plan"
+        description="Tell us about your business, your market, and where your pipeline is stalling. MOTSB2B will be direct about whether and how we can help — no pitch, no generic proposal."
+        canonical="/contact"
+        jsonLd={CONTACT_FAQ_JSONLD}
+      />
+
       <section className="py-24 md:py-32 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="mb-16 md:mb-24">
@@ -71,7 +142,7 @@ export function Contact() {
               className="lg:col-span-7"
             >
               {source === "diagnosis" && (
-                <div className="mb-8 p-4 bg-[rgba(212,98,42,0.10)] border border-primary/20 rounded-lg flex items-start gap-4">
+                <div className="mb-8 p-4 bg-[rgba(205,62,45,0.10)] border border-primary/20 rounded-lg flex items-start gap-4">
                   <span className="text-primary mt-0.5 font-mono text-xs shrink-0">→</span>
                   <div>
                     <span className="text-xs font-mono text-primary uppercase block mb-1">Diagnosis Result</span>
@@ -80,57 +151,102 @@ export function Contact() {
                 </div>
               )}
 
-              {submitted ? (
+              {isSuccess ? (
                 <div className="bg-card border border-border rounded-lg p-12 text-center">
-                  <div className="w-16 h-16 bg-[rgba(212,98,42,0.12)] rounded-full flex items-center justify-center mx-auto mb-6">
+                  <div className="w-16 h-16 bg-[rgba(205,62,45,0.12)] rounded-full flex items-center justify-center mx-auto mb-6">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   </div>
-                  <h3 className="text-2xl font-medium mb-4">Message received.</h3>
+                  <h2 className="text-2xl font-medium mb-4">Message received.</h2>
                   <p className="body-text text-muted-foreground mx-auto max-w-[380px]">
                     We will review your submission and respond within 48 hours to schedule a conversation.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
+                  {/* Error banner */}
+                  {isError && (
+                    <div role="alert" className="p-4 bg-red-950/40 border border-red-800/50 rounded-lg text-sm text-red-300">
+                      {errorMsg}
+                    </div>
+                  )}
+
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="flex flex-col gap-2">
                       <label htmlFor="name" className="text-sm font-medium text-foreground">
-                        Name <span className="text-primary">*</span>
+                        Name <span className="text-primary" aria-hidden="true">*</span>
                       </label>
                       <input
+                        ref={firstFieldRef}
                         type="text"
                         id="name"
                         required
                         autoComplete="name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
                         className="bg-background border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
                         placeholder="Your name"
                       />
                     </div>
                     <div className="flex flex-col gap-2">
                       <label htmlFor="company" className="text-sm font-medium text-foreground">
-                        Company <span className="text-primary">*</span>
+                        Company <span className="text-primary" aria-hidden="true">*</span>
                       </label>
                       <input
                         type="text"
                         id="company"
                         required
                         autoComplete="organization"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
                         className="bg-background border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
                         placeholder="Company name"
                       />
                     </div>
                   </div>
 
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="email" className="text-sm font-medium text-foreground">
+                        Work email <span className="text-primary" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        required
+                        autoComplete="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="bg-background border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
+                        placeholder="you@company.com"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <label htmlFor="phone" className="text-sm font-medium text-foreground">
+                        Phone <span className="text-muted-foreground font-normal text-xs">(optional)</span>
+                      </label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        autoComplete="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        className="bg-background border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
+                        placeholder="+91 98765 43210"
+                      />
+                    </div>
+                  </div>
+
                   <div className="flex flex-col gap-2">
                     <label htmlFor="industry" className="text-sm font-medium text-foreground">
-                      Industry <span className="text-primary">*</span>
+                      Industry <span className="text-primary" aria-hidden="true">*</span>
                     </label>
                     <select
                       id="industry"
                       required
-                      defaultValue=""
+                      value={industry}
+                      onChange={(e) => setIndustry(e.target.value)}
                       className="bg-background border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all appearance-none"
                     >
                       <option value="" disabled>Select your industry…</option>
@@ -149,12 +265,13 @@ export function Contact() {
 
                   <div className="flex flex-col gap-2">
                     <label htmlFor="revenue" className="text-sm font-medium text-foreground">
-                      Annual revenue range <span className="text-primary">*</span>
+                      Annual revenue range <span className="text-primary" aria-hidden="true">*</span>
                     </label>
                     <select
                       id="revenue"
                       required
-                      defaultValue=""
+                      value={revenue}
+                      onChange={(e) => setRevenue(e.target.value)}
                       className="bg-background border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all appearance-none"
                     >
                       <option value="" disabled>Select a range…</option>
@@ -168,12 +285,14 @@ export function Contact() {
 
                   <div className="flex flex-col gap-2">
                     <label htmlFor="challenge" className="text-sm font-medium text-foreground">
-                      Primary sales or pipeline challenge <span className="text-primary">*</span>
+                      Primary sales or pipeline challenge <span className="text-primary" aria-hidden="true">*</span>
                     </label>
                     <textarea
                       id="challenge"
                       required
                       rows={5}
+                      value={challenge}
+                      onChange={(e) => setChallenge(e.target.value)}
                       className="bg-background border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all resize-y"
                       placeholder="Where is your pipeline stalling? What does growth look like for you over the next 12 months?"
                     />
@@ -183,8 +302,12 @@ export function Contact() {
                   <input type="hidden" name="issue" value={issue || ""} />
 
                   <div className="mt-4">
-                    <button type="submit" className="btn-primary w-full md:w-auto">
-                      Get Your B2B Growth Plan
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="btn-primary w-full md:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {isLoading ? "Sending…" : "Get Your B2B Growth Plan"}
                     </button>
                     <p className="text-xs text-muted-foreground mt-4">
                       No pitch. Direct assessment of your situation within 48 hours.
@@ -202,22 +325,22 @@ export function Contact() {
               className="lg:col-span-5"
             >
               <div className="card-base p-8 md:p-10 sticky top-32">
-                <h3 className="text-xl font-medium mb-8 pb-8 border-b border-border">What to expect</h3>
+                <h2 className="text-xl font-medium mb-8 pb-8 border-b border-border">What to expect</h2>
 
-                <ul className="flex flex-col gap-6 mb-12">
+                <ol className="flex flex-col gap-6 mb-12" aria-label="What happens after you submit">
                   <li className="flex gap-4">
-                    <span className="font-mono text-primary text-sm mt-0.5 shrink-0">01</span>
+                    <span className="font-mono text-primary text-sm mt-0.5 shrink-0" aria-hidden="true">01</span>
                     <span className="text-sm leading-relaxed text-foreground">A structured 45-minute conversation about your business, your market, and your pipeline situation — not a sales call.</span>
                   </li>
                   <li className="flex gap-4">
-                    <span className="font-mono text-primary text-sm mt-0.5 shrink-0">02</span>
+                    <span className="font-mono text-primary text-sm mt-0.5 shrink-0" aria-hidden="true">02</span>
                     <span className="text-sm leading-relaxed text-foreground">A specific outline of what a B2B growth engagement would look like for your situation — scope, approach, and expected outcomes.</span>
                   </li>
                   <li className="flex gap-4">
-                    <span className="font-mono text-primary text-sm mt-0.5 shrink-0">03</span>
+                    <span className="font-mono text-primary text-sm mt-0.5 shrink-0" aria-hidden="true">03</span>
                     <span className="text-sm leading-relaxed text-foreground">Direct feedback on whether our approach fits your situation. If it does not, we will tell you plainly.</span>
                   </li>
-                </ul>
+                </ol>
 
                 <div className="flex flex-col gap-6 pt-8 border-t border-border">
                   <div>
@@ -240,6 +363,21 @@ export function Contact() {
                       MOTM Technologies (motm.tech)
                     </a>
                   </div>
+                </div>
+
+                {/* FAQ — AEO/GEO: structured, directly-quotable answers */}
+                <div className="mt-8 pt-8 border-t border-border">
+                  <h3 className="text-xs text-eyebrow mb-5">COMMON QUESTIONS</h3>
+                  <dl className="flex flex-col gap-5">
+                    <div>
+                      <dt className="text-sm font-medium text-foreground mb-1">Is this a sales call?</dt>
+                      <dd className="text-xs text-muted-foreground leading-relaxed">No. Our first conversation is a structured assessment — we ask specific questions about your pipeline, your market, and your business. We tell you directly if we can help.</dd>
+                    </div>
+                    <div>
+                      <dt className="text-sm font-medium text-foreground mb-1">How long does a response take?</dt>
+                      <dd className="text-xs text-muted-foreground leading-relaxed">We respond within 48 hours of receiving your submission to schedule the conversation at a time that suits you.</dd>
+                    </div>
+                  </dl>
                 </div>
               </div>
             </motion.div>

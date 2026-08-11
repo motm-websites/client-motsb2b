@@ -4,6 +4,8 @@ import { Link } from "wouter";
 import { HeroBackground } from "@/components/HeroBackground";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { useLeadCapture } from "@/hooks/useLeadCapture";
+import { SEO } from "@/components/SEO";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -367,6 +369,12 @@ function FeatureTabs() {
 export function Home() {
   return (
     <div className="flex flex-col w-full">
+      <SEO
+        title="MOTSB2B — B2B Growth & Sales Execution for Indian Industrial Businesses"
+        description="MOTSB2B helps Indian engineering, manufacturing, and industrial B2B businesses build qualified pipelines beyond referrals — strategy, ICP targeting, and sales execution in one engagement."
+        canonical="/"
+        fullTitle
+      />
 
       {/* ── 1. HERO ── */}
       <section className="relative w-full min-h-[90vh] flex items-center pt-20 pb-28 px-6 overflow-hidden">
@@ -933,13 +941,22 @@ export function Home() {
 // ─── Quick Contact Form ───────────────────────────────────────────────────────
 
 function QuickContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const { isLoading, isSuccess, isError, errorMsg, submit } = useLeadCapture();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [challenge, setChallenge] = useState("");
 
-  if (submitted) {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submit({ name, email, company, message: challenge });
+  };
+
+  if (isSuccess) {
     return (
       <div className="rounded-2xl border border-border bg-background p-10 text-center flex flex-col items-center justify-center h-full">
         <div className="w-14 h-14 bg-[rgba(205,62,45,0.12)] rounded-full flex items-center justify-center mb-6">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--primary))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
@@ -953,14 +970,20 @@ function QuickContactForm() {
 
   return (
     <form
-      onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}
+      onSubmit={handleSubmit}
       className="rounded-2xl border border-border bg-background p-8 flex flex-col gap-5"
     >
+      {isError && (
+        <div role="alert" className="p-3 bg-red-950/40 border border-red-800/50 rounded-md text-xs text-red-300">
+          {errorMsg}
+        </div>
+      )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="flex flex-col gap-1.5">
           <label htmlFor="qc-name" className="text-xs font-medium text-foreground">Name</label>
           <input
             type="text" id="qc-name" required autoComplete="name"
+            value={name} onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
             className="bg-card border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
           />
@@ -969,22 +992,37 @@ function QuickContactForm() {
           <label htmlFor="qc-company" className="text-xs font-medium text-foreground">Company</label>
           <input
             type="text" id="qc-company" required autoComplete="organization"
+            value={company} onChange={(e) => setCompany(e.target.value)}
             placeholder="Company name"
             className="bg-card border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
           />
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
+        <label htmlFor="qc-email" className="text-xs font-medium text-foreground">Work email</label>
+        <input
+          type="email" id="qc-email" required autoComplete="email"
+          value={email} onChange={(e) => setEmail(e.target.value)}
+          placeholder="you@company.com"
+          className="bg-card border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
+        />
+      </div>
+      <div className="flex flex-col gap-1.5">
         <label htmlFor="qc-challenge" className="text-xs font-medium text-foreground">Primary challenge</label>
         <textarea
           id="qc-challenge" required rows={4}
+          value={challenge} onChange={(e) => setChallenge(e.target.value)}
           placeholder="Where is your pipeline stalling?"
           className="bg-card border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all resize-y"
         />
       </div>
       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-        <button type="submit" className="btn-primary w-full sm:w-auto">
-          Submit
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="btn-primary w-full sm:w-auto disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {isLoading ? "Sending…" : "Submit"}
         </button>
         <Link href="/contact" className="text-primary text-xs font-medium hover:underline text-center sm:text-left">
           Full enquiry form →

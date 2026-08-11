@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { SEO } from "@/components/SEO";
 
 const industries = [
   {
@@ -54,6 +55,11 @@ const industries = [
 export function Industries() {
   return (
     <div className="w-full">
+      <SEO
+        title="Industries We Serve — Engineering, Manufacturing & Industrial B2B"
+        description="MOTSB2B works with EPC, precision manufacturing, industrial automation, steel trading, machinery, and allied B2B sectors across India. Deep domain understanding, not generic sales."
+        canonical="/industries"
+      />
       {/* Header */}
       <section className="py-24 md:py-32 px-6">
         <div className="max-w-4xl mx-auto">

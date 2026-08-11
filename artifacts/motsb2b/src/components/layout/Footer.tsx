@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { BrandMark } from "@/components/BrandMark";
 
 export function Footer() {
   const links = [
@@ -16,9 +17,9 @@ export function Footer() {
         {/* Top row */}
         <div className="flex flex-col md:flex-row justify-between items-start gap-10">
           <div className="flex flex-col gap-4">
-            <Link href="/" className="flex items-baseline gap-[2px]">
-              <span className="font-sans font-semibold text-primary text-2xl tracking-tight">MOTS</span>
-              <span className="font-sans font-normal text-muted-foreground text-2xl tracking-tight">B2B</span>
+            {/* Fixed-height brand-mark slot — same h-10 contract as Navbar */}
+            <Link href="/" aria-label="MOTSB2B — Home">
+              <BrandMark size="lg" />
             </Link>
             <p className="text-xs text-muted-foreground max-w-[260px] leading-relaxed">
               B2B Growth &amp; Sales Execution for Indian engineering, manufacturing, and industrial businesses.
@@ -36,17 +37,19 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-8 gap-y-4">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-foreground hover:text-primary transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+          <nav aria-label="Footer navigation">
+            <div className="flex flex-wrap gap-x-8 gap-y-4">
+              {links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm font-medium text-foreground hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
 
           <div className="flex flex-col gap-3 text-sm">
             <div>
