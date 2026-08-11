@@ -366,15 +366,21 @@ function FeatureTabs() {
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
-const ROTATING_WORDS = ["predictable", "qualified", "measurable", "engineered", "compounding"];
+// Each word and how long it stays on screen before advancing (ms)
+const ROTATING_WORDS = ["predictable", "qualified", "measurable", "engineered", "compounding", "MOTSB2B"];
+const WORD_HOLD_MS =   [2000,          2000,        2000,          2000,          2000,           3800];
 
 export function Home() {
   const [wordIdx, setWordIdx] = useState(0);
 
+  // setTimeout-chain so the brand-name landing holds longer before the loop restarts
   useEffect(() => {
-    const t = setInterval(() => setWordIdx((i) => (i + 1) % ROTATING_WORDS.length), 2200);
-    return () => clearInterval(t);
-  }, []);
+    const t = setTimeout(
+      () => setWordIdx((i) => (i + 1) % ROTATING_WORDS.length),
+      WORD_HOLD_MS[wordIdx],
+    );
+    return () => clearTimeout(t);
+  }, [wordIdx]);
 
   return (
     <div className="flex flex-col w-full">
@@ -406,28 +412,32 @@ export function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-5 block">
+              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-6 block">
                 B2B GROWTH &amp; SALES EXECUTION
               </span>
-              <h1 className="hero-heading text-white mb-6">
-                {/* Line 1 */}
-                <span className="block">Many businesses have potential.</span>
-                {/* Line 2 */}
-                <span className="block">Few build</span>
-                {/* Line 3 — rotating word: fixed-height container, absolutely-positioned word so nothing shifts */}
+
+              {/* ── Hero heading: vitiv.ai pattern ── */}
+              <h1 className="mb-7">
+                {/* Lead-in — secondary, sets up the big word */}
+                <span className="block text-xl md:text-2xl font-normal text-white/65 mb-2 leading-snug">
+                  We build B2B pipelines that are
+                </span>
+
+                {/* Rotating word — the hero moment. Fixed-height container; word is absolute so nothing shifts */}
                 <span
                   className="block relative"
-                  style={{ height: "1.18em" }}
+                  style={{ height: "clamp(4rem, 9.2vw, 8rem)" }}
                 >
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={ROTATING_WORDS[wordIdx]}
-                      initial={{ opacity: 0, y: "0.45em" }}
+                      initial={{ opacity: 0, y: "0.35em" }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: "-0.3em" }}
-                      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 flex items-center font-bold"
+                      exit={{ opacity: 0, y: "-0.2em" }}
+                      transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute inset-0 flex items-center font-bold leading-none"
                       style={{
+                        fontSize: "clamp(3.5rem, 8vw, 7rem)",
                         backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
                         WebkitBackgroundClip: "text",
                         WebkitTextFillColor: "transparent",
@@ -438,8 +448,6 @@ export function Home() {
                     </motion.span>
                   </AnimatePresence>
                 </span>
-                {/* Line 4 */}
-                <span className="block">growth.</span>
               </h1>
               <p className="text-base md:text-lg text-white/72 leading-relaxed mb-9 max-w-[540px]">
                 MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
