@@ -131,7 +131,8 @@ export function Industries() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
-            className="bg-primary text-primary-foreground p-10 md:p-16 rounded-[24px] text-center"
+            className="text-white p-10 md:p-16 rounded-[24px] text-center"
+            style={{ background: "linear-gradient(135deg, #d90a2c 0%, #f0642e 100%)" }}
           >
             <p className="text-xl md:text-3xl font-sans font-medium leading-tight max-w-4xl mx-auto">
               If your buyer is a plant manager, purchase committee, procurement head, or OEM sourcing team — we understand their decision process, their evaluation criteria, and what it takes to earn a place on their vendor list.

@@ -87,8 +87,10 @@ export function HeroBackground({ posterEntry, clips = [] }: HeroBackgroundProps)
         </video>
       )}
 
-      {/* Light overlay — keeps dark charcoal text readable over any background image */}
-      <div className="absolute inset-0 bg-background/88" />
+      {/* Gradient scrim — left panel is solid enough for dark text; right side opens up so the image reads strongly */}
+      <div className="absolute inset-0 bg-gradient-to-r from-background/94 via-background/60 to-background/10" />
+      {/* Bottom fade — anchors the section edge cleanly */}
+      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background/60 to-transparent" />
     </div>
   );
 }
