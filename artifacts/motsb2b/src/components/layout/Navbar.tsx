@@ -1,21 +1,12 @@
 import { Link, useLocation } from "wouter";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 
 export function Navbar() {
   const [location] = useLocation();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const links = [
     { href: "/about", label: "About" },
@@ -27,50 +18,56 @@ export function Navbar() {
 
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-          scrolled ? "bg-background/95 backdrop-blur-md border-b border-border" : "bg-transparent"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          {/* Fixed-height brand-mark slot — h-10 container never changes */}
-          <Link href="/" aria-label="MOTSB2B — Home">
+      {/* Floating pill nav */}
+      <nav className="fixed top-4 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none">
+        <div
+          className="max-w-5xl mx-auto flex items-center justify-between px-4 md:px-5 h-[58px] pointer-events-auto
+            bg-white/88 backdrop-blur-[14px] rounded-full
+            border border-black/[0.07] shadow-[0_4px_24px_rgba(0,0,0,0.10)]"
+        >
+          {/* Logo */}
+          <Link href="/" aria-label="MOTSB2B — Home" className="shrink-0">
             <BrandMark />
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
-            <div className="flex gap-6">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`text-sm font-medium transition-colors hover:text-primary ${
-                    location === link.href ? "text-primary" : "text-foreground"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-            <Link href="/contact" className="btn-primary !px-4 !py-2 !text-sm whitespace-nowrap">
-              Get Your B2B Growth Plan
-            </Link>
+          {/* Desktop nav links — centered */}
+          <div className="hidden md:flex items-center gap-1">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  location === link.href
+                    ? "text-[#cd3e2d] bg-[rgba(205,62,45,0.07)]"
+                    : "text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Mobile Toggle */}
-          <button
-            className="md:hidden text-foreground"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open menu"
-            data-testid="button-menu-open"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
+          {/* CTA + mobile toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/contact"
+              className="hidden md:inline-flex btn-primary !px-4 !py-2 !text-sm whitespace-nowrap"
+            >
+              Get Your B2B Growth Plan
+            </Link>
+            <button
+              className="md:hidden text-[#1a1a1a] p-1.5"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open menu"
+              data-testid="button-menu-open"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+          </div>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile fullscreen overlay */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -89,7 +86,6 @@ export function Navbar() {
               <X className="w-6 h-6" />
             </button>
 
-            {/* Brand mark visible in mobile overlay too */}
             <div className="absolute top-6 left-6">
               <BrandMark />
             </div>

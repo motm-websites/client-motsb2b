@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
@@ -366,7 +366,16 @@ function FeatureTabs() {
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
+const ROTATING_WORDS = ["predictable", "qualified", "measurable", "engineered", "compounding"];
+
 export function Home() {
+  const [wordIdx, setWordIdx] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setWordIdx((i) => (i + 1) % ROTATING_WORDS.length), 2200);
+    return () => clearInterval(t);
+  }, []);
+
   return (
     <div className="flex flex-col w-full">
       <SEO
@@ -377,7 +386,7 @@ export function Home() {
       />
 
       {/* ── 1. HERO ── */}
-      <section className="relative w-full overflow-hidden">
+      <section className="relative w-full overflow-hidden -mt-20">
         {/* Full-bleed background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -390,7 +399,7 @@ export function Home() {
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" aria-hidden="true" />
 
         {/* Content */}
-        <div className="relative z-10 w-full px-6 pt-20 pb-24">
+        <div className="relative z-10 w-full px-6 pt-36 md:pt-40 pb-24">
           <div className="max-w-5xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -402,8 +411,23 @@ export function Home() {
               </span>
               <h1 className="font-sans font-bold text-[clamp(2.6rem,5.5vw,4.5rem)] leading-[1.05] tracking-tight text-white mb-8 max-w-[780px]">
                 Many businesses have potential.{" "}
-                <span style={{ background: "linear-gradient(135deg,#f0642e,#d90a2c)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-                  Few build predictable growth.
+                <span style={{ color: "#d90a2c" }}>
+                  Few build{" "}
+                  <span className="relative inline-block" style={{ minWidth: "13ch", verticalAlign: "bottom" }}>
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={ROTATING_WORDS[wordIdx]}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                        className="inline-block"
+                        style={{ color: "#d90a2c" }}
+                      >
+                        {ROTATING_WORDS[wordIdx]}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>{" "}growth.
                 </span>
               </h1>
               <p className="text-lg md:text-xl text-white/72 leading-relaxed mb-12 max-w-[580px]">
