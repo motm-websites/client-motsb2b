@@ -19,11 +19,12 @@ import { Services } from '@/pages/Services';
 import { Industries } from '@/pages/Industries';
 import { Work } from '@/pages/Work';
 import { Insights } from '@/pages/Insights';
+import { InsightsPostPage } from '@/pages/InsightsPostPage';
 import { Contact } from '@/pages/Contact';
 
 const queryClient = new QueryClient();
 
-function PageTransition({ children, locationKey }: { children: ReactNode, locationKey: string }) {
+function PageTransition({ children, locationKey }: { children: ReactNode; locationKey: string }) {
   return (
     <motion.div
       key={locationKey}
@@ -61,8 +62,13 @@ function Router() {
             <Route path="/work">
               <PageTransition locationKey="work"><Work /></PageTransition>
             </Route>
+            {/* Blog listing */}
             <Route path="/insights">
               <PageTransition locationKey="insights"><Insights /></PageTransition>
+            </Route>
+            {/* Single post — must come BEFORE the /insights catch-all */}
+            <Route path="/insights/:slug">
+              <PageTransition locationKey={`post-${location}`}><InsightsPostPage /></PageTransition>
             </Route>
             <Route path="/contact">
               <PageTransition locationKey="contact"><Contact /></PageTransition>

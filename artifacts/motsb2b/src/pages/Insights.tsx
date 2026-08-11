@@ -1,58 +1,73 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { TrendingDown, Target, Users } from "lucide-react";
+import { ImagePanel } from "@/components/ImagePanel";
+import { images } from "@/data/images";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LOAD-BEARING: field names slug / title / excerpt / date / category /
+// readTime must not be renamed — they are detected by the automated
+// content-publishing pipeline. The icon and image fields are additive.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const posts = [
+  {
+    slug: "why-referral-only-pipelines-are-a-silent-liability",
+    title: "Why Referral-Only Pipelines Are a Silent Liability",
+    excerpt:
+      "Most industrial companies do not know they have a pipeline problem until they need growth. Here is how to diagnose referral dependency before it becomes a crisis.",
+    date: "2026-07-14",
+    category: "Pipeline",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images["post-referral-pipelines"],
+  },
+  {
+    slug: "the-icp-problem-in-industrial-sales",
+    title: "The ICP Problem in Industrial Sales",
+    excerpt:
+      "Ideal Customer Profile is not a marketing concept. For manufacturing companies, a precise ICP is the difference between a 30% and a 70% conversion rate on proposals.",
+    date: "2026-07-28",
+    category: "Strategy",
+    readTime: "5 min",
+    icon: Target,
+    image: images["post-icp-problem"],
+  },
+  {
+    slug: "how-to-structure-a-b2b-sales-team-for-an-engineering-company",
+    title: "How to Structure a B2B Sales Team for an Engineering Company",
+    excerpt:
+      "When to hire your first salesperson, what to pay them, and how to set targets that produce pipeline, not just activity.",
+    date: "2026-08-04",
+    category: "Sales Organisation",
+    readTime: "8 min",
+    icon: Users,
+    image: images["post-sales-team-structure"],
+  },
+];
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
 
 export function Insights() {
-  const posts = [
-    {
-      tag: "PIPELINE",
-      time: "6 min",
-      title: "Why Referral-Only Pipelines Are a Silent Liability",
-      excerpt: "Most industrial companies do not know they have a pipeline problem until they need growth. Here is how to diagnose referral dependency before it becomes a crisis."
-    },
-    {
-      tag: "STRATEGY",
-      time: "5 min",
-      title: "The ICP Problem in Industrial Sales",
-      excerpt: "Ideal Customer Profile is not a marketing concept. For manufacturing companies, a precise ICP is the difference between a 30% and a 70% conversion rate on proposals."
-    },
-    {
-      tag: "SALES ORGANISATION",
-      time: "8 min",
-      title: "How to Structure a B2B Sales Team for an Engineering Company",
-      excerpt: "When to hire your first salesperson, what to pay them, and how to set targets that produce pipeline, not just activity."
-    },
-    {
-      tag: "CONVERSION",
-      time: "4 min",
-      title: "The Proposal That Loses Before It Is Submitted",
-      excerpt: "80% of proposal losses are decided before the document is written. A framework for stakeholder mapping and timing in high-value industrial sales."
-    },
-    {
-      tag: "RETENTION",
-      time: "7 min",
-      title: "Account Expansion in Industrial B2B: The Wallet Share Framework",
-      excerpt: "Your existing accounts are your highest-margin growth opportunity. Why most industrial companies under-harvest them and how to fix it systematically."
-    },
-    {
-      tag: "MARKET ENTRY",
-      time: "6 min",
-      title: "Selling to Indian PSUs: What Commercial Companies Get Wrong",
-      excerpt: "Government and PSU procurement in India follows a logic that commercial B2B sales does not. A practical guide to navigating it without losing margin."
-    }
-  ];
-
   return (
     <div className="w-full">
+      {/* Header */}
       <section className="py-24 md:py-32 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.span 
+        <div className="max-w-4xl mx-auto">
+          <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-eyebrow mb-6 block"
           >
             INSIGHTS
           </motion.span>
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -64,47 +79,79 @@ export function Insights() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="body-text text-muted-foreground mx-auto"
+            className="body-text text-muted-foreground max-w-[60ch]"
           >
-            Practical thinking on B2B sales, pipeline building, and revenue operations — written for industrial and manufacturing businesses.
+            Practical thinking on B2B sales, pipeline building, and revenue
+            operations — written for industrial and manufacturing businesses.
           </motion.p>
         </div>
       </section>
 
+      {/* Post grid */}
       <section className="pb-32 px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {posts.map((post, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: (idx % 2) * 0.1 }}
-                className="card-base p-8 md:p-10 flex flex-col group"
-              >
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="px-3 py-1 rounded bg-[rgba(212,98,42,0.12)] text-primary text-[10px] font-bold uppercase tracking-wider">
-                    {post.tag}
-                  </span>
-                  <span className="text-xs font-mono text-muted-foreground">
-                    {post.time} read
-                  </span>
-                </div>
-                
-                <h3 className="text-2xl font-medium mb-4 group-hover:text-primary transition-colors">
-                  {post.title}
-                </h3>
-                
-                <p className="body-text text-muted-foreground mb-10 flex-1">
-                  {post.excerpt}
-                </p>
-                
-                <Link href="/insights" className="text-sm font-medium border-b border-transparent group-hover:border-primary text-foreground group-hover:text-primary w-fit transition-all pb-1">
-                  Read article
-                </Link>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {posts.map((post, idx) => {
+              const Icon = post.icon;
+              return (
+                <motion.article
+                  key={post.slug}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                  className="card-base flex flex-col group overflow-hidden"
+                >
+                  {/* Image */}
+                  <Link href={`/insights/${post.slug}`} className="block shrink-0">
+                    <ImagePanel
+                      entry={post.image}
+                      aspectClass="aspect-video"
+                      className="rounded-none"
+                    />
+                  </Link>
+
+                  {/* Content */}
+                  <div className="p-7 flex flex-col flex-1">
+                    {/* Meta row */}
+                    <div className="flex items-center gap-3 mb-5">
+                      <span className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[rgba(205,62,45,0.10)] border border-primary/20">
+                        <Icon className="w-3 h-3 text-primary" />
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
+                          {post.category}
+                        </span>
+                      </span>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {post.readTime} read
+                      </span>
+                      <span className="font-mono text-xs text-muted-foreground ml-auto">
+                        {formatDate(post.date)}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <Link href={`/insights/${post.slug}`}>
+                      <h3 className="font-sans font-semibold text-xl text-foreground mb-3 leading-snug group-hover:text-primary transition-colors">
+                        {post.title}
+                      </h3>
+                    </Link>
+
+                    {/* Excerpt */}
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-1">
+                      {post.excerpt}
+                    </p>
+
+                    {/* Read link */}
+                    <Link
+                      href={`/insights/${post.slug}`}
+                      className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1.5 w-fit"
+                    >
+                      Read article →
+                    </Link>
+                  </div>
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>
