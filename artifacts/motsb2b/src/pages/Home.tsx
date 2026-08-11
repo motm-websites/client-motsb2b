@@ -450,7 +450,10 @@ export function Home() {
       </section>
 
       {/* ── 2. SOCIAL PROOF BAR ── */}
-      <section className="w-full border-y border-border bg-card">
+      <section
+        className="w-full border-y border-border"
+        style={{ background: "linear-gradient(135deg, #f9f8f5 0%, #f4f2ed 100%)" }}
+      >
         <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
           {[
             {
@@ -497,7 +500,10 @@ export function Home() {
       </section>
 
       {/* ── 3. TARGET AUDIENCE ── */}
-      <section className="py-16 md:py-24 px-6 bg-background">
+      <section
+        className="py-16 md:py-24 px-6"
+        style={{ background: "radial-gradient(ellipse 60% 55% at 98% 8%, rgba(205,62,45,0.055) 0%, transparent 62%), #ffffff" }}
+      >
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -529,7 +535,10 @@ export function Home() {
       </section>
 
       {/* ── 4. PROBLEM ── */}
-      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
+      <section
+        className="py-16 md:py-24 px-6 border-y border-border"
+        style={{ background: "linear-gradient(150deg, #f8f7f4 0%, #f3f1eb 100%)" }}
+      >
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -564,7 +573,10 @@ export function Home() {
       </section>
 
       {/* ── 5. FEATURES / SERVICES ── */}
-      <section className="py-16 md:py-24 px-6 bg-background">
+      <section
+        className="py-16 md:py-24 px-6"
+        style={{ background: "linear-gradient(175deg, #ffffff 0%, #faf8f5 100%)" }}
+      >
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -599,7 +611,10 @@ export function Home() {
       </section>
 
       {/* ── 6. ABM ── */}
-      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
+      <section
+        className="py-16 md:py-24 px-6 border-y border-border"
+        style={{ background: "radial-gradient(ellipse 60% 55% at 98% 50%, rgba(6,106,171,0.055) 0%, transparent 62%), linear-gradient(145deg, #f8f7f3 0%, #f4f2ed 100%)" }}
+      >
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -635,7 +650,10 @@ export function Home() {
       </section>
 
       {/* ── 7. HOW IT WORKS ── */}
-      <section className="py-16 md:py-24 px-6 bg-background">
+      <section
+        className="py-16 md:py-24 px-6"
+        style={{ background: "linear-gradient(145deg, #ffffff 0%, #faf7f4 55%, #fdf9f7 100%)" }}
+      >
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -668,7 +686,10 @@ export function Home() {
       </section>
 
       {/* ── 8. TEAM OVERVIEW ── */}
-      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
+      <section
+        className="py-16 md:py-24 px-6 border-y border-border"
+        style={{ background: "radial-gradient(ellipse 55% 50% at 4% 95%, rgba(205,62,45,0.05) 0%, transparent 58%), linear-gradient(135deg, #f9f8f5 0%, #f4f2ed 100%)" }}
+      >
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -703,7 +724,10 @@ export function Home() {
       </section>
 
       {/* ── 9. WHY US ── */}
-      <section className="py-16 md:py-24 px-6 bg-background">
+      <section
+        className="py-16 md:py-24 px-6"
+        style={{ background: "radial-gradient(ellipse 65% 60% at 0% 50%, rgba(205,62,45,0.065) 0%, transparent 64%), #ffffff" }}
+      >
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -748,7 +772,10 @@ export function Home() {
       </section>
 
       {/* ── 10. TEAM DETAIL ── */}
-      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
+      <section
+        className="py-16 md:py-24 px-6 border-y border-border"
+        style={{ background: "linear-gradient(140deg, #f9f8f5 0%, #f3f1eb 100%)" }}
+      >
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -792,7 +819,10 @@ export function Home() {
       </section>
 
       {/* ── 11. CLIENT OUTCOMES ── */}
-      <section className="py-16 md:py-24 px-6 bg-background">
+      <section
+        className="py-16 md:py-24 px-6"
+        style={{ background: "radial-gradient(ellipse 60% 55% at 100% 50%, rgba(6,106,171,0.05) 0%, transparent 60%), #fefefe" }}
+      >
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -834,12 +864,18 @@ export function Home() {
       </section>
 
       {/* ── 11b. PIPELINE DIAGNOSIS ── */}
-      <section className="border-t border-border bg-background">
+      <section
+        className="border-t border-border"
+        style={{ background: "linear-gradient(180deg, #faf9f7 0%, #f6f4f0 100%)" }}
+      >
         <DiagnosisEngine />
       </section>
 
       {/* ── 12. CASE STUDIES ── */}
-      <section className="py-16 md:py-24 px-6 bg-card border-y border-border">
+      <section
+        className="py-16 md:py-24 px-6 border-y border-border"
+        style={{ background: "linear-gradient(155deg, #f8f7f4 0%, #f3f0ea 100%)" }}
+      >
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -885,7 +921,10 @@ export function Home() {
       </section>
 
       {/* ── 13. BLOG PREVIEW ── */}
-      <section className="py-16 md:py-24 px-6 bg-background">
+      <section
+        className="py-16 md:py-24 px-6"
+        style={{ background: "radial-gradient(ellipse 50% 45% at 4% 100%, rgba(205,62,45,0.045) 0%, transparent 58%), linear-gradient(165deg, #ffffff 0%, #faf8f5 100%)" }}
+      >
         <div className="max-w-5xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -939,7 +978,10 @@ export function Home() {
       </section>
 
       {/* ── 14. CONTACT WIDGET ── */}
-      <section className="pt-16 md:pt-20 pb-12 md:pb-16 px-6 bg-card border-t border-border">
+      <section
+        className="pt-16 md:pt-20 pb-12 md:pb-16 px-6 border-t border-border"
+        style={{ background: "radial-gradient(ellipse 55% 65% at 0% 50%, rgba(205,62,45,0.07) 0%, transparent 58%), linear-gradient(145deg, #fefefe 0%, #fdf8f5 50%, #fef5f2 100%)" }}
+      >
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
             {/* Left */}
