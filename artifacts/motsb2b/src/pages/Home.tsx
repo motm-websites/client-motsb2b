@@ -399,8 +399,8 @@ export function Home() {
           style={{ backgroundImage: "url('/images/hero-poster.webp')" }}
           aria-hidden="true"
         />
-        {/* Dark gradient scrim — dense on left where text sits, opens to the right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/82 via-black/55 to-black/18" aria-hidden="true" />
+        {/* Dark gradient scrim — uniform centre-weighted for centered hero */}
+        <div className="absolute inset-0 bg-black/58" aria-hidden="true" />
         {/* Bottom fade into page background */}
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/60 to-transparent" aria-hidden="true" />
 
@@ -412,56 +412,61 @@ export function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-6 block">
-                B2B GROWTH &amp; SALES EXECUTION
-              </span>
-
-              {/* ── Hero heading: vitiv.ai pattern ── */}
-              <h1 className="mb-7">
-                {/* Lead-in — secondary, sets up the big word */}
-                <span className="block text-xl md:text-2xl font-normal text-white/65 mb-2 leading-snug">
-                  We build B2B pipelines that are
+              {/* All hero content centered */}
+              <div className="text-center">
+                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-6 block">
+                  B2B GROWTH &amp; SALES EXECUTION
                 </span>
 
-                {/* Rotating word — the hero moment. Fixed-height container; word is absolute so nothing shifts */}
-                <span
-                  className="block relative"
-                  style={{ height: "clamp(4rem, 9.2vw, 8rem)" }}
-                >
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={ROTATING_WORDS[wordIdx]}
-                      initial={{ opacity: 0, y: "0.35em" }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: "-0.2em" }}
-                      transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 flex items-center font-bold leading-none"
-                      style={{
-                        fontSize: "clamp(3.5rem, 8vw, 7rem)",
-                        backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                        backgroundClip: "text",
-                      }}
-                    >
-                      {ROTATING_WORDS[wordIdx]}
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
-              </h1>
-              <p className="text-base md:text-lg text-white/72 leading-relaxed mb-9 max-w-[540px]">
-                MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link href="/contact" className="btn-primary">
-                  Get Your B2B Growth Plan
-                </Link>
-                <Link
-                  href="/contact?source=strategy"
-                  className="inline-flex items-center justify-center px-6 py-[13px] rounded-xl font-medium text-white/90 border border-white/30 hover:bg-white/10 hover:border-white/55 hover:-translate-y-0.5 transition-all duration-200"
-                >
-                  Book a Strategy Call →
-                </Link>
+                {/* ── Hero heading: vitiv.ai pattern ── */}
+                <h1 className="mb-7">
+                  {/* Lead-in — secondary, sets up the big word */}
+                  <span className="block text-xl md:text-2xl font-normal text-white/65 mb-2 leading-snug">
+                    We build B2B pipelines that are
+                  </span>
+
+                  {/* Rotating word — fixed-height container; word is absolute so nothing shifts */}
+                  <span
+                    className="block relative"
+                    style={{ height: "clamp(3.2rem, 6.9vw, 6.3rem)" }}
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={ROTATING_WORDS[wordIdx]}
+                        initial={{ opacity: 0, y: "0.35em" }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: "-0.2em" }}
+                        transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
+                        className="absolute inset-0 flex items-center justify-center font-bold leading-none"
+                        style={{
+                          fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
+                          backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                          backgroundClip: "text",
+                          filter: "drop-shadow(0 0 32px rgba(232,52,28,0.35))",
+                        }}
+                      >
+                        {ROTATING_WORDS[wordIdx]}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </h1>
+
+                <p className="text-base md:text-lg text-white/72 leading-relaxed mb-9 max-w-[540px] mx-auto">
+                  MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Link href="/contact" className="btn-primary">
+                    Get Your B2B Growth Plan
+                  </Link>
+                  <Link
+                    href="/contact?source=strategy"
+                    className="inline-flex items-center justify-center px-6 py-[13px] rounded-xl font-medium text-white/90 border border-white/30 hover:bg-white/10 hover:border-white/55 hover:-translate-y-0.5 transition-all duration-200"
+                  >
+                    Book a Strategy Call →
+                  </Link>
+                </div>
               </div>
             </motion.div>
           </div>
