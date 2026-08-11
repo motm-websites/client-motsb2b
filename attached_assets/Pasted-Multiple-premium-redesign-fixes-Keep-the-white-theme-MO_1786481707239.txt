@@ -1,0 +1,11 @@
+Multiple premium redesign fixes. Keep the white theme, MOTM red-orange gradient accents, all content (except the pricing figure noted below). Apply directly, no questions.
+
+1. INDUSTRIES SECTION: The Industries section is laid out as plain, uniform stacked boxes — it looks generic and dated, the same problem the services grid had. Redesign it into a dynamic, premium layout: use varied composition (alternating or asymmetric/editorial layout), larger prominent imagery per industry with rounded corners and soft shadows, generous whitespace, clear visual rhythm, and subtle scroll-reveal motion. Each industry should feel like a distinct, well-composed premium block, NOT an identical box in a grid.
+
+2. WORK / CASE STUDIES SECTION: The case studies are currently simple line-by-line boxes stacked vertically — it looks plain and unpolished. Redesign the case-study cards to feel premium and editorial: large hero image per case study, a strong title with the numbered label, the engagement tags, and well-structured content (client profile, challenge, approach, results) laid out with sophisticated spacing and typography — like a high-end case-study/portfolio layout, not stacked boxes. Add subtle scroll-reveal animation. Use pure white card backgrounds, soft premium shadows, and red-orange gradient accents.
+
+3. REMOVE PRICING FIGURES: In the Services section there is a "RETAINER MODEL" area showing a specific price figure (like ₹35,000–75,000 or similar). REMOVE all specific pricing numbers/figures entirely — we do not publish prices. Replace any pricing figure with language like "Custom engagement pricing based on scope" or "Pricing discussed based on your goals — book a call" with a CTA to get in touch. Do not show any specific monetary amount anywhere on the site.
+
+4. PURE WHITE CARDS: Ensure all cards in these sections use pure clean white (#ffffff) backgrounds with crisp separation, not tinted/cream.
+
+Keep all other content and the light premium theme. The goal: industries and case studies should feel bespoke, high-end, and modern — never generic stacked boxes — and no pricing figures anywhere.

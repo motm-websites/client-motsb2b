@@ -309,21 +309,31 @@ export function Work() {
               {/* Case image banner */}
               <ImagePanel
                 entry={images[study.imageId]}
-                aspectClass="aspect-[3/1]"
+                aspectClass="aspect-[16/9]"
                 className="rounded-none shrink-0"
               />
 
               {/* Card body */}
               <div className="p-8 md:p-12">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-8 pb-8 border-b border-border">
-                  <div>
-                    <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-1">{study.sector}</h2>
-                    <span className="font-mono text-xs text-muted-foreground">{study.tag}</span>
+                <div className="mb-8 pb-8 border-b border-border">
+                  <div className="leading-none select-none mb-2">
+                    <span
+                      className="font-mono font-black leading-none"
+                      style={{
+                        fontSize: "clamp(3rem, 5vw, 4.5rem)",
+                        backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        backgroundClip: "text",
+                        opacity: 0.85,
+                      }}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                  <span className="shrink-0 font-mono text-xs text-primary bg-[rgba(205,62,45,0.10)] border border-primary/20 px-3 py-1.5 rounded self-start">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2 leading-tight tracking-tight">{study.sector}</h2>
+                  <span className="font-mono text-xs text-muted-foreground">{study.tag}</span>
                 </div>
 
                 {/* Engagement type */}
@@ -333,7 +343,7 @@ export function Work() {
                 </div>
 
                 {/* Client profile */}
-                <div className="mb-10 p-5 bg-[rgba(0,0,0,0.02)] rounded-lg border border-border">
+                <div className="mb-10 pl-5 border-l-[2px] border-primary/30">
                   <span className="text-eyebrow mb-2 block">Client profile</span>
                   <p className="text-sm leading-relaxed text-muted-foreground">{study.profile}</p>
                 </div>
@@ -345,7 +355,7 @@ export function Work() {
                   <ul className="flex flex-col gap-2">
                     {study.challenges.map((c, i) => (
                       <li key={i} className="flex gap-3 items-start">
-                        <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
+                        <span className="shrink-0 rounded-full" style={{ width: "6px", height: "6px", marginTop: "7px", flexShrink: 0, background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }} />
                         <span className="text-muted-foreground text-sm leading-relaxed">{c}</span>
                       </li>
                     ))}
@@ -358,7 +368,7 @@ export function Work() {
                   <ul className="flex flex-col gap-2">
                     {study.whyEngaged.map((w, i) => (
                       <li key={i} className="flex gap-3 items-start">
-                        <span className="text-primary shrink-0 font-mono text-xs mt-1">→</span>
+                        <span className="shrink-0 rounded-full" style={{ width: "6px", height: "6px", marginTop: "7px", flexShrink: 0, background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }} />
                         <span className="text-foreground text-sm leading-relaxed">{w}</span>
                       </li>
                     ))}
@@ -371,7 +381,7 @@ export function Work() {
                   <ul className="flex flex-col gap-2">
                     {study.approach.map((a, i) => (
                       <li key={i} className="flex gap-3 items-start">
-                        <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
+                        <span className="shrink-0 rounded-full" style={{ width: "6px", height: "6px", marginTop: "7px", flexShrink: 0, background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }} />
                         <span className="text-foreground text-sm leading-relaxed">{a}</span>
                       </li>
                     ))}

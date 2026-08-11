@@ -294,8 +294,8 @@ export function Services() {
             transition={{ duration: 0.5 }}
             className="mb-16"
           >
-            <span className="text-eyebrow mb-4 block">INVESTMENT</span>
-            <h2 className="heading-2">What an engagement costs.</h2>
+            <span className="text-eyebrow mb-4 block">ENGAGEMENT MODEL</span>
+            <h2 className="heading-2">How engagements are structured.</h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
@@ -309,11 +309,11 @@ export function Services() {
             >
               <span className="text-eyebrow mb-4 block">RETAINER MODEL</span>
               <div className="mb-6">
-                <span className="text-3xl md:text-4xl font-bold font-sans text-foreground">₹35,000 – ₹75,000</span>
-                <span className="text-muted-foreground text-sm ml-2">/ month</span>
+                <p className="text-foreground font-semibold text-xl mb-1">Custom engagement pricing</p>
+                <p className="text-muted-foreground text-sm">Scope and engagement structure discussed directly — no published figures.</p>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                Scope, resources, and complexity determine where within the range your engagement falls. A retainer covers a cross-functional team — not a single individual.
+                A retainer covers a cross-functional team — not a single individual. Scope, resources, and complexity determine the engagement structure and investment level.
               </p>
               <div className="mt-auto pt-6 border-t border-border">
                 <span className="text-eyebrow mb-3 block">What the retainer funds</span>
@@ -328,7 +328,7 @@ export function Services() {
                     "Reporting systems and dashboards",
                   ].map((item, i) => (
                     <li key={i} className="flex gap-3 items-start">
-                      <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
+                      <span className="shrink-0 rounded-full" style={{ width: "6px", height: "6px", marginTop: "7px", flexShrink: 0, background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }} />
                       <span className="text-sm text-foreground leading-relaxed">{item}</span>
                     </li>
                   ))}
@@ -365,7 +365,7 @@ export function Services() {
                     "Situations where aligning incentives on both sides drives commitment",
                   ].map((item, i) => (
                     <li key={i} className="flex gap-3 items-start">
-                      <span className="text-primary shrink-0 font-mono text-xs mt-1">·</span>
+                      <span className="shrink-0 rounded-full" style={{ width: "6px", height: "6px", marginTop: "7px", flexShrink: 0, background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }} />
                       <span className="text-sm text-foreground leading-relaxed">{item}</span>
                     </li>
                   ))}

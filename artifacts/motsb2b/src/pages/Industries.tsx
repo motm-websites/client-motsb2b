@@ -89,44 +89,73 @@ export function Industries() {
         </div>
       </section>
 
-      {/* Industries Grid */}
-      <section className="pb-24 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-24">
-            {industries.map((ind, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -5, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.55, delay: Math.min(idx * 0.09, 0.36) }}
-                className="card-base overflow-hidden flex flex-col"
-              >
-                {/* Industry image */}
-                <ImagePanel
-                  entry={images[ind.imageId]}
-                  aspectClass="aspect-video"
-                  className="rounded-none shrink-0"
-                />
+      {/* Industries — Alternating Editorial */}
+      <section className="px-6 pb-8">
+        <div className="max-w-7xl mx-auto divide-y divide-border">
+          {industries.map((ind, idx) => (
+            <div key={idx} className="py-16 md:py-24">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-24 items-center">
 
-                {/* Card content */}
-                <div className="p-8 md:p-10 flex flex-col flex-1">
-                  <div className="w-10 h-10 rounded bg-[rgba(212,98,42,0.12)] border border-primary/20 flex items-center justify-center mb-5 shrink-0">
-                    <span className="font-mono text-primary text-xs font-bold">
+                {/* Image side */}
+                <motion.div
+                  className={idx % 2 === 1 ? "md:order-2" : ""}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <div className="rounded-2xl shadow-[0_14px_48px_rgba(0,0,0,0.14),0_3px_12px_rgba(0,0,0,0.07)]">
+                    <ImagePanel
+                      entry={images[ind.imageId]}
+                      aspectClass="aspect-[4/3]"
+                      className="rounded-2xl"
+                    />
+                  </div>
+                </motion.div>
+
+                {/* Content side */}
+                <motion.div
+                  className={idx % 2 === 1 ? "md:order-1" : ""}
+                  initial={{ opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+                >
+                  <div className="mb-1 leading-none select-none">
+                    <span
+                      className="font-mono font-black leading-none"
+                      style={{
+                        fontSize: "clamp(4rem, 7vw, 6.5rem)",
+                        backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        backgroundClip: "text",
+                        opacity: 0.82,
+                      }}
+                    >
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-semibold mb-4">{ind.title}</h3>
-                  <p className="body-text text-muted-foreground text-sm leading-relaxed">
+                  <h2
+                    className="font-bold font-sans text-foreground mb-5 leading-tight tracking-tight"
+                    style={{ fontSize: "clamp(1.75rem, 2.8vw, 2.25rem)" }}
+                  >
+                    {ind.title}
+                  </h2>
+                  <p className="text-muted-foreground text-[0.9375rem] leading-relaxed max-w-[52ch]">
                     {ind.desc}
                   </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+                </motion.div>
 
-          {/* Closing statement */}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Closing statement */}
+      <section className="px-6 pb-24">
+        <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
