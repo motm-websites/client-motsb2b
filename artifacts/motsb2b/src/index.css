@@ -206,7 +206,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, #d90a2c 0%, #f0642e 100%);
+    background: linear-gradient(90deg, #cd3e2d 30%, #e26c49 70%);
     border-radius: var(--radius) var(--radius) 0 0;
     transform: scaleX(0);
     transform-origin: left center;
@@ -225,7 +225,7 @@
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, #d90a2c 0%, #f0642e 100%);
+    background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%);
     color: white;
     border-radius: 6px;
     padding: 12px 24px;
@@ -257,6 +257,14 @@
   .btn-secondary:hover {
     border-color: hsl(var(--primary));
     background-color: hsl(var(--primary) / 0.04);
+  }
+
+  /* Gradient text — applies the brand accent gradient to text content */
+  .text-gradient-accent {
+    background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .blueprint-grid {

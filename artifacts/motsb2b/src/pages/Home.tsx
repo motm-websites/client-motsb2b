@@ -411,7 +411,12 @@ export function Home() {
               </span>
               <h1 className="heading-1 text-white mb-8 max-w-[780px]">
                 Many businesses have potential.{" "}
-                <span style={{ color: "#d90a2c" }}>
+                <span style={{
+                  backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}>
                   Few build{" "}
                   <span className="relative inline-block" style={{ minWidth: "13ch", verticalAlign: "bottom" }}>
                     <AnimatePresence mode="wait">
@@ -422,7 +427,12 @@ export function Home() {
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
                         className="inline-block"
-                        style={{ color: "#d90a2c" }}
+                        style={{
+                          backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                          backgroundClip: "text",
+                        }}
                       >
                         {ROTATING_WORDS[wordIdx]}
                       </motion.span>
@@ -640,7 +650,7 @@ export function Home() {
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className="rounded-2xl border border-border bg-background p-7 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
-                <span className="font-mono text-2xl font-bold text-primary block mb-4">{step.n}</span>
+                <span className="font-mono text-2xl font-bold text-gradient-accent block mb-4">{step.n}</span>
                 <h3 className="font-sans font-semibold text-foreground text-xl mb-3">{step.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
               </motion.div>
@@ -676,7 +686,7 @@ export function Home() {
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className="rounded-2xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
-                <span className="font-mono text-3xl font-bold text-primary block mb-5">{step.n}</span>
+                <span className="font-mono text-3xl font-bold text-gradient-accent block mb-5">{step.n}</span>
                 <h3 className="font-sans font-semibold text-foreground text-2xl mb-3">{step.title}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
               </motion.div>
@@ -750,7 +760,7 @@ export function Home() {
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
                 className="rounded-2xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
-                <span className="font-sans font-bold text-3xl text-primary block mb-2">{item.stat}</span>
+                <span className="font-sans font-bold text-3xl text-gradient-accent block mb-2">{item.stat}</span>
                 <span className="font-sans font-semibold text-foreground text-base block mb-3">{item.label}</span>
                 <p className="text-muted-foreground text-sm leading-relaxed">{item.detail}</p>
               </motion.div>

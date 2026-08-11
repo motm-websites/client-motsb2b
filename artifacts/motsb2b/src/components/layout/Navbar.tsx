@@ -85,7 +85,7 @@ function ServicesPanel({ close }: { close: () => void }) {
           >
             <span
               className="mt-[5px] w-2 h-2 rounded-full shrink-0"
-              style={{ background: "linear-gradient(135deg, #f0642e, #d90a2c)" }}
+              style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
             />
             <div>
               <div className="text-[13px] font-semibold text-[#1a1a1a] group-hover:text-[#cd3e2d] transition-colors leading-snug">
@@ -124,7 +124,7 @@ function WorkPanel({ close }: { close: () => void }) {
             <div className="flex items-start gap-3 min-w-0">
               <span
                 className="mt-[5px] w-2 h-2 rounded-full shrink-0"
-                style={{ background: "linear-gradient(135deg, #f0642e, #d90a2c)" }}
+                style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
               />
               <div>
                 <div className="text-[13px] font-semibold text-[#1a1a1a] group-hover:text-[#cd3e2d] transition-colors">
@@ -170,7 +170,7 @@ function InsightsPanel({ close }: { close: () => void }) {
             <div className="flex items-start gap-3 min-w-0">
               <span
                 className="mt-[5px] w-2 h-2 rounded-full shrink-0"
-                style={{ background: "linear-gradient(135deg, #f0642e, #d90a2c)" }}
+                style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
               />
               <div>
                 <div className="text-[13px] font-semibold text-[#1a1a1a] group-hover:text-[#cd3e2d] transition-colors">

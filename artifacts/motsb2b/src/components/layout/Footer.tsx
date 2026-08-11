@@ -16,7 +16,7 @@ function ColLabel({ children }: { children: React.ReactNode }) {
     <div className="flex items-center gap-2 mb-6">
       <span
         className="w-1.5 h-1.5 rounded-full shrink-0"
-        style={{ background: "linear-gradient(135deg,#d90a2c,#f0642e)" }}
+        style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
         aria-hidden="true"
       />
       <h3 className="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/40">
@@ -43,7 +43,7 @@ export function Footer() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 70% 60% at 0% 100%, rgba(217,10,44,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 100% 0%, rgba(240,100,46,0.04) 0%, transparent 60%)",
+            "radial-gradient(ellipse 70% 60% at 0% 100%, rgba(205,62,45,0.07) 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 100% 0%, rgba(226,108,73,0.04) 0%, transparent 60%)",
         }}
         aria-hidden="true"
       />
@@ -51,7 +51,7 @@ export function Footer() {
       {/* Top accent band */}
       <div
         className="w-full h-[3px]"
-        style={{ background: "linear-gradient(90deg,#d90a2c 0%,#f0642e 40%,#d90a2c 100%)" }}
+        style={{ background: "linear-gradient(90deg, #cd3e2d 0%, #e26c49 50%, #cd3e2d 100%)" }}
         aria-hidden="true"
       />
 
@@ -66,7 +66,7 @@ export function Footer() {
             <Link href="/" aria-label="MOTSB2B — Home" className="w-fit">
               <span className="font-sans font-bold text-2xl tracking-tight leading-none select-none">
                 <span style={{
-                  background: "linear-gradient(135deg,#f0642e,#d90a2c)",
+                  backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
@@ -130,7 +130,7 @@ export function Footer() {
                       className="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"
                     >
                       <span
-                        className="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#f0642e] transition-all duration-200"
+                        className="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200"
                         aria-hidden="true"
                       />
                       {link.label}
@@ -151,7 +151,7 @@ export function Footer() {
                   href="mailto:hello@motm.tech"
                   className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors group"
                 >
-                  <Mail className="w-3.5 h-3.5 text-white/30 group-hover:text-[#f0642e] transition-colors shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-white/30 group-hover:text-[#e26c49] transition-colors shrink-0" />
                   hello@motm.tech
                 </a>
               </div>
@@ -161,7 +161,7 @@ export function Footer() {
                   href="tel:+918885831688"
                   className="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors group"
                 >
-                  <Phone className="w-3.5 h-3.5 text-white/30 group-hover:text-[#f0642e] transition-colors shrink-0" />
+                  <Phone className="w-3.5 h-3.5 text-white/30 group-hover:text-[#e26c49] transition-colors shrink-0" />
                   +91 88858 31688
                 </a>
               </div>
@@ -169,9 +169,9 @@ export function Footer() {
                 <Link
                   href="/contact"
                   className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-md border transition-colors"
-                  style={{ color: "#f0642e", borderColor: "rgba(240,100,46,0.28)" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = "rgba(240,100,46,0.6)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = "rgba(240,100,46,0.28)")}
+                  style={{ color: "#e26c49", borderColor: "rgba(226,108,73,0.28)" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = "rgba(226,108,73,0.6)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = "rgba(226,108,73,0.28)")}
                 >
                   Start a conversation →
                 </Link>
@@ -188,9 +188,9 @@ export function Footer() {
             {subscribed ? (
               <div
                 className="flex items-center gap-2 text-sm font-medium px-4 py-3 rounded-md"
-                style={{ color: "#f0642e", background: "rgba(240,100,46,0.08)", border: "1px solid rgba(240,100,46,0.2)" }}
+                style={{ color: "#e26c49", background: "rgba(226,108,73,0.08)", border: "1px solid rgba(226,108,73,0.2)" }}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f0642e] shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e26c49] shrink-0" />
                 You're subscribed. Thank you.
               </div>
             ) : (
@@ -212,7 +212,7 @@ export function Footer() {
                 <button
                   type="submit"
                   className="w-full px-4 py-2.5 rounded-md text-sm font-semibold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
-                  style={{ background: "linear-gradient(135deg,#d90a2c 0%,#f0642e 100%)" }}
+                  style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
                 >
                   Subscribe
                 </button>

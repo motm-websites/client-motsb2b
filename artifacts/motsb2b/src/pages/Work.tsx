@@ -426,7 +426,7 @@ export function Work() {
                 className="p-6 rounded-xl border border-border bg-background flex flex-col gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+                  <span className="w-2 h-2 rounded-full shrink-0" style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }} />
                   <h3 className="font-semibold text-foreground text-base">{t.theme}</h3>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed pl-5">{t.detail}</p>
