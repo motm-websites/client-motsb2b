@@ -96,10 +96,11 @@ export function Industries() {
             {industries.map((ind, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: (idx % 2) * 0.08 }}
+                transition={{ duration: 0.55, delay: Math.min(idx * 0.09, 0.36) }}
                 className="card-base overflow-hidden flex flex-col"
               >
                 {/* Industry image */}

@@ -396,7 +396,7 @@ export function Home() {
         {/* Dark gradient scrim — dense on left where text sits, opens to the right */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/82 via-black/55 to-black/18" aria-hidden="true" />
         {/* Subtle bottom fade into page background */}
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-background via-background/55 to-transparent" aria-hidden="true" />
 
         {/* Content */}
         <div className="relative z-10 w-full px-6 pt-36 md:pt-40 pb-24">
@@ -621,8 +621,9 @@ export function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
+                whileHover={{ y: -4, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-background p-7 hover:border-primary/40 transition-colors"
+                className="rounded-2xl border border-border bg-background p-7 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
                 <span className="font-mono text-2xl font-bold text-primary block mb-4">{step.n}</span>
                 <h3 className="font-sans font-semibold text-foreground text-base mb-3">{step.title}</h3>
@@ -653,8 +654,9 @@ export function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
+                whileHover={{ y: -4, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-card p-8 hover:border-primary/40 transition-colors"
+                className="rounded-2xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
                 <span className="font-mono text-3xl font-bold text-primary block mb-5">{step.n}</span>
                 <h3 className="font-sans font-semibold text-foreground text-xl mb-3">{step.title}</h3>
@@ -688,8 +690,9 @@ export function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
+                whileHover={{ y: -4, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
                 transition={{ duration: 0.5, delay: idx * 0.07 }}
-                className="rounded-2xl border border-border bg-background p-7 hover:border-primary/40 transition-colors"
+                className="rounded-2xl border border-border bg-background p-7 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
                 <h3 className="font-sans font-semibold text-foreground text-lg mb-3">{t.role}</h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">{t.desc}</p>
@@ -719,8 +722,9 @@ export function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
+                whileHover={{ y: -4, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-card p-8 hover:border-primary/40 transition-colors"
+                className="rounded-2xl border border-border bg-card p-8 hover:border-primary/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] transition-[border-color,box-shadow]"
               >
                 <span className="font-sans font-bold text-3xl text-primary block mb-2">{item.stat}</span>
                 <span className="font-sans font-semibold text-foreground text-base block mb-3">{item.label}</span>
@@ -769,8 +773,9 @@ export function Home() {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
+                whileHover={{ y: -3, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
                 transition={{ duration: 0.4, delay: idx * 0.07 }}
-                className="rounded-xl border border-border bg-background p-6 text-center hover:border-primary/40 transition-colors"
+                className="rounded-xl border border-border bg-background p-6 text-center hover:border-primary/40 hover:shadow-[0_6px_18px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow]"
               >
                 <div className="w-10 h-10 rounded-full bg-[rgba(205,62,45,0.12)] border border-primary/20 flex items-center justify-center mx-auto mb-4">
                   <span className="font-mono text-primary text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>

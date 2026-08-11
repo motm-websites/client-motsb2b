@@ -173,14 +173,37 @@
   }
 
   .card-base {
+    position: relative;
     background-color: hsl(var(--card));
     border: 1px solid hsl(var(--border));
     border-radius: var(--radius);
-    transition: border-color 0.2s ease;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* Accent slide-in bar at card top */
+  .card-base::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #d90a2c 0%, #f0642e 100%);
+    border-radius: var(--radius) var(--radius) 0 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1;
+    pointer-events: none;
   }
 
   .card-base:hover {
-    border-color: hsl(var(--accent) / 0.6);
+    border-color: rgba(205, 62, 45, 0.28);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+
+  .card-base:hover::before {
+    transform: scaleX(1);
   }
 
   .btn-primary {
