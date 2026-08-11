@@ -6,6 +6,7 @@ import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { useLeadCapture } from "@/hooks/useLeadCapture";
 import { SEO } from "@/components/SEO";
+import { DiagnosisEngine } from "@/components/DiagnosisEngine";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -784,6 +785,11 @@ export function Home() {
             </Link>
           </motion.div>
         </div>
+      </section>
+
+      {/* ── 11b. PIPELINE DIAGNOSIS ── */}
+      <section className="border-t border-border bg-background">
+        <DiagnosisEngine />
       </section>
 
       {/* ── 12. CASE STUDIES ── */}
