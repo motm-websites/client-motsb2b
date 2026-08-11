@@ -409,36 +409,37 @@ export function Home() {
               <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-5 block">
                 B2B GROWTH &amp; SALES EXECUTION
               </span>
-              <h1 className="hero-heading text-white mb-6 max-w-[820px]">
-                Many businesses have potential.{" "}
-                <span style={{
-                  backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}>
-                  Few build{" "}
-                  <span className="relative inline-block" style={{ minWidth: "13ch", verticalAlign: "bottom" }}>
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={ROTATING_WORDS[wordIdx]}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -10 }}
-                        transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                        className="inline-block"
-                        style={{
-                          backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
-                          WebkitBackgroundClip: "text",
-                          WebkitTextFillColor: "transparent",
-                          backgroundClip: "text",
-                        }}
-                      >
-                        {ROTATING_WORDS[wordIdx]}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>{" "}growth.
+              <h1 className="hero-heading text-white mb-6">
+                {/* Line 1 */}
+                <span className="block">Many businesses have potential.</span>
+                {/* Line 2 */}
+                <span className="block">Few build</span>
+                {/* Line 3 — rotating word: fixed-height container, absolutely-positioned word so nothing shifts */}
+                <span
+                  className="block relative"
+                  style={{ height: "1.18em" }}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={ROTATING_WORDS[wordIdx]}
+                      initial={{ opacity: 0, y: "0.45em" }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: "-0.3em" }}
+                      transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute inset-0 flex items-center font-bold"
+                      style={{
+                        backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        backgroundClip: "text",
+                      }}
+                    >
+                      {ROTATING_WORDS[wordIdx]}
+                    </motion.span>
+                  </AnimatePresence>
                 </span>
+                {/* Line 4 */}
+                <span className="block">growth.</span>
               </h1>
               <p className="text-base md:text-lg text-white/72 leading-relaxed mb-9 max-w-[540px]">
                 MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
