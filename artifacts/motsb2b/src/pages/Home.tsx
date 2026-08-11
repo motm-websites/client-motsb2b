@@ -377,7 +377,7 @@ export function Home() {
       />
 
       {/* ── 1. HERO ── */}
-      <section className="relative w-full min-h-[88vh] flex items-center overflow-hidden">
+      <section className="relative w-full overflow-hidden">
         {/* Full-bleed background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -910,7 +910,7 @@ export function Home() {
       </section>
 
       {/* ── 14. CONTACT WIDGET ── */}
-      <section className="py-24 md:py-32 px-6 bg-card border-t border-border">
+      <section className="pt-24 md:pt-32 pb-16 md:pb-20 px-6 bg-card border-t border-border">
         <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
             {/* Left */}
