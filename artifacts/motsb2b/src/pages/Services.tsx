@@ -1,134 +1,238 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 
-export function Services() {
-  const services = [
-    {
-      title: "Market Entry & Pipeline Development",
-      subhead: "Enter new markets with a structured playbook, not a hope.",
-      body: "For companies launching into new geographies, account segments, or product lines. We build the ICP, account universe, and outreach infrastructure before any sales motion begins.",
-      deliverables: [
-        "ICP definition",
-        "Target account list 300-500 accounts",
-        "Market entry sequencing plan",
-        "Outreach infrastructure setup",
-        "90-day pipeline build cadence"
-      ]
-    },
-    {
-      title: "Account Acquisition Systems",
-      subhead: "A repeatable system for winning new enterprise accounts.",
-      body: "End-to-end B2B pursuit management from first touchpoint to signed purchase order. Covers qualification, proposal strategy, stakeholder mapping, and negotiation support.",
-      deliverables: [
-        "Account prioritisation framework",
-        "Multi-stakeholder mapping",
-        "Proposal and pricing strategy",
-        "Win/loss debrief system",
-        "CRM pipeline discipline"
-      ]
-    },
-    {
-      title: "Revenue Retention & Growth",
-      subhead: "Make existing accounts your highest-margin growth lever.",
-      body: "Most industrial companies under-harvest their installed base. We build account expansion programs that systematically grow wallet share and contract renewal rates.",
-      deliverables: [
-        "Account health scoring",
-        "Expansion opportunity mapping",
-        "Renewal cadence system",
-        "Escalation and risk protocols",
-        "QBR framework"
-      ]
-    },
-    {
-      title: "Sales Organisation Design",
-      subhead: "Build the team and structure that scales beyond you.",
-      body: "For companies ready to hire or restructure their sales function. We define roles, compensation structures, performance metrics, and the management cadence to run a high-performing B2B team.",
-      deliverables: [
-        "Role design and JD templates",
-        "Compensation model",
-        "Ramp and onboarding plan",
-        "Performance dashboard",
-        "Sales manager playbook"
-      ]
-    }
-  ];
+const services = [
+  {
+    title: "B2B Lead Generation",
+    subhead: "Qualified opportunities, not just contact lists.",
+    body: "Identify the right industries, companies, and decision-makers based on a precise ICP. Execute targeted, multi-channel outreach to generate qualified pipeline — measured in meetings and opportunities, not raw lead volume.",
+    activities: [
+      "ICP definition and account universe build",
+      "Decision-maker identification and mapping",
+      "Multi-channel outreach execution",
+      "Lead qualification and handoff",
+      "Weekly pipeline reporting"
+    ]
+  },
+  {
+    title: "Appointment Setting",
+    subhead: "Qualified conversations with relevant decision-makers.",
+    body: "Convert targeted outreach into scheduled meetings with procurement heads, plant managers, and business owners. We manage the full cycle from first contact to confirmed appointment — with context, not cold scripts.",
+    activities: [
+      "Stakeholder identification and prioritisation",
+      "Personalised outreach and follow-up cadences",
+      "Objection handling and qualification",
+      "Calendar coordination and briefing",
+      "Show-rate tracking and rescheduling"
+    ]
+  },
+  {
+    title: "Account-Based Marketing (ABM)",
+    subhead: "Precision targeting of high-value named accounts.",
+    body: "Build and execute ABM programs targeting specific named accounts, decision-making units, and enterprise prospects. Every touchpoint is account-specific, stakeholder-relevant, and brand-aligned — no spray-and-pray.",
+    activities: [
+      "Named account selection and tiering",
+      "Decision-making unit mapping",
+      "Account-specific messaging and content",
+      "Multi-stakeholder engagement sequences",
+      "Account penetration tracking"
+    ]
+  },
+  {
+    title: "Demand Generation",
+    subhead: "Build market awareness before the RFQ lands.",
+    body: "Create structured demand through multi-channel engagement — establishing MOTSB2B clients as known, credible vendors before a prospect is ready to buy. Industrial buying decisions are rarely impulse; familiarity and consistent presence drive shortlisting.",
+    activities: [
+      "Market visibility and awareness programs",
+      "Consistent multi-channel stakeholder communication",
+      "Event and trade show pipeline integration",
+      "Content-supported outreach sequences",
+      "Brand positioning in target accounts"
+    ]
+  },
+  {
+    title: "Sales Outsourcing",
+    subhead: "A fully executed sales function — without the overhead.",
+    body: "Provide end-to-end sales execution as an extension of your internal team. We cover prospecting, outreach, follow-up, qualification, and pipeline management — with full accountability for outcomes, not just activities.",
+    activities: [
+      "Full-cycle outbound sales execution",
+      "CRM setup and pipeline management",
+      "KPI definition and performance tracking",
+      "Weekly pipeline reviews and dashboards",
+      "Continuous optimisation based on outcomes"
+    ]
+  },
+  {
+    title: "SDR / BDR Outsourcing",
+    subhead: "Specialist outbound capacity without the ramp time.",
+    body: "Deploy trained SDR and BDR resources for outbound prospecting, decision-maker engagement, and pipeline development. Faster to deploy than a hire, accountable for pipeline metrics, and calibrated to your specific ICP and sales motion.",
+    activities: [
+      "SDR/BDR resource deployment",
+      "Outbound prospecting and outreach",
+      "Decision-maker engagement and qualification",
+      "CRM data hygiene and pipeline tracking",
+      "Ramp management and performance review"
+    ]
+  },
+  {
+    title: "Inside Sales",
+    subhead: "Structured inside-sales execution across all channels.",
+    body: "Run disciplined inside-sales operations covering calling, email, LinkedIn, WhatsApp, and CRM management. Built for industrial buying cycles that require seven or more touchpoints per prospect and months of consistent follow-up.",
+    activities: [
+      "Multi-channel outreach (call, email, LinkedIn, WhatsApp)",
+      "7+ touchpoint cadence management",
+      "Qualification and discovery conversations",
+      "CRM entry and pipeline progression",
+      "Escalation to field visits where appropriate"
+    ]
+  },
+  {
+    title: "Market Research",
+    subhead: "Know exactly who to target and why.",
+    body: "Systematic research to identify qualified accounts, importers, OEMs, Tier-1 suppliers, and relevant decision-makers in target markets. The foundation of any effective B2B pipeline — without it, outreach is guesswork.",
+    activities: [
+      "Market and segment mapping",
+      "Account identification and profiling",
+      "Importer and OEM identification",
+      "Decision-maker research and verification",
+      "Addressable market sizing"
+    ]
+  },
+  {
+    title: "Outbound Sales",
+    subhead: "Proactive, persistent, and disciplined outreach.",
+    body: "Execute structured outbound across multiple channels with consistent cadences and the follow-up discipline that Indian industrial sales actually demands. Most deals are won on the fifth, sixth, or seventh contact — not the first.",
+    activities: [
+      "Multi-channel outbound strategy",
+      "Disciplined follow-up cadences",
+      "7+ touchpoints per prospect",
+      "Response handling and conversation management",
+      "Outcome tracking and pipeline qualification"
+    ]
+  },
+  {
+    title: "Pipeline Management",
+    subhead: "Visibility, accountability, and predictability.",
+    body: "CRM implementation, opportunity-stage tracking, pipeline reporting, and weekly dashboards. Growth cannot be managed without being measured — we install the infrastructure that makes your pipeline visible and your forecasts reliable.",
+    activities: [
+      "CRM implementation and configuration",
+      "Opportunity-stage tracking and hygiene",
+      "Weekly pipeline dashboards",
+      "KPI definition and accountability",
+      "Review cadence and optimisation"
+    ]
+  }
+];
 
+export function Services() {
   return (
     <div className="w-full">
+      {/* Header */}
       <section className="py-24 md:py-32 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.span 
+        <div className="max-w-4xl mx-auto">
+          <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-eyebrow mb-6 block"
           >
             OUR SERVICES
           </motion.span>
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="heading-1"
+            className="heading-1 mb-8"
           >
-            How we build your pipeline.
+            The full B2B pipeline stack.
           </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="body-text text-muted-foreground max-w-[640px]"
+          >
+            From the first account list to a fully managed pipeline — every component of structured B2B growth execution, available individually or as an integrated program.
+          </motion.p>
         </div>
       </section>
 
+      {/* Services Grid */}
       <section className="pb-32 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col gap-24 md:gap-32">
-          {services.map((service, idx) => {
-            const isEven = idx % 2 === 0;
-            return (
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            {services.map((service, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-100px' }}
-                transition={{ duration: 0.6 }}
-                className={`flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} gap-12 md:gap-24 items-center`}
+                viewport={{ once: true, margin: '-80px' }}
+                transition={{ duration: 0.5, delay: (idx % 2) * 0.08 }}
+                className="card-base p-8 md:p-10 flex flex-col"
               >
-                <div className="w-full md:w-1/2">
-                  <div className="aspect-square bg-card border border-border rounded-[24px] flex items-center justify-center p-12">
-                    <span className="font-mono text-8xl text-border font-bold opacity-30">
-                      0{idx + 1}
-                    </span>
-                  </div>
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="font-mono text-xs text-primary font-medium w-6">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="h-px flex-1 bg-border" />
                 </div>
-                
-                <div className="w-full md:w-1/2 flex flex-col items-start">
-                  <h2 className="heading-2 mb-4">{service.title}</h2>
-                  <h3 className="text-xl md:text-2xl text-primary mb-6 font-medium leading-tight">
-                    {service.subhead}
-                  </h3>
-                  <p className="body-text text-muted-foreground mb-10">
-                    {service.body}
-                  </p>
-                  
-                  <div className="w-full">
-                    <span className="text-eyebrow mb-4 block">Deliverables</span>
-                    <ul className="flex flex-col gap-3">
-                      {service.deliverables.map((item, i) => (
-                        <li key={i} className="flex gap-4 items-start">
-                          <span className="text-primary mt-1 flex-shrink-0">•</span>
-                          <span className="font-mono text-sm text-foreground">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+
+                <h2 className="text-xl md:text-2xl font-medium mb-3">{service.title}</h2>
+                <p className="text-primary font-medium text-sm mb-5 leading-snug">{service.subhead}</p>
+                <p className="body-text text-muted-foreground mb-8 text-sm leading-relaxed flex-1">
+                  {service.body}
+                </p>
+
+                <div>
+                  <span className="text-eyebrow mb-3 block">Key activities</span>
+                  <ul className="flex flex-col gap-2">
+                    {service.activities.map((item, i) => (
+                      <li key={i} className="flex gap-3 items-start">
+                        <span className="text-primary shrink-0 mt-1 font-mono text-xs">·</span>
+                        <span className="font-mono text-xs text-foreground leading-relaxed">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </motion.div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </section>
-      
-      <section className="py-24 px-6 bg-card border-t border-border">
+
+      {/* Operating Model Note */}
+      <section className="py-16 px-6 bg-card border-y border-border">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="text-eyebrow mb-4 block">HOW WE ENGAGE</span>
+            <p className="text-lg md:text-xl font-medium text-foreground leading-relaxed max-w-3xl">
+              Services are available individually or as a combined program. Most clients begin with a defined scope — a specific market, a target segment, an outbound motion — and scale from there once the system is producing qualified pipeline.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 px-6">
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
-          <h2 className="heading-2 mb-8">Discuss your pipeline constraints.</h2>
-          <Link href="/contact" className="btn-primary">
-            Start a Conversation
-          </Link>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 className="heading-2 mb-6">Discuss your pipeline constraints.</h2>
+            <p className="body-text text-muted-foreground mb-10 max-w-[480px] mx-auto">
+              Tell us where your pipeline is stalling. We will be direct about which services apply and how they connect.
+            </p>
+            <Link href="/contact" className="btn-primary">
+              Start a Conversation
+            </Link>
+          </motion.div>
         </div>
       </section>
     </div>

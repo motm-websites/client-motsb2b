@@ -1,66 +1,63 @@
 import { motion } from "framer-motion";
+import { Link } from "wouter";
+
+// Case studies are illustrative — client names anonymised to protect commercially sensitive information.
+const caseStudies = [
+  {
+    title: "Precision Parts Manufacturer — Maharashtra",
+    segment: "B2B Manufacturing · OEM Supply Chain",
+    challenge: "A component manufacturer with strong production capacity but no structured pipeline outside three existing OEM relationships. Growth was entirely dependent on existing accounts and personal referrals from the founder — with no visibility into the broader market or formal outreach process.",
+    engagement: "B2B Lead Generation + Account-Based Marketing",
+    did: [
+      "Defined ICP across Tier-1 OEM and export market segments",
+      "Built a targeted account universe of 300+ qualified prospects",
+      "Executed multi-channel outreach with 7+ touchpoints per account",
+      "Installed CRM discipline and weekly pipeline review cadence",
+      "Managed appointment setting with procurement and sourcing heads"
+    ]
+  },
+  {
+    title: "Industrial Automation Integrator — Pune",
+    segment: "Automation & Machinery · B2B Technology",
+    challenge: "A 60-person automation and systems integration firm with strong technical delivery capabilities but no formal sales function. Revenue growth had stalled — entirely referral-driven, with no structured outbound motion and no pipeline visibility beyond incoming enquiries.",
+    engagement: "Sales Outsourcing + Inside Sales",
+    did: [
+      "Built the full outbound sales motion from zero — ICP, account list, outreach",
+      "Deployed inside-sales execution across email, LinkedIn, and calling channels",
+      "Targeted process industry and manufacturing capex cycles for timing precision",
+      "Established CRM pipeline tracking and weekly pipeline reporting",
+      "Handed off qualified meetings to the client's technical team for closure"
+    ]
+  },
+  {
+    title: "Specialty Chemicals Distributor — Gujarat",
+    segment: "Industrial · B2B Manufacturing",
+    challenge: "A distributor serving industrial accounts facing increasing wallet-share loss as competitors bundled technical services alongside their products. There was no structured account management process, no systematic follow-up, and no visibility into which accounts were at risk.",
+    engagement: "Outbound Sales + Pipeline Management",
+    did: [
+      "Mapped decision-making units across 80+ active industrial accounts",
+      "Built structured outreach cadences targeting expansion and cross-sell opportunities",
+      "Implemented CRM-based account health tracking and reporting",
+      "Executed consistent follow-up across procurement, technical, and commercial contacts",
+      "Produced weekly pipeline dashboards with opportunity-stage visibility"
+    ]
+  }
+];
 
 export function Work() {
-  const caseStudies = [
-    {
-      title: "Precision Parts Manufacturer — Maharashtra",
-      challenge: "A Tier-2 auto component supplier with Rs.35Cr revenue, entirely dependent on 3 OEM customers. No structured pipeline outside existing relationships.",
-      engagement: "Market Entry & Account Acquisition — 9 months",
-      metrics: [
-        { value: "22Cr", label: "pipeline built" },
-        { value: "18", label: "new enterprise accounts" },
-        { value: "4", label: "new OEM relationships" }
-      ],
-      did: [
-        "Built ICP for Tier-1 OEM and export markets",
-        "Deployed structured outreach across 240 target accounts",
-        "Installed CRM discipline and weekly pipeline review cadence"
-      ]
-    },
-    {
-      title: "Industrial Automation Integrator — Pune",
-      challenge: "A 60-person automation firm with strong technical delivery but no formal sales function. Growth was entirely referral-driven; revenue stalled at Rs.12Cr for 3 years.",
-      engagement: "Sales Organisation Design + Pipeline Development — 12 months",
-      metrics: [
-        { value: "8.4Cr", label: "new revenue" },
-        { value: "3x", label: "pipeline depth" },
-        { value: "0 to 4", label: "sales team size" }
-      ],
-      did: [
-        "Designed sales team structure and hired first 2 salespeople",
-        "Built outreach motion targeting process industry capex cycles",
-        "Delivered proposal templates and pursuit playbooks"
-      ]
-    },
-    {
-      title: "Specialty Chemicals Distributor — Gujarat",
-      challenge: "Rs.28Cr distributor losing wallet share with key industrial accounts as competitors offered technical services. No account retention system in place.",
-      engagement: "Revenue Retention & Growth — 6 months",
-      metrics: [
-        { value: "94%", label: "retention (from 71%)" },
-        { value: "6.2Cr", label: "expansion revenue" },
-        { value: "2.4x", label: "average account size" }
-      ],
-      did: [
-        "Deployed account health scoring across 85 active accounts",
-        "Built QBR framework and escalation protocols",
-        "Launched value-add technical services bundling"
-      ]
-    }
-  ];
-
   return (
     <div className="w-full">
+      {/* Header */}
       <section className="py-24 md:py-32 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.span 
+        <div className="max-w-4xl mx-auto">
+          <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             className="text-eyebrow mb-6 block"
           >
             OUR WORK
           </motion.span>
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
@@ -72,15 +69,16 @@ export function Work() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="body-text text-muted-foreground mx-auto"
+            className="body-text text-muted-foreground max-w-[600px]"
           >
-            Case studies use anonymised client names to protect commercially sensitive information.
+            Illustrative engagements showing how we apply our operating model to real industrial B2B pipeline challenges. Client names are anonymised.
           </motion.p>
         </div>
       </section>
 
+      {/* Case Studies */}
       <section className="pb-32 px-6">
-        <div className="max-w-4xl mx-auto flex flex-col gap-16 md:gap-24">
+        <div className="max-w-4xl mx-auto flex flex-col gap-12 md:gap-16">
           {caseStudies.map((study, idx) => (
             <motion.div
               key={idx}
@@ -90,28 +88,22 @@ export function Work() {
               transition={{ duration: 0.6 }}
               className="card-base p-8 md:p-12"
             >
-              <h2 className="heading-2 mb-2 text-primary">{study.title}</h2>
-              <span className="text-sm font-mono text-muted-foreground block mb-10">
-                {study.engagement}
-              </span>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 py-8 border-y border-border">
-                {study.metrics.map((metric, i) => (
-                  <div key={i} className="flex flex-col gap-1">
-                    <span className="font-mono text-3xl font-medium text-foreground">
-                      {metric.value === "22Cr" || metric.value === "8.4Cr" || metric.value === "6.2Cr" ? "Rs." : ""}{metric.value}
-                    </span>
-                    <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                      {metric.label}
-                    </span>
-                  </div>
-                ))}
+              {/* Title row */}
+              <div className="mb-8 pb-8 border-b border-border">
+                <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-2">{study.title}</h2>
+                <span className="font-mono text-xs text-muted-foreground">{study.segment}</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              {/* Engagement type */}
+              <div className="mb-8">
+                <span className="text-eyebrow mb-2 block">Engagement</span>
+                <p className="font-medium text-primary">{study.engagement}</p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div>
                   <span className="text-eyebrow mb-4 block">The Challenge</span>
-                  <p className="body-text text-foreground">
+                  <p className="body-text text-foreground leading-relaxed">
                     {study.challenge}
                   </p>
                 </div>
@@ -120,8 +112,8 @@ export function Work() {
                   <ul className="flex flex-col gap-3">
                     {study.did.map((item, i) => (
                       <li key={i} className="flex gap-4 items-start">
-                        <span className="text-primary mt-1.5 flex-shrink-0">•</span>
-                        <span className="text-foreground">{item}</span>
+                        <span className="text-primary mt-1.5 shrink-0 font-mono text-xs">·</span>
+                        <span className="text-foreground text-sm leading-relaxed">{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -129,6 +121,26 @@ export function Work() {
               </div>
             </motion.div>
           ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 px-6 bg-card border-t border-border">
+        <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 className="heading-2 mb-6">A similar challenge?</h2>
+            <p className="body-text text-muted-foreground mb-10 max-w-[480px] mx-auto">
+              Tell us about your pipeline situation. We will be direct about whether our approach fits your business.
+            </p>
+            <Link href="/contact" className="btn-primary">
+              Start a Conversation
+            </Link>
+          </motion.div>
         </div>
       </section>
     </div>
