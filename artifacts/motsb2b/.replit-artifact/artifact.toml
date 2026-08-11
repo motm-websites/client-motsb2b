@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "MOTSB2B"
+description = "A premium multi-page B2B growth and sales-execution website for MOTSB2B, serving Indian engineering, manufacturing, and industrial businesses. Includes Home, About, Services, Industries, Work, Contact pages, and an Insights blog."
+version = "1.0.0"
+id = "artifacts/motsb2b"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19388
+
+[services.development]
+run = "pnpm --filter @workspace/motsb2b run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/motsb2b", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/motsb2b/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19388"
+BASE_PATH = "/"

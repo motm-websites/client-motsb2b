@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-text-secondary: hsl(180, 4%, 55%);
+  --color-text-tertiary: hsl(180, 4%, 35%);
+
+  --font-sans: var(--app-font-sans);
+  --font-body: var(--font-body);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: 16 17% 17%; /* #0E0F0F mapped closely to 16 17 17 HSL but adjusting for lightness slightly to represent 0E0F0F: HSL is 180, 4%, 6% actually, wait. 0E0F0F -> H:180 S:4 L:6 */
+  /* Actually:
+  #0E0F0F -> H=180, S=4%, L=6%
+  #161818 -> H=180, S=5%, L=9%
+  #1F2121 -> H=180, S=4%, L=13%
+  #2A2D2D -> H=180, S=4%, L=17%
+  #F0EEEB -> H=40, S=13%, L=93%
+  #8A9090 -> H=180, S=4%, L=55%
+  #545C5C -> H=180, S=4%, L=35%
+  #D4622A -> H=19, S=67%, L=50%
+  */
+
+  --background: 180 4% 6%;
+  --foreground: 40 13% 93%;
+
+  --border: 180 4% 17%;
+  --card: 180 5% 9%;
+  --card-foreground: 40 13% 93%;
+  --card-border: 180 4% 17%;
+
+  --popover: 180 5% 9%;
+  --popover-foreground: 40 13% 93%;
+  --popover-border: 180 4% 17%;
+
+  --primary: 19 67% 50%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 180 4% 35%;
+  --secondary-foreground: 40 13% 93%;
+
+  --muted: 180 4% 13%;
+  --muted-foreground: 180 4% 55%;
+
+  --accent: 19 67% 50%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 180 4% 17%;
+  --ring: 19 67% 50%;
+
+  --app-font-sans: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: 14px;
+}
+
+.dark {
+  --background: 180 4% 6%;
+  --foreground: 40 13% 93%;
+  --border: 180 4% 17%;
+  --card: 180 5% 9%;
+  --card-foreground: 40 13% 93%;
+  --card-border: 180 4% 17%;
+  --popover: 180 5% 9%;
+  --popover-foreground: 40 13% 93%;
+  --popover-border: 180 4% 17%;
+  --primary: 19 67% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 180 4% 35%;
+  --secondary-foreground: 40 13% 93%;
+  --muted: 180 4% 13%;
+  --muted-foreground: 180 4% 55%;
+  --accent: 19 67% 50%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --input: 180 4% 17%;
+  --ring: 19 67% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-body antialiased bg-background text-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .text-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .heading-1 {
+    font-size: clamp(3rem, 6vw, 6rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .heading-2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 70ch;
+  }
+  @media (min-width: 768px) {
+    .body-text {
+      font-size: 18px;
+    }
+  }
+
+  .card-base {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease;
+  }
+  
+  .card-base:hover {
+    border-color: hsl(var(--accent));
+  }
+
+  .btn-primary {
+    background-color: hsl(var(--accent));
+    color: white;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: #E07040;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: hsl(var(--primary));
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: hsl(var(--accent));
+  }
+  
+  .blueprint-grid {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(212, 98, 42, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(212, 98, 42, 0.03) 1px, transparent 1px);
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: hsl(var(--accent));
+  opacity: 0.15;
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+}

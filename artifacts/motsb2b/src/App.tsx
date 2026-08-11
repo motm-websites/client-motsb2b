@@ -1,0 +1,98 @@
+import { type ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ErrorBoundary } from '@/components/error-boundary';
+import { Toaster } from '@/components/ui/toaster';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import NotFound from '@/pages/not-found';
+import {
+  Route,
+  Switch,
+  useLocation,
+  Router as WouterRouter,
+} from 'wouter';
+import { AnimatePresence, motion } from 'framer-motion';
+
+import { Layout } from '@/components/layout/Layout';
+import { Home } from '@/pages/Home';
+import { About } from '@/pages/About';
+import { Services } from '@/pages/Services';
+import { Industries } from '@/pages/Industries';
+import { Work } from '@/pages/Work';
+import { Insights } from '@/pages/Insights';
+import { Contact } from '@/pages/Contact';
+
+const queryClient = new QueryClient();
+
+function PageTransition({ children, locationKey }: { children: ReactNode, locationKey: string }) {
+  return (
+    <motion.div
+      key={locationKey}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      className="flex flex-col flex-1"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function Router() {
+  const [location] = useLocation();
+
+  return (
+    <Layout>
+      <RoutedErrorBoundary>
+        <AnimatePresence mode="wait">
+          <Switch location={location} key={location}>
+            <Route path="/">
+              <PageTransition locationKey="home"><Home /></PageTransition>
+            </Route>
+            <Route path="/about">
+              <PageTransition locationKey="about"><About /></PageTransition>
+            </Route>
+            <Route path="/services">
+              <PageTransition locationKey="services"><Services /></PageTransition>
+            </Route>
+            <Route path="/industries">
+              <PageTransition locationKey="industries"><Industries /></PageTransition>
+            </Route>
+            <Route path="/work">
+              <PageTransition locationKey="work"><Work /></PageTransition>
+            </Route>
+            <Route path="/insights">
+              <PageTransition locationKey="insights"><Insights /></PageTransition>
+            </Route>
+            <Route path="/contact">
+              <PageTransition locationKey="contact"><Contact /></PageTransition>
+            </Route>
+            <Route>
+              <PageTransition locationKey="not-found"><NotFound /></PageTransition>
+            </Route>
+          </Switch>
+        </AnimatePresence>
+      </RoutedErrorBoundary>
+    </Layout>
+  );
+}
+
+function RoutedErrorBoundary({ children }: { children: ReactNode }) {
+  const [location] = useLocation();
+  return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+          <Router />
+        </WouterRouter>
+        <Toaster />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
