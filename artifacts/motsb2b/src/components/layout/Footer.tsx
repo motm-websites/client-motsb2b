@@ -117,6 +117,15 @@ export function Footer() {
                 </a>
               </div>
               <div>
+                <p className="text-[10px] text-white/35 uppercase tracking-wider mb-1.5">Phone</p>
+                <a
+                  href="tel:+918885831688"
+                  className="text-sm text-white/65 hover:text-white transition-colors"
+                >
+                  +91 88858 31688
+                </a>
+              </div>
+              <div>
                 <p className="text-[10px] text-white/35 uppercase tracking-wider mb-1.5">Office</p>
                 <address className="not-italic text-xs text-white/45 leading-relaxed">
                   Beside Mahindra Showroom, First Floor<br />
