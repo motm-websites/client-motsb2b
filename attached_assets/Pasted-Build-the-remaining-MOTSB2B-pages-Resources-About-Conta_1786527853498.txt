@@ -1,0 +1,30 @@
+Build the remaining MOTSB2B pages (Resources, About, Contact, Legal) with full content, plus a final SEO/schema pass. KEEP all existing animations, effects, smooth scroll, reveals, parallax, theme, header/footer, popup/lead form exactly as-is — reuse existing components. NO pricing figures, NO invented stats/percentages, NO fabricated named testimonials, NO fake team-member identities, NO fake certifications. Real case-study numbers exact. Make these changes directly and completely without asking questions.
+
+## /resources/case-studies
+Full case-studies index using ONLY the 5 real case studies: EPC & Environmental (127 EPC conversations, 92% follow-up); Precision Component Manufacturing MNC (150+ sales-ready automation leads, $2.5M+ pipeline); Premium Industrial Automation (Enterprise ABM); Industrial Belt Manufacturer Export (300+ companies researched, 120+ qualified importers); Steel & Alloy Trading MSME (70+ new steel customers, ~30% revenue growth). Each: card → detail view with context, ICP, channels, activity, qualification, and the real commercial outcome. Real numbers exact, no invention. Reuse card + reveal animations. Add case-study/Article schema. Self-canonical.
+
+## /resources/model-comparison
+Approach/framework comparison hub — NO pricing figures anywhere. Comparison tables (framework/approach only): In-House Sales Team vs Outsourced (MOTSB2B) ; Lead Generation vs Appointment Setting ; ABM vs Lead Generation ; Cold Calling vs Email vs LinkedIn. Each: short intro + a clean comparison table + a "which is right for you" note + CTA to book a consultation. Reuse table/animation styles. No ₹/$ amounts, no invented percentages.
+
+## /resources/insights (Blog index)
+Blog/insights index listing article cards (category pill + read time + hero WebP), linking to individual posts. Use the existing 3 posts ("Why Referral-Only Pipelines Are a Silent Liability", "The ICP Problem in Industrial Sales", "How to Structure a B2B Sales Team for an Engineering Company") plus styled placeholders for future posts. Ensure the earlier stray-line hover bug stays fixed. Article/Blog schema. Self-canonical.
+
+## /about (main About) + /about/our-team + /about/careers
+About: MOTSB2B positioning — domestic B2B lead gen / ABM / appointment setting / sales outsourcing, "Powered by MOTM Technologies", distinct from motm.tech corporate brand. Use the operating principle ("precision over volume…"). Real facts only.
+Our Team: present the REAL team STRUCTURE, not invented individuals — 100+ cross-functional members, roles: Market Research, Outreach & Tele-Sales, Email & LinkedIn, ABM Specialists, Coordinators & Supervisors — "an embedded extension of your team." No fake names/photos/bios. Reuse existing team-section style/animation.
+Careers: generic open-role categories (Research, Outreach/SDR, ABM, Coordination) + a short culture blurb + "apply / reach us at hello@motm.tech" CTA. No fabricated listings with fake dates.
+
+## /contact
+Contact page: the existing lead form (unchanged logic), plus email hello@motm.tech, phone, full office address (Beside Mahindra Showroom, First Floor, Reality Warehousing Pvt Ltd, Gat No.-1337/1, Pune-Nagar Road, Wagholi, Pune – 412207), and a Google Map embed of that address. Reuse animations.
+
+## /terms and /privacy
+Standard, professional Terms of Service and Privacy Policy pages appropriate for an Indian B2B services company (data handling, cookies, contact info, governing law India). Clean readable layout matching the theme. These are standard legal templates — keep generic and accurate, not fabricated claims.
+
+## FINAL SEO/SCHEMA PASS (site-wide)
+- Organization schema on the site (name MOTSB2B, "Powered by MOTM Technologies", logo, address, contact, sameAs LinkedIn).
+- Service schema on service pages, Service/LocalBusiness context on industry pages, Article schema on blog, FAQ schema wherever FAQs exist, BreadcrumbList on inner pages.
+- Every page: unique title/meta, self-referencing canonical, single H1, semantic headings, WebP images with descriptive alt ("[action] — [page] — MOTSB2B"), lazy-load below-fold, hero graphic under ~200KB.
+- Ensure all nav/footer links resolve (no dead routes): Home, Services (+6), Industries (+10), Resources (Case Studies/Model Comparison/Insights), About (Our Team/Careers), Contact, Terms, Privacy.
+
+## QUALITY BAR
+All animations preserved. No pricing, no invented stats/percentages, no fake testimonials/team/certifications. Real case numbers exact. Distinct from motm.tech (domestic commercial, not corporate). Responsive 375/768/1280, no clipped text, no stray hover lines, schema valid, canonicals self-referencing. Zero console errors. Then STOP.

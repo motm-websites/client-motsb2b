@@ -384,6 +384,36 @@ export function Contact() {
           </div>
         </div>
       </section>
+
+      {/* Google Maps embed */}
+      <section className="px-6 pb-24">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="text-eyebrow mb-4 block">FIND US</span>
+            <p className="text-sm text-muted-foreground mb-5 max-w-[52ch]">
+              Beside Mahindra Showroom, First Floor, Reality Warehousing Pvt Ltd,
+              Gat No.-1337/1, Pune-Nagar Road, Wagholi, Pune – 412207
+            </p>
+            <div className="rounded-2xl overflow-hidden border border-border h-[320px] md:h-[400px]">
+              <iframe
+                title="MOTSB2B Office — Wagholi, Pune"
+                width="100%"
+                height="100%"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Reality+Warehousing+Pvt+Ltd,+Gat+No+1337,+Pune+Nagar+Road,+Wagholi,+Pune+412207,+India&output=embed&z=15"
+                style={{ border: 0 }}
+                aria-label="Map showing MOTSB2B office at Wagholi, Pune"
+              />
+            </div>
+          </motion.div>
+        </div>
+      </section>
     </div>
   );
 }

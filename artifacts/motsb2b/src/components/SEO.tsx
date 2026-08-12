@@ -43,6 +43,10 @@ export const ORG_JSONLD = {
         "ICP Targeting",
         "Channel Partner Development",
       ],
+      sameAs: [
+        "https://www.linkedin.com/company/motsb2b",
+        "https://motm.tech",
+      ],
     },
     {
       "@type": "LocalBusiness",
