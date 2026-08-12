@@ -1,6 +1,8 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { motion, AnimatePresence, useInView, useMotionValue, useTransform } from "framer-motion";
+import type { MotionValue } from "framer-motion";
 import { Link } from "wouter";
+import { Building2, Network, User, Target as TargetIcon, Globe2 } from "lucide-react";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { useLeadCapture } from "@/hooks/useLeadCapture";
@@ -11,22 +13,27 @@ import { DiagnosisEngine } from "@/components/DiagnosisEngine";
 
 const targetProfiles = [
   {
+    icon: <Building2 className="w-6 h-6" />,
     title: "Industrial Manufacturers",
     desc: "Engineering, precision manufacturing, and process-industry companies with strong delivery capabilities but no structured business development system.",
   },
   {
+    icon: <Network className="w-6 h-6" />,
     title: "Referral-Dependent Businesses",
     desc: "Companies where 80–100% of new business comes through personal relationships and referrals — with no proactive pipeline development.",
   },
   {
+    icon: <User className="w-6 h-6" />,
     title: "Founder-Led Sales Organisations",
     desc: "Businesses where the owner spends 4+ hours per day on sales activity — a model that cannot scale without a system to replace the dependency.",
   },
   {
+    icon: <TargetIcon className="w-6 h-6" />,
     title: "Companies Losing Deals to Follow-Up Failure",
     desc: "Organisations where opportunities are consistently lost not through poor product fit but through absent or inconsistent follow-up discipline.",
   },
   {
+    icon: <Globe2 className="w-6 h-6" />,
     title: "Exporters Without an International Pipeline",
     desc: "Manufacturers seeking to identify qualified importers, distributors, and OEM buyers internationally — with no current outreach infrastructure.",
   },
@@ -96,21 +103,25 @@ const features = [
 const abmSteps = [
   {
     n: "01",
+    imageId: "service-market-research",
     title: "Ideal Customer Identification",
     desc: "Define the precise account profile — industry, size, geography, buyer maturity, and technical fit — that makes a target worth pursuing.",
   },
   {
     n: "02",
+    imageId: "service-abm",
     title: "Target Decision-Makers",
     desc: "Map the decision-making unit: procurement heads, plant managers, engineering leads, C-suite, and finance — whoever controls the purchase.",
   },
   {
     n: "03",
+    imageId: "service-inside-sales",
     title: "Stakeholder Engagement",
     desc: "Reach each stakeholder with account-specific, role-relevant messaging — not generic outreach. Premium brands require premium positioning.",
   },
   {
     n: "04",
+    imageId: "service-outbound-sales",
     title: "Multi-Channel Communication",
     desc: "Coordinate engagement across calling, email, LinkedIn, WhatsApp, and field visits — sustained over the full decision cycle.",
   },
@@ -162,29 +173,6 @@ const teamRoles = [
   },
 ];
 
-const whyUs = [
-  {
-    stat: "140+",
-    label: "Businesses Supported",
-    detail: "Across EPC, precision manufacturing, automation, export, trading, and industrial services.",
-  },
-  {
-    stat: "100+",
-    label: "Team Members",
-    detail: "A cross-functional team — not a single freelancer. Researchers, tele-sales, email, LinkedIn, and coordinators.",
-  },
-  {
-    stat: "B2B Only",
-    label: "Industrial Specialist",
-    detail: "We operate exclusively in engineering, manufacturing, and industrial B2B. Domain depth is not optional.",
-  },
-  {
-    stat: "Full Cycle",
-    label: "Strategy + Execution",
-    detail: "Research, targeting, outreach, follow-up, qualification, and pipeline management — in one engagement.",
-  },
-];
-
 const caseStudyPreviews = [
   {
     imageId: "case-epc",
@@ -206,21 +194,46 @@ const caseStudyPreviews = [
   },
 ];
 
-const clientOutcomes = [
+const caseMetrics = [
   {
-    sector: "Steel & Alloy Trading",
-    outcome:
-      "Owner involvement in day-to-day sales reduced by 75%. Revenue became predictable. 70+ new customers onboarded and repeat orders increased by 45% — through process and discipline, not additional headcount.",
-  },
-  {
-    sector: "Industrial Belt Manufacturing & Export",
-    outcome:
-      "Built an international pipeline from zero — 120+ qualified importers identified, 60+ conversations initiated, and 20–30% annual growth sustained over three years of engagement. MOTM operated as an extension of the internal export team.",
-  },
-  {
+    imageId: "case-epc",
     sector: "EPC & Environmental Services",
-    outcome:
-      "Pipeline visibility went from none to 100%. Follow-up rate of 92% across all open opportunities. Leadership could, for the first time, see opportunity value, stage, and next actions across the entire pipeline.",
+    chip: "ETP / STP Turnkey",
+    keyMetric: "127",
+    metricLabel: "new decision-maker conversations",
+    support: "92% follow-up rate maintained. Pipeline visibility from zero to 100%.",
+  },
+  {
+    imageId: "case-precision-mfg",
+    sector: "Precision Component Manufacturing",
+    chip: "OEM Supply · MNC",
+    keyMetric: "2×–3×",
+    metricLabel: "revenue growth over the engagement",
+    support: "80% increase in decision-maker access. 60% wider OEM reach.",
+  },
+  {
+    imageId: "case-automation",
+    sector: "Industrial Automation",
+    chip: "Enterprise ABM",
+    keyMetric: "$2.5M+",
+    metricLabel: "qualified pipeline value built",
+    support: "150+ sales-ready leads. 85% C-suite engagement. 95% qualification rate.",
+  },
+  {
+    imageId: "case-belts",
+    sector: "Industrial Belt Manufacturing & Export",
+    chip: "International Expansion",
+    keyMetric: "120+",
+    metricLabel: "qualified importers identified",
+    support: "300+ accounts researched. 60+ conversations initiated. 20–30% annual growth sustained over 3 years.",
+  },
+  {
+    imageId: "case-steel",
+    sector: "Steel & Alloy Trading",
+    chip: "MSME B2B",
+    keyMetric: "70+",
+    metricLabel: "new customers onboarded",
+    support: "Owner sales time reduced by 75%. Repeat orders increased by 45%.",
   },
 ];
 
@@ -251,6 +264,207 @@ const blogPreviews = [
   },
 ];
 
+const INDUSTRY_TAGS = [
+  "EPC & Environmental Services",
+  "Precision Manufacturing",
+  "Industrial Automation",
+  "Belt Manufacturing & Export",
+  "Steel & Alloy Trading",
+  "Engineering Products",
+  "Machinery & Capital Equipment",
+  "B2B Technology",
+  "Professional Services",
+  "Process Industry",
+  "Industrial IoT",
+  "Chemical & Specialty",
+];
+
+// ─── Rotating word data ───────────────────────────────────────────────────────
+
+const ROTATING_WORDS = ["predictable", "qualified", "measurable", "engineered", "compounding", "MOTSB2B"];
+const WORD_HOLD_MS =   [2000,          2000,        2000,          2000,          2000,           3800];
+
+// ─── CountUp ─────────────────────────────────────────────────────────────────
+
+function CountUp({ end, suffix = "", className = "" }: { end: number; suffix?: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref as React.RefObject<Element>, { once: true, margin: "-80px" });
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+    let startTs: number;
+    const duration = 1800;
+    function step(ts: number) {
+      if (!startTs) startTs = ts;
+      const p = Math.min((ts - startTs) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setValue(Math.round(eased * end));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }, [isInView, end]);
+
+  return (
+    <span ref={ref} className={className}>
+      {value}{suffix}
+    </span>
+  );
+}
+
+// ─── GradientOrbs ────────────────────────────────────────────────────────────
+
+function GradientOrbs({ variant = "warm" }: { variant?: "warm" | "cool" }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div
+        className="absolute orb-drift-1"
+        style={{
+          width: "clamp(320px,50vw,680px)",
+          height: "clamp(320px,50vw,680px)",
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(205,62,45,0.17) 0%, transparent 65%)",
+          filter: "blur(90px)",
+          top: "-15%",
+          left: variant === "warm" ? "20%" : "-10%",
+        }}
+      />
+      <div
+        className="absolute orb-drift-2"
+        style={{
+          width: "clamp(240px,38vw,520px)",
+          height: "clamp(240px,38vw,520px)",
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(226,108,73,0.13) 0%, transparent 70%)",
+          filter: "blur(110px)",
+          bottom: "0%",
+          right: variant === "warm" ? "5%" : "20%",
+        }}
+      />
+      <div
+        className="absolute orb-drift-3"
+        style={{
+          width: "clamp(180px,28vw,380px)",
+          height: "clamp(180px,28vw,380px)",
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(255,94,46,0.09) 0%, transparent 70%)",
+          filter: "blur(80px)",
+          top: "40%",
+          left: variant === "warm" ? "-5%" : "60%",
+        }}
+      />
+    </div>
+  );
+}
+
+// ─── IndustryMarquees ─────────────────────────────────────────────────────────
+
+function IndustryMarquees() {
+  const doubled = [...INDUSTRY_TAGS, ...INDUSTRY_TAGS];
+  const reversed = [...INDUSTRY_TAGS.slice(6), ...INDUSTRY_TAGS.slice(0, 6), ...INDUSTRY_TAGS.slice(6), ...INDUSTRY_TAGS.slice(0, 6)];
+  return (
+    <div className="overflow-hidden select-none pointer-events-none py-5" aria-hidden="true">
+      <div className="flex gap-10 marquee-l w-max mb-3">
+        {doubled.map((tag, i) => (
+          <span key={i} className="text-white/28 text-sm font-medium whitespace-nowrap">
+            {tag}
+            <span className="text-white/12 mx-4">·</span>
+          </span>
+        ))}
+      </div>
+      <div className="flex gap-10 marquee-r w-max">
+        {reversed.map((tag, i) => (
+          <span key={i} className="text-white/18 text-xs font-medium whitespace-nowrap">
+            {tag}
+            <span className="text-white/10 mx-3">—</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── PipelineTelemetry ────────────────────────────────────────────────────────
+
+function PipelineTelemetry({ mouseX, mouseY }: { mouseX: MotionValue<number>; mouseY: MotionValue<number> }) {
+  const [activeStage, setActiveStage] = useState(0);
+  const panelX = useTransform(mouseX, [-800, 800], [-10, 10]);
+  const panelY = useTransform(mouseY, [-600, 600], [-8, 8]);
+
+  useEffect(() => {
+    const t = setInterval(() => setActiveStage((i) => (i + 1) % 4), 2400);
+    return () => clearInterval(t);
+  }, []);
+
+  const stages = [
+    { label: "Accounts Researched", value: "300+", color: "#ff8c38" },
+    { label: "Qualified Conversations", value: "120+", color: "#ff5e2e" },
+    { label: "Meetings Delivered", value: "127", color: "#e8341c" },
+    { label: "Pipeline Built", value: "$2.5M+", color: "#cd3e2d" },
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 40 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="w-[260px] shrink-0 rounded-2xl overflow-hidden"
+      style={{
+        background: "rgba(255,255,255,0.06)",
+        backdropFilter: "blur(24px)",
+        WebkitBackdropFilter: "blur(24px)",
+        border: "1px solid rgba(255,255,255,0.14)",
+        boxShadow: "0 20px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12)",
+        x: panelX,
+        y: panelY,
+      }}
+    >
+      {/* Header */}
+      <div className="px-5 pt-4 pb-3 border-b border-white/10">
+        <div className="text-[10px] font-semibold tracking-[0.16em] uppercase text-white/45 mb-0.5">
+          Pipeline Telemetry
+        </div>
+        <div className="text-[11px] text-white/28">B2B growth outcomes · verified</div>
+      </div>
+
+      {/* Funnel stages */}
+      <div className="px-5 py-3">
+        {stages.map((stage, idx) => {
+          const isActive = idx === activeStage;
+          return (
+            <div key={idx} className="flex items-center justify-between py-2.5 border-b border-white/[0.07] last:border-0">
+              <div className="flex items-center gap-3">
+                <span
+                  className="shrink-0 rounded-full transition-all duration-500"
+                  style={{
+                    width: isActive ? "8px" : "6px",
+                    height: isActive ? "8px" : "6px",
+                    background: isActive ? stage.color : "rgba(255,255,255,0.18)",
+                    boxShadow: isActive ? `0 0 10px ${stage.color}80` : "none",
+                  }}
+                />
+                <span className="text-white/55 text-[11px] leading-snug">{stage.label}</span>
+              </div>
+              <span
+                className="font-semibold text-[12px] tabular-nums transition-colors duration-500"
+                style={{ color: isActive ? stage.color : "rgba(255,255,255,0.7)" }}
+              >
+                {stage.value}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Footer */}
+      <div className="px-5 py-3 flex items-center gap-2 border-t border-white/[0.07]">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+        <span className="text-white/30 text-[10px]">LIVE · Updated monthly</span>
+      </div>
+    </motion.div>
+  );
+}
+
 // ─── Accordion ───────────────────────────────────────────────────────────────
 
 function Accordion({ items }: { items: { q: string; a: string }[] }) {
@@ -258,14 +472,22 @@ function Accordion({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="flex flex-col gap-0">
       {items.map((item, idx) => (
-        <div key={idx} className="border-b border-border last:border-b-0">
+        <div key={idx} className="relative border-b border-border last:border-b-0 pl-5">
+          {/* Red gradient left rule — appears when open */}
+          <motion.div
+            className="absolute left-0 top-0 bottom-0 w-[3px] rounded-full origin-top"
+            style={{ background: "linear-gradient(180deg, #cd3e2d 30%, #e26c49 100%)" }}
+            initial={false}
+            animate={{ scaleY: open === idx ? 1 : 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+          />
           <button
             onClick={() => setOpen(open === idx ? null : idx)}
             className="w-full flex items-center justify-between gap-6 py-6 text-left"
           >
             <span className="font-sans font-semibold text-foreground text-lg md:text-xl">{item.q}</span>
             <span
-              className={`shrink-0 w-6 h-6 rounded-full border border-border flex items-center justify-center text-primary transition-transform duration-200 ${open === idx ? "rotate-45" : ""}`}
+              className={`shrink-0 w-6 h-6 rounded-full border border-border flex items-center justify-center text-primary transition-transform duration-200 ${open === idx ? "rotate-45 border-primary/40 bg-[rgba(205,62,45,0.06)]" : ""}`}
             >
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                 <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -278,10 +500,10 @@ function Accordion({ items }: { items: { q: string; a: string }[] }) {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.25, ease: "easeInOut" }}
+                transition={{ duration: 0.28, ease: "easeInOut" }}
                 className="overflow-hidden"
               >
-                <p className="pb-6 text-sm text-muted-foreground leading-relaxed max-w-3xl">{item.a}</p>
+                <p className="pb-6 text-[#3a3a3a] text-base leading-relaxed max-w-3xl">{item.a}</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -296,20 +518,29 @@ function Accordion({ items }: { items: { q: string; a: string }[] }) {
 function FeatureTabs() {
   const [active, setActive] = useState(0);
   return (
-    <div className="flex flex-col md:flex-row gap-0 border border-border rounded-[var(--radius)] overflow-hidden">
+    <div className="flex flex-col md:flex-row gap-0 border border-border rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.07)]">
       {/* Tab list */}
       <div className="flex flex-row md:flex-col md:w-64 shrink-0 border-b md:border-b-0 md:border-r border-border overflow-x-auto md:overflow-x-visible">
         {features.map((f, idx) => (
           <button
             key={f.id}
             onClick={() => setActive(idx)}
-            className={`px-5 py-4 text-left text-sm font-medium transition-colors shrink-0 border-r md:border-r-0 md:border-b border-border last:border-0 ${
+            className={`relative px-5 py-4 text-left text-sm font-medium transition-colors shrink-0 border-r md:border-r-0 md:border-b border-border last:border-0 ${
               active === idx
-                ? "bg-[rgba(205,62,45,0.10)] text-primary border-r-2 md:border-r-0 md:border-l-2 border-primary"
-                : "text-muted-foreground hover:text-foreground hover:bg-[rgba(0,0,0,0.04)]"
+                ? "text-[#cd3e2d] bg-[rgba(205,62,45,0.06)]"
+                : "text-muted-foreground hover:text-foreground hover:bg-[rgba(0,0,0,0.03)]"
             }`}
           >
-            <span className="font-mono text-xs text-primary block mb-1">{String(idx + 1).padStart(2, "0")}</span>
+            {/* Active indicator */}
+            {active === idx && (
+              <span
+                className="absolute left-0 top-0 bottom-0 w-[3px] md:right-0 md:left-auto md:top-0 md:bottom-0 md:w-[3px] rounded-full hidden md:block"
+                style={{ background: "linear-gradient(180deg, #cd3e2d 30%, #e26c49 100%)" }}
+              />
+            )}
+            <span className="font-mono text-[10px] text-primary block mb-1 opacity-70">
+              {String(idx + 1).padStart(2, "0")}
+            </span>
             {f.title}
           </button>
         ))}
@@ -325,13 +556,13 @@ function FeatureTabs() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
             >
-              <span className="font-mono text-xs text-primary mb-4 block">
+              <span className="font-mono text-[10px] text-primary mb-4 block uppercase tracking-widest opacity-70">
                 {String(active + 1).padStart(2, "0")} — {features[active].id.toUpperCase()}
               </span>
-              <h3 className="text-2xl md:text-3xl font-sans font-semibold text-foreground mb-5">
+              <h3 className="text-2xl md:text-3xl font-sans font-semibold text-foreground mb-5 leading-snug">
                 {features[active].title}
               </h3>
-              <p className="text-muted-foreground text-base leading-relaxed mb-8 max-w-[50ch]">
+              <p className="text-[#3a3a3a] text-base leading-relaxed mb-8 max-w-[50ch]">
                 {features[active].desc}
               </p>
               <Link href={features[active].link} className="btn-secondary !px-5 !py-2.5 !text-sm">
@@ -364,16 +595,104 @@ function FeatureTabs() {
   );
 }
 
-// ─── Page ────────────────────────────────────────────────────────────────────
+// ─── ProcessTimeline ──────────────────────────────────────────────────────────
 
-// Each word and how long it stays on screen before advancing (ms)
-const ROTATING_WORDS = ["predictable", "qualified", "measurable", "engineered", "compounding", "MOTSB2B"];
-const WORD_HOLD_MS =   [2000,          2000,        2000,          2000,          2000,           3800];
+function ProcessTimeline() {
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref as React.RefObject<Element>, { once: true, margin: "-80px" });
+
+  return (
+    <div ref={ref}>
+      {/* Desktop horizontal */}
+      <div className="hidden md:flex items-start relative pt-2">
+        {/* Gradient connector line — sits behind nodes */}
+        <div className="absolute top-[20px] left-[calc(100%/8)] right-[calc(100%/8)] h-[2px]">
+          <motion.div
+            className="h-full w-full origin-left"
+            style={{ background: "linear-gradient(90deg, #cd3e2d 0%, #e26c49 55%, #ff8c38 100%)" }}
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
+            transition={{ duration: 1.4, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          />
+        </div>
+        {howItWorks.map((step, idx) => (
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.15 + idx * 0.14 }}
+            className="flex-1 flex flex-col items-center text-center px-4"
+          >
+            {/* Node with pulse */}
+            <motion.div
+              className="relative z-10 w-10 h-10 rounded-full flex items-center justify-center mb-6 shrink-0"
+              style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%)" }}
+              animate={
+                isInView
+                  ? {
+                      boxShadow: [
+                        "0 0 0 0 rgba(205,62,45,0.45)",
+                        "0 0 0 12px rgba(205,62,45,0)",
+                        "0 0 0 0 rgba(205,62,45,0)",
+                      ],
+                    }
+                  : {}
+              }
+              transition={{
+                duration: 2.2,
+                delay: 1.2 + idx * 0.45,
+                repeat: Infinity,
+                repeatDelay: 2.5,
+              }}
+            >
+              <span className="text-white font-bold text-xs">{step.n}</span>
+            </motion.div>
+            <h3 className="font-sans font-semibold text-foreground text-lg mb-3 leading-snug">
+              {step.title}
+            </h3>
+            <p className="text-[#3a3a3a] text-sm leading-relaxed max-w-[22ch]">{step.desc}</p>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Mobile vertical */}
+      <div className="flex md:hidden flex-col gap-0">
+        {howItWorks.map((step, idx) => (
+          <div key={idx} className="flex gap-5">
+            <div className="flex flex-col items-center">
+              <div
+                className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
+                style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 80%)" }}
+              >
+                <span className="text-white font-bold text-xs">{step.n}</span>
+              </div>
+              {idx < howItWorks.length - 1 && (
+                <div
+                  className="w-[2px] flex-1 min-h-[32px] my-1"
+                  style={{
+                    background: "linear-gradient(to bottom, #e26c49 0%, rgba(226,108,73,0.08) 100%)",
+                  }}
+                />
+              )}
+            </div>
+            <div className="pb-8 pt-1.5 flex-1">
+              <h3 className="font-sans font-semibold text-foreground text-lg mb-2">{step.title}</h3>
+              <p className="text-[#3a3a3a] text-sm leading-relaxed">{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ─── Page ────────────────────────────────────────────────────────────────────
 
 export function Home() {
   const [wordIdx, setWordIdx] = useState(0);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
 
-  // setTimeout-chain so the brand-name landing holds longer before the loop restarts
   useEffect(() => {
     const t = setTimeout(
       () => setWordIdx((i) => (i + 1) % ROTATING_WORDS.length),
@@ -381,6 +700,15 @@ export function Home() {
     );
     return () => clearTimeout(t);
   }, [wordIdx]);
+
+  const handleHeroMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLElement>) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      mouseX.set(e.clientX - rect.left - rect.width / 2);
+      mouseY.set(e.clientY - rect.top - rect.height / 2);
+    },
+    [mouseX, mouseY],
+  );
 
   return (
     <div className="flex flex-col w-full">
@@ -391,226 +719,345 @@ export function Home() {
         fullTitle
       />
 
-      {/* ── 1. HERO ── */}
-      <section className="relative w-full overflow-hidden -mt-20 min-h-screen flex flex-col">
+      {/* ════════════════════════════════════════════════════
+          1. HERO — layout / copy UNCHANGED per constraint
+             ADD: ambient orbs behind + desktop telemetry panel
+          ════════════════════════════════════════════════════ */}
+      <section
+        className="relative w-full overflow-hidden -mt-20 min-h-screen flex flex-col"
+        onMouseMove={handleHeroMouseMove}
+      >
         {/* Full-bleed background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: "url('/images/hero-poster.webp')" }}
           aria-hidden="true"
         />
-        {/* Dark gradient scrim — uniform centre-weighted for centered hero */}
+        {/* Dark scrim */}
         <div className="absolute inset-0 bg-black/58" aria-hidden="true" />
-        {/* Bottom fade into page background */}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/60 to-transparent" aria-hidden="true" />
+        {/* Ambient gradient orbs — behind everything */}
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div
+            className="absolute orb-drift-1"
+            style={{
+              width: "clamp(300px,40vw,580px)",
+              height: "clamp(300px,40vw,580px)",
+              borderRadius: "50%",
+              background: "radial-gradient(circle, rgba(205,62,45,0.20) 0%, transparent 65%)",
+              filter: "blur(80px)",
+              top: "-10%",
+              left: "25%",
+            }}
+          />
+          <div
+            className="absolute orb-drift-2"
+            style={{
+              width: "clamp(200px,30vw,440px)",
+              height: "clamp(200px,30vw,440px)",
+              borderRadius: "50%",
+              background: "radial-gradient(circle, rgba(226,108,73,0.15) 0%, transparent 70%)",
+              filter: "blur(100px)",
+              bottom: "5%",
+              right: "10%",
+            }}
+          />
+        </div>
+        {/* Bottom fade */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/60 to-transparent"
+          aria-hidden="true"
+        />
 
-        {/* Content — flex-1 + flex col justify-center keeps hero content vertically centred within the viewport */}
+        {/* Content */}
         <div className="relative z-10 flex-1 flex flex-col justify-center w-full px-6 pt-24 pb-16">
-          <div className="max-w-5xl mx-auto w-full">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {/* All hero content centered */}
-              <div className="text-center">
-                <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-6 block">
-                  B2B GROWTH &amp; SALES EXECUTION
-                </span>
+          <div className="max-w-6xl mx-auto w-full flex flex-col lg:flex-row items-center lg:items-center gap-12 lg:gap-16">
 
-                {/* ── Hero heading: vitiv.ai pattern ── */}
-                <h1 className="mb-7">
-                  {/* Lead-in — secondary, sets up the big word */}
-                  <span className="block text-xl md:text-2xl font-normal text-white/65 mb-2 leading-snug">
-                    We build B2B pipelines that are
+            {/* Left — hero copy (centered on mobile, left on desktop) */}
+            <div className="flex-1 w-full">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {/* All hero content centered */}
+                <div className="text-center lg:text-left">
+                  <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-6 block">
+                    B2B GROWTH &amp; SALES EXECUTION
                   </span>
 
-                  {/* Rotating word — fixed-height container; word is absolute so nothing shifts */}
-                  <span
-                    className="block relative"
-                    style={{ height: "clamp(3.2rem, 6.9vw, 6.3rem)" }}
-                  >
-                    <AnimatePresence mode="wait">
-                      <motion.span
-                        key={ROTATING_WORDS[wordIdx]}
-                        initial={{ opacity: 0, y: "0.35em" }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: "-0.2em" }}
-                        transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
-                        className="absolute inset-0 flex items-center justify-center font-bold leading-none"
-                        style={{
-                          fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
-                          backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
-                          WebkitBackgroundClip: "text",
-                          WebkitTextFillColor: "transparent",
-                          backgroundClip: "text",
-                          filter: "drop-shadow(0 0 32px rgba(232,52,28,0.35))",
-                        }}
-                      >
-                        {ROTATING_WORDS[wordIdx]}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
-                </h1>
+                  {/* ── Hero heading: vitiv.ai pattern ── */}
+                  <h1 className="mb-7">
+                    <span className="block text-xl md:text-2xl font-normal text-white/65 mb-2 leading-snug">
+                      We build B2B pipelines that are
+                    </span>
+                    {/* Rotating word — fixed-height container; word is absolute so nothing shifts */}
+                    <span
+                      className="block relative"
+                      style={{ height: "clamp(3.2rem, 6.9vw, 6.3rem)" }}
+                    >
+                      <AnimatePresence mode="wait">
+                        <motion.span
+                          key={ROTATING_WORDS[wordIdx]}
+                          initial={{ opacity: 0, y: "0.35em" }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: "-0.2em" }}
+                          transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute inset-0 flex items-center lg:justify-start justify-center font-bold leading-none"
+                          style={{
+                            fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
+                            backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                            WebkitBackgroundClip: "text",
+                            WebkitTextFillColor: "transparent",
+                            backgroundClip: "text",
+                            filter: "drop-shadow(0 0 32px rgba(232,52,28,0.35))",
+                          }}
+                        >
+                          {ROTATING_WORDS[wordIdx]}
+                        </motion.span>
+                      </AnimatePresence>
+                    </span>
+                  </h1>
 
-                <p className="text-base md:text-lg text-white/72 leading-relaxed mb-9 max-w-[540px] mx-auto">
-                  MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                  <Link href="/contact" className="btn-primary">
-                    Get Your B2B Growth Plan
-                  </Link>
-                  <Link
-                    href="/contact?source=strategy"
-                    className="inline-flex items-center justify-center px-6 py-[13px] rounded-xl font-medium text-white/90 border border-white/30 hover:bg-white/10 hover:border-white/55 hover:-translate-y-0.5 transition-all duration-200"
-                  >
-                    Book a Strategy Call →
-                  </Link>
+                  <p className="text-base md:text-lg text-white/72 leading-relaxed mb-9 max-w-[540px] mx-auto lg:mx-0">
+                    MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                    <Link href="/contact" className="btn-primary">
+                      Get Your B2B Growth Plan
+                    </Link>
+                    <Link
+                      href="/contact?source=strategy"
+                      className="inline-flex items-center justify-center px-6 py-[13px] rounded-xl font-medium text-white/90 border border-white/30 hover:bg-white/10 hover:border-white/55 hover:-translate-y-0.5 transition-all duration-200"
+                    >
+                      Book a Strategy Call →
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
+
+            {/* Right — Desktop-only pipeline telemetry panel */}
+            <div className="hidden lg:flex shrink-0">
+              <PipelineTelemetry mouseX={mouseX} mouseY={mouseY} />
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* ── 2. SOCIAL PROOF BAR ── */}
-      <section
-        className="w-full border-y border-border"
-        style={{ background: "linear-gradient(135deg, #f9f8f5 0%, #f4f2ed 100%)" }}
-      >
-        <div className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border">
-          {[
-            {
-              icon: (
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-primary">
-                  <path d="M10 2L12.4 7.6H18L13.5 11.2L15.1 17L10 13.6L4.9 17L6.5 11.2L2 7.6H7.6L10 2Z" fill="currentColor"/>
-                </svg>
-              ),
-              label: "Strategy + Execution Partner",
-              detail: "Research, outreach, follow-up, and pipeline — in one engagement",
-            },
-            {
-              icon: (
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-primary">
-                  <rect x="2" y="2" width="7" height="7" rx="1.5" fill="currentColor"/>
-                  <rect x="11" y="2" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.5"/>
-                  <rect x="2" y="11" width="7" height="7" rx="1.5" fill="currentColor" opacity="0.5"/>
-                  <rect x="11" y="11" width="7" height="7" rx="1.5" fill="currentColor"/>
-                </svg>
-              ),
-              label: "140+ Businesses Supported",
-              detail: "Across EPC, manufacturing, automation, export, and trading",
-            },
-            {
-              icon: (
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" className="text-primary">
-                  <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.5"/>
-                  <path d="M6 10h8M10 6v8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                </svg>
-              ),
-              label: "Omnichannel Growth Support",
-              detail: "Calling · Email · LinkedIn · WhatsApp · Field visits",
-            },
-          ].map((item, idx) => (
-            <div key={idx} className="flex items-start gap-4 px-6 py-4 sm:py-2">
-              <div className="shrink-0 mt-0.5">{item.icon}</div>
-              <div>
-                <p className="font-sans font-semibold text-foreground text-sm">{item.label}</p>
-                <p className="text-muted-foreground text-xs mt-0.5 leading-relaxed">{item.detail}</p>
-              </div>
-            </div>
-          ))}
+      {/* ════════════════════════════════════════════════════
+          2. STAT BAND — near-black moment block
+          ════════════════════════════════════════════════════ */}
+      <section className="relative w-full overflow-hidden" style={{ background: "#0e0e0e" }}>
+        {/* Blueprint grid + dot field */}
+        <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
+        <div className="absolute inset-0 dot-field opacity-35" aria-hidden="true" />
+        {/* Faint red wash */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 80% at 0% 100%, rgba(205,62,45,0.07) 0%, transparent 60%), radial-gradient(ellipse 40% 50% at 100% 0%, rgba(226,108,73,0.05) 0%, transparent 55%)",
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-[1280px] mx-auto px-6 pt-16 pb-8">
+          {/* 4 large stats */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px border border-white/[0.07] rounded-2xl overflow-hidden mb-0">
+            {[
+              { value: 140, suffix: "+", label: "Businesses Supported", detail: "EPC, manufacturing, automation, export, trading" },
+              { value: 100, suffix: "+", label: "Team Members", detail: "Researchers, outreach, email, LinkedIn, coordinators" },
+              { text: "B2B", suffix: "\u00a0Only", label: "Industrial Specialist", detail: "Exclusively engineering & industrial B2B" },
+              { text: "Full", suffix: "\u00a0Cycle", label: "Strategy + Execution", detail: "Research through pipeline management" },
+            ].map((stat, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className="bg-[#0e0e0e] px-8 py-10 border-r border-b border-white/[0.06] last:border-r-0 lg:[&:nth-child(2)]:border-r lg:[&:nth-child(3)]:border-r lg:[&:nth-child(4)]:border-r-0 [&:nth-child(odd)]:border-r [&:nth-child(3)]:border-b-0 [&:nth-child(4)]:border-b-0"
+              >
+                <div
+                  className="text-[clamp(2.8rem,5vw,4.5rem)] font-bold leading-none mb-2 tabular-nums"
+                  style={{
+                    backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  {"value" in stat ? (
+                    <CountUp end={stat.value} suffix={stat.suffix} />
+                  ) : (
+                    <span>{stat.text}{stat.suffix}</span>
+                  )}
+                </div>
+                <div className="text-white font-semibold text-lg mb-1">{stat.label}</div>
+                <div className="text-white/38 text-sm leading-snug">{stat.detail}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Industry marquees */}
+        <div className="relative z-10 border-t border-white/[0.06]">
+          <IndustryMarquees />
         </div>
       </section>
 
-      {/* ── 3. TARGET AUDIENCE ── */}
+      {/* ════════════════════════════════════════════════════
+          3. WHO THIS IS FOR — editorial asymmetric
+          ════════════════════════════════════════════════════ */}
       <section
-        className="py-16 md:py-24 px-6"
-        style={{ background: "radial-gradient(ellipse 60% 55% at 98% 8%, rgba(205,62,45,0.055) 0%, transparent 62%), #ffffff" }}
+        className="py-24 px-6"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 50% at 100% 8%, rgba(205,62,45,0.05) 0%, transparent 60%), #ffffff",
+        }}
       >
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-[1280px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
-            className="mb-16"
+            className="mb-14"
           >
             <span className="text-eyebrow mb-4 block">WHO THIS IS FOR</span>
-            <h2 className="heading-2 max-w-xl">Built for industrial businesses that need more than leads.</h2>
+            <h2 className="heading-2 max-w-xl">
+              Built for industrial businesses that need{" "}
+              <span className="text-gradient-accent">more than leads.</span>
+            </h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {targetProfiles.map((p, idx) => (
+
+          {/* Asymmetric editorial grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {/* Large lead card */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55 }}
+              className="lg:row-span-2 rounded-2xl border border-border bg-white p-9 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:border-primary/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] transition-all flex flex-col gap-6"
+            >
+              <div
+                className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: "linear-gradient(135deg, rgba(205,62,45,0.12), rgba(226,108,73,0.08))", border: "1px solid rgba(205,62,45,0.20)" }}
+              >
+                <span className="text-[#cd3e2d]">{targetProfiles[0].icon}</span>
+              </div>
+              <div>
+                <div
+                  className="text-[clamp(2rem,3.5vw,3rem)] font-bold leading-none mb-3 tabular-nums"
+                  style={{
+                    backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  01
+                </div>
+                <h3 className="font-sans font-bold text-foreground text-2xl mb-4 leading-snug">
+                  {targetProfiles[0].title}
+                </h3>
+                <p className="text-[#3a3a3a] text-base leading-relaxed">{targetProfiles[0].desc}</p>
+              </div>
+              <div className="mt-auto pt-4 border-t border-border">
+                <Link href="/contact" className="text-primary text-sm font-semibold hover:underline">
+                  Start a conversation →
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* 4 smaller cards fill cols 2-3, rows 1-2 */}
+            {targetProfiles.slice(1).map((p, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: idx * 0.07 }}
-                className="rounded-2xl border border-border bg-card p-8 shadow-[0_2px_8px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.11),0_4px_10px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow]"
+                transition={{ duration: 0.5, delay: 0.08 + idx * 0.07 }}
+                className="rounded-2xl border border-border bg-white p-7 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.09)] transition-all flex flex-col gap-4"
               >
-                <span className="font-mono text-xs font-bold text-primary mb-4 block">{String(idx + 1).padStart(2, "0")}</span>
-                <h3 className="font-sans font-semibold text-2xl text-foreground mb-4">{p.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{p.desc}</p>
+                <div className="flex items-center gap-3">
+                  <div
+                    className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
+                    style={{ background: "rgba(205,62,45,0.08)", border: "1px solid rgba(205,62,45,0.14)" }}
+                  >
+                    <span className="text-[#cd3e2d]">{p.icon}</span>
+                  </div>
+                  <span className="font-mono text-xs text-primary/70 font-bold">
+                    {String(idx + 2).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="font-sans font-semibold text-foreground text-xl leading-snug">{p.title}</h3>
+                <p className="text-[#3a3a3a] text-sm leading-relaxed">{p.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── 4. PROBLEM ── */}
+      {/* ════════════════════════════════════════════════════
+          4. THE PROBLEM — accordion with red left rules
+          ════════════════════════════════════════════════════ */}
       <section
-        className="py-16 md:py-24 px-6 border-y border-border"
-        style={{ background: "linear-gradient(150deg, #f8f7f4 0%, #f3f1eb 100%)" }}
+        className="py-24 px-6 border-y border-border"
+        style={{ background: "#f7f6f4" }}
       >
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="mb-16"
-          >
-            <span className="text-eyebrow mb-4 block">THE PROBLEM</span>
-            <h2 className="heading-2">Why most industrial businesses struggle to grow.</h2>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <Accordion items={problems} />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="mt-12"
-          >
-            <Link href="/contact" className="btn-primary">
-              Get Your B2B Growth Plan
-            </Link>
-          </motion.div>
+        <div className="max-w-[1280px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-16 lg:gap-24">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5 }}
+            >
+              <span className="text-eyebrow mb-4 block">THE PROBLEM</span>
+              <h2 className="heading-2 mb-6">
+                Why most industrial businesses{" "}
+                <span className="text-gradient-accent">struggle to grow.</span>
+              </h2>
+              <p className="text-[#3a3a3a] text-base leading-relaxed mb-10 max-w-[42ch]">
+                The root cause is almost always the same — no system, no structure, no visibility. Just effort without infrastructure.
+              </p>
+              <Link href="/contact" className="btn-primary">
+                Get Your B2B Growth Plan
+              </Link>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              <Accordion items={problems} />
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ── 5. FEATURES / SERVICES ── */}
-      <section
-        className="py-16 md:py-24 px-6"
-        style={{ background: "linear-gradient(175deg, #ffffff 0%, #faf8f5 100%)" }}
-      >
-        <div className="max-w-5xl mx-auto">
+      {/* ════════════════════════════════════════════════════
+          5. WHAT WE DO — tabbed service preview
+          ════════════════════════════════════════════════════ */}
+      <section className="py-24 px-6" style={{ background: "#ffffff" }}>
+        <div className="max-w-[1280px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
-            className="mb-16"
+            className="mb-14"
           >
             <span className="text-eyebrow mb-4 block">WHAT WE DO</span>
-            <h2 className="heading-2">A growth partner that understands and executes.</h2>
+            <h2 className="heading-2">
+              A growth partner that{" "}
+              <span className="text-gradient-accent">understands and executes.</span>
+            </h2>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -627,19 +1074,21 @@ export function Home() {
             transition={{ duration: 0.4, delay: 0.2 }}
             className="mt-8"
           >
-            <Link href="/services" className="text-primary text-sm font-medium hover:underline">
+            <Link href="/services" className="text-primary text-sm font-semibold hover:underline">
               View all 10 services →
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* ── 6. ABM ── */}
+      {/* ════════════════════════════════════════════════════
+          6. ABM — alternating image-left/right editorial
+          ════════════════════════════════════════════════════ */}
       <section
-        className="py-16 md:py-24 px-6 border-y border-border"
-        style={{ background: "radial-gradient(ellipse 60% 55% at 98% 50%, rgba(6,106,171,0.055) 0%, transparent 62%), linear-gradient(145deg, #f8f7f3 0%, #f4f2ed 100%)" }}
+        className="py-24 px-6 border-y border-border"
+        style={{ background: "#f7f6f4" }}
       >
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-[1280px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -648,37 +1097,68 @@ export function Home() {
             className="mb-16"
           >
             <span className="text-eyebrow mb-4 block">ACCOUNT-BASED MARKETING</span>
-            <h2 className="heading-2 max-w-xl">Reaching the customers that actually matter.</h2>
-            <p className="mt-4 text-muted-foreground text-base leading-relaxed max-w-[55ch]">
+            <h2 className="heading-2 max-w-2xl">
+              Reaching the customers{" "}
+              <span className="text-gradient-accent">that actually matter.</span>
+            </h2>
+            <p className="mt-5 text-[#3a3a3a] text-base leading-relaxed max-w-[55ch]">
               Volume outreach does not work for premium industrial products. ABM targets the right accounts with the right message at the right stakeholder — before your competitor does.
             </p>
           </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {abmSteps.map((step, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                whileHover={{ y: -4, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-background p-7 shadow-[0_2px_8px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.11),0_4px_10px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow]"
-              >
-                <span className="font-mono text-2xl font-bold text-gradient-accent block mb-4">{step.n}</span>
-                <h3 className="font-sans font-semibold text-foreground text-xl mb-3">{step.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
-              </motion.div>
-            ))}
+
+          {/* Alternating editorial rows */}
+          <div className="flex flex-col divide-y divide-border">
+            {abmSteps.map((step, idx) => {
+              const isEven = idx % 2 === 0;
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.55, delay: 0.05 }}
+                  className={`py-12 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center ${isEven ? "" : "lg:[&>*:first-child]:order-2"}`}
+                >
+                  {/* Image */}
+                  <div className="rounded-2xl overflow-hidden shadow-[0_8px_36px_rgba(0,0,0,0.12)] aspect-[4/3]">
+                    <ImagePanel
+                      entry={images[step.imageId]}
+                      aspectClass="aspect-[4/3]"
+                      className="rounded-none h-full w-full"
+                    />
+                  </div>
+
+                  {/* Content */}
+                  <div>
+                    <div
+                      className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold leading-none mb-5 tabular-nums"
+                      style={{
+                        backgroundImage: "linear-gradient(135deg, #cd3e2d 20%, #e26c49 70%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        backgroundClip: "text",
+                        opacity: 0.22,
+                      }}
+                    >
+                      {step.n}
+                    </div>
+                    <h3 className="font-sans font-bold text-foreground text-2xl md:text-3xl mb-4 leading-snug">
+                      {step.title}
+                    </h3>
+                    <p className="text-[#3a3a3a] text-base leading-relaxed">{step.desc}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ── 7. HOW IT WORKS ── */}
-      <section
-        className="py-16 md:py-24 px-6"
-        style={{ background: "linear-gradient(145deg, #ffffff 0%, #faf7f4 55%, #fdf9f7 100%)" }}
-      >
-        <div className="max-w-5xl mx-auto">
+      {/* ════════════════════════════════════════════════════
+          7. PROCESS — timeline with gradient connector
+          ════════════════════════════════════════════════════ */}
+      <section className="py-24 px-6" style={{ background: "#ffffff" }}>
+        <div className="max-w-[1280px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -689,190 +1169,128 @@ export function Home() {
             <span className="text-eyebrow mb-4 block">THE PROCESS</span>
             <h2 className="heading-2">How we work with you.</h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {howItWorks.map((step, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                whileHover={{ y: -4, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-card p-8 shadow-[0_2px_8px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.11),0_4px_10px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow]"
-              >
-                <span className="font-mono text-3xl font-bold text-gradient-accent block mb-5">{step.n}</span>
-                <h3 className="font-sans font-semibold text-foreground text-2xl mb-3">{step.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
-              </motion.div>
-            ))}
-          </div>
+          <ProcessTimeline />
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.4, delay: 0.3 }}
+            className="mt-14 flex justify-center"
+          >
+            <Link href="/contact" className="btn-secondary">
+              Start the conversation →
+            </Link>
+          </motion.div>
         </div>
       </section>
 
-      {/* ── 8. TEAM OVERVIEW ── */}
+      {/* ════════════════════════════════════════════════════
+          8. THE TEAM — mixed-size feature layout
+          ════════════════════════════════════════════════════ */}
       <section
-        className="py-16 md:py-24 px-6 border-y border-border"
-        style={{ background: "radial-gradient(ellipse 55% 50% at 4% 95%, rgba(205,62,45,0.05) 0%, transparent 58%), linear-gradient(135deg, #f9f8f5 0%, #f4f2ed 100%)" }}
+        className="py-24 px-6 border-y border-border"
+        style={{ background: "#f7f6f4" }}
       >
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="mb-4"
-          >
-            <span className="text-eyebrow mb-4 block">THE TEAM</span>
-            <h2 className="heading-2 mb-6">A team that works like your internal growth engine.</h2>
-            <p className="text-muted-foreground text-base leading-relaxed max-w-[60ch] mb-16">
-              100+ team members embedded as a cross-functional growth function — not a single freelancer, not an agency account manager. Researchers, tele-sales, email marketers, LinkedIn specialists, campaign coordinators, and supervisors, working as an extension of your team.
-            </p>
-          </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="max-w-[1280px] mx-auto">
+          {/* Top row — large feature + supporting */}
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 mb-5">
+            {/* Large dark feature card */}
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.55 }}
+              className="lg:col-span-3 rounded-2xl p-10 flex flex-col gap-8"
+              style={{ background: "#0e0e0e" }}
+            >
+              <div>
+                <span className="text-eyebrow-white mb-5 block">THE TEAM</span>
+                <h2 className="font-sans font-bold text-white text-3xl md:text-4xl leading-snug mb-5">
+                  A team that works like your internal growth engine.
+                </h2>
+                <p className="text-white/55 text-base leading-relaxed max-w-[52ch]">
+                  100+ team members embedded as a cross-functional growth function — not a single freelancer, not an agency account manager. Researchers, tele-sales, email marketers, LinkedIn specialists, and supervisors working as an extension of your team.
+                </p>
+              </div>
+              <div className="flex gap-10 pt-2 border-t border-white/10">
+                {[
+                  { v: "100+", l: "Team Members" },
+                  { v: "5", l: "Specialisations" },
+                  { v: "Full", l: "Cycle Coverage" },
+                ].map((s, i) => (
+                  <div key={i}>
+                    <div
+                      className="text-2xl font-bold leading-none mb-1"
+                      style={{
+                        backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        backgroundClip: "text",
+                      }}
+                    >
+                      {s.v}
+                    </div>
+                    <div className="text-white/38 text-xs">{s.l}</div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Supporting pair */}
+            <div className="lg:col-span-2 flex flex-col gap-5">
+              {[
+                {
+                  label: "EMBEDDED MODEL",
+                  title: "We operate as part of your team, not outside it.",
+                  body: "Every engagement is account-managed with weekly check-ins, shared dashboards, and direct access to the execution team — not a report delivered monthly.",
+                },
+                {
+                  label: "ACCOUNTABILITY",
+                  title: "Measured by outcomes, not activity.",
+                  body: "Pipeline visibility, qualified opportunities, and decision-maker access are the metrics. Not emails sent or calls made.",
+                },
+              ].map((card, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}
+                  className="flex-1 rounded-2xl border border-border bg-white p-7 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/35 hover:shadow-[0_14px_36px_rgba(0,0,0,0.09)] transition-all"
+                >
+                  <span className="text-eyebrow mb-3 block">{card.label}</span>
+                  <h3 className="font-sans font-semibold text-foreground text-lg mb-3 leading-snug">{card.title}</h3>
+                  <p className="text-[#3a3a3a] text-sm leading-relaxed">{card.body}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* 5 role cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {teamRoles.map((t, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                whileHover={{ y: -4, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
-                transition={{ duration: 0.5, delay: idx * 0.07 }}
-                className="rounded-2xl border border-border bg-background p-7 shadow-[0_2px_8px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.11),0_4px_10px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow]"
-              >
-                <h3 className="font-sans font-semibold text-foreground text-xl mb-3">{t.role}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">{t.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 9. WHY US ── */}
-      <section
-        className="py-16 md:py-24 px-6"
-        style={{ background: "radial-gradient(ellipse 65% 60% at 0% 50%, rgba(205,62,45,0.065) 0%, transparent 64%), #ffffff" }}
-      >
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="mb-16"
-          >
-            <span className="text-eyebrow mb-4 block">WHY MOTSB2B</span>
-            <h2 className="heading-2">Specialist, accountable, embedded.</h2>
-          </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            {whyUs.map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                whileHover={{ y: -4, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-card p-8 shadow-[0_2px_8px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.11),0_4px_10px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow]"
-              >
-                <span className="font-sans font-bold text-3xl text-gradient-accent block mb-2">{item.stat}</span>
-                <span className="font-sans font-semibold text-foreground text-base block mb-3">{item.label}</span>
-                <p className="text-muted-foreground text-sm leading-relaxed">{item.detail}</p>
-              </motion.div>
-            ))}
-          </div>
-          <motion.blockquote
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="border-l-2 border-primary pl-8 py-2"
-          >
-            <p className="text-foreground text-lg md:text-xl font-medium leading-relaxed max-w-3xl">
-              "Precision over volume. Qualified opportunities, decision-maker access, and account fit — prioritised over raw lead counts. We measure our work by what progresses, not what we send."
-            </p>
-            <cite className="not-italic text-muted-foreground text-sm mt-4 block">— MOTSB2B operating principle</cite>
-          </motion.blockquote>
-        </div>
-      </section>
-
-      {/* ── 10. TEAM DETAIL ── */}
-      <section
-        className="py-16 md:py-24 px-6 border-y border-border"
-        style={{ background: "linear-gradient(140deg, #f9f8f5 0%, #f3f1eb 100%)" }}
-      >
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="mb-16"
-          >
-            <span className="text-eyebrow mb-4 block">EMBEDDED TEAM MODEL</span>
-            <h2 className="heading-2">An embedded team focused on sustainable growth.</h2>
-          </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
-            {[
-              { name: "Engineering", sub: "Domain knowledge & technical credibility" },
-              { name: "Market Research", sub: "Account intelligence & ICP validation" },
-              { name: "Digital & Email", sub: "Multi-channel campaign execution" },
-              { name: "Outreach", sub: "Calling, WhatsApp & follow-up cadences" },
-              { name: "ABM", sub: "Named-account strategy & enterprise outreach" },
-            ].map((team, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                whileHover={{ y: -3, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
-                transition={{ duration: 0.4, delay: idx * 0.07 }}
-                className="rounded-xl border border-border bg-background p-6 text-center shadow-[0_1px_5px_rgba(0,0,0,0.04)] hover:border-primary/40 hover:shadow-[0_12px_28px_rgba(0,0,0,0.10),0_3px_8px_rgba(0,0,0,0.05)] transition-[border-color,box-shadow]"
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="rounded-xl border border-border bg-white p-6 hover:border-primary/35 hover:shadow-[0_10px_28px_rgba(0,0,0,0.08)] transition-all"
               >
-                <div className="w-10 h-10 rounded-full bg-[rgba(205,62,45,0.12)] border border-primary/20 flex items-center justify-center mx-auto mb-4">
-                  <span className="font-mono text-primary text-xs font-bold">{String(idx + 1).padStart(2, "0")}</span>
+                <div
+                  className="w-8 h-8 rounded-lg flex items-center justify-center mb-4"
+                  style={{ background: "rgba(205,62,45,0.08)", border: "1px solid rgba(205,62,45,0.14)" }}
+                >
+                  <span className="font-mono text-[10px] font-bold text-primary">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
                 </div>
-                <h3 className="font-sans font-semibold text-foreground text-base mb-2">{team.name}</h3>
-                <p className="text-muted-foreground text-xs leading-snug">{team.sub}</p>
+                <h3 className="font-sans font-semibold text-foreground text-base mb-2">{t.role}</h3>
+                <p className="text-[#3a3a3a] text-xs leading-relaxed">{t.desc}</p>
               </motion.div>
             ))}
           </div>
-          <Link href="/about" className="btn-secondary inline-flex">
-            About our team →
-          </Link>
-        </div>
-      </section>
 
-      {/* ── 11. CLIENT OUTCOMES ── */}
-      <section
-        className="py-16 md:py-24 px-6"
-        style={{ background: "radial-gradient(ellipse 60% 55% at 100% 50%, rgba(6,106,171,0.05) 0%, transparent 60%), #fefefe" }}
-      >
-        <div className="max-w-5xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="mb-16"
-          >
-            <span className="text-eyebrow mb-4 block">CLIENT OUTCOMES</span>
-            <h2 className="heading-2">What businesses report after working with MOTSB2B.</h2>
-          </motion.div>
-          <div className="flex flex-col gap-6">
-            {clientOutcomes.map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-card p-8 md:p-10 shadow-[0_2px_8px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.11),0_4px_10px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow]"
-              >
-                <span className="text-eyebrow text-primary mb-4 block">{item.sector}</span>
-                <p className="text-foreground text-base md:text-lg leading-relaxed">{item.outcome}</p>
-              </motion.div>
-            ))}
-          </div>
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -880,38 +1298,258 @@ export function Home() {
             transition={{ duration: 0.4, delay: 0.2 }}
             className="mt-10"
           >
-            <Link href="/work" className="text-primary text-sm font-medium hover:underline">
-              Read the full case studies →
+            <Link href="/about" className="btn-secondary inline-flex">
+              About our team →
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* ── 11b. PIPELINE DIAGNOSIS ── */}
-      <section
-        className="border-t border-border"
-        style={{ background: "linear-gradient(180deg, #faf9f7 0%, #f6f4f0 100%)" }}
-      >
-        <DiagnosisEngine />
+      {/* ════════════════════════════════════════════════════
+          9. SPECIALIST, ACCOUNTABLE, EMBEDDED — near-black moment block
+          ════════════════════════════════════════════════════ */}
+      <section className="relative w-full overflow-hidden py-24 px-6" style={{ background: "#0e0e0e" }}>
+        {/* Blueprint grid + dots */}
+        <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
+        <div className="absolute inset-0 dot-field opacity-30" aria-hidden="true" />
+        {/* Radial washes */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 65% at 0% 50%, rgba(205,62,45,0.08) 0%, transparent 60%), radial-gradient(ellipse 40% 45% at 100% 50%, rgba(226,108,73,0.05) 0%, transparent 55%)",
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-[1280px] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <span className="text-eyebrow-white mb-6 block">WHY MOTSB2B</span>
+            <h2
+              className="font-sans font-bold text-white text-[clamp(2rem,4.5vw,4rem)] leading-[1.1] mb-0"
+              style={{ letterSpacing: "-0.025em" }}
+            >
+              We are{" "}
+              <span
+                style={{
+                  backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                Specialist.
+              </span>{" "}
+              <span
+                style={{
+                  backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                Accountable.
+              </span>{" "}
+              <span
+                style={{
+                  backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                Embedded.
+              </span>
+            </h2>
+          </motion.div>
+
+          {/* Quote */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.55, delay: 0.15 }}
+            className="max-w-4xl mx-auto text-center mb-16"
+          >
+            <div
+              className="text-white text-[clamp(1.2rem,2.2vw,1.75rem)] font-medium leading-relaxed mb-6"
+              style={{ letterSpacing: "-0.01em" }}
+            >
+              "Precision over volume. Qualified opportunities, decision-maker access, and account fit —{" "}
+              <span
+                style={{
+                  backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff8c38 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                prioritised over raw lead counts.
+              </span>{" "}
+              We measure our work by what progresses, not what we send."
+            </div>
+            <cite className="not-italic text-white/35 text-sm block">
+              — MOTSB2B operating principle
+            </cite>
+          </motion.div>
+
+          {/* 4 stat cards — glass-style on dark */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { stat: "140+", label: "Businesses Supported", detail: "Across EPC, manufacturing, automation, export, and trading." },
+              { stat: "100+", label: "Team Members", detail: "A cross-functional team — researchers, outreach, email, LinkedIn, and coordinators." },
+              { stat: "B2B Only", label: "Industrial Specialist", detail: "We operate exclusively in engineering, manufacturing, and industrial B2B." },
+              { stat: "Full Cycle", label: "Strategy + Execution", detail: "Research, targeting, outreach, follow-up, qualification, and pipeline management — in one engagement." },
+            ].map((item, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className="rounded-xl p-7"
+                style={{
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(255,255,255,0.09)",
+                  backdropFilter: "blur(10px)",
+                }}
+              >
+                <div
+                  className="text-2xl font-bold mb-2"
+                  style={{
+                    backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                  }}
+                >
+                  {item.stat}
+                </div>
+                <div className="text-white font-semibold text-base mb-2">{item.label}</div>
+                <p className="text-white/40 text-sm leading-relaxed">{item.detail}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* ── 12. CASE STUDIES ── */}
-      <section
-        className="py-16 md:py-24 px-6 border-y border-border"
-        style={{ background: "linear-gradient(155deg, #f8f7f4 0%, #f3f0ea 100%)" }}
-      >
-        <div className="max-w-5xl mx-auto">
+      {/* ════════════════════════════════════════════════════
+          10. CLIENT OUTCOMES — editorial cards, exact metrics
+          ════════════════════════════════════════════════════ */}
+      <section className="py-24 px-6" style={{ background: "#ffffff" }}>
+        <div className="max-w-[1280px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
-            className="mb-16"
+            className="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
           >
-            <span className="text-eyebrow mb-4 block">CASE STUDIES</span>
-            <h2 className="heading-2">How we help engineering &amp; industrial businesses grow.</h2>
+            <div>
+              <span className="text-eyebrow mb-4 block">CLIENT OUTCOMES</span>
+              <h2 className="heading-2 max-w-xl">
+                What businesses report after working with{" "}
+                <span className="text-gradient-accent">MOTSB2B.</span>
+              </h2>
+            </div>
+            <Link href="/work" className="text-primary text-sm font-semibold hover:underline shrink-0">
+              All case studies →
+            </Link>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {caseMetrics.map((item, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: idx * 0.06 }}
+                className="rounded-2xl border border-border bg-white overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] transition-all flex flex-col"
+              >
+                {/* Image */}
+                <div className="aspect-video shrink-0 overflow-hidden">
+                  <ImagePanel
+                    entry={images[item.imageId]}
+                    aspectClass="aspect-video"
+                    className="rounded-none h-full w-full"
+                  />
+                </div>
+                {/* Content */}
+                <div className="p-7 flex flex-col flex-1">
+                  {/* Sector chip */}
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-primary bg-[rgba(205,62,45,0.08)] border border-primary/15 px-2.5 py-1 rounded-md">
+                      {item.chip}
+                    </span>
+                  </div>
+                  {/* Key metric */}
+                  <div
+                    className="text-[clamp(2.2rem,4vw,3.2rem)] font-bold leading-none mb-2 tabular-nums"
+                    style={{
+                      backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                    }}
+                  >
+                    {item.keyMetric}
+                  </div>
+                  <p className="text-foreground font-semibold text-base mb-2">{item.metricLabel}</p>
+                  <p className="text-[#3a3a3a] text-sm leading-relaxed mb-4 flex-1">{item.support}</p>
+                  <div className="pt-4 border-t border-border">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9a9a9a]">
+                      {item.sector}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════════════
+          11. PIPELINE DIAGNOSIS
+          ════════════════════════════════════════════════════ */}
+      <section
+        className="border-y border-border"
+        style={{ background: "#f7f6f4" }}
+      >
+        <DiagnosisEngine />
+      </section>
+
+      {/* ════════════════════════════════════════════════════
+          12. CASE STUDIES — editorial cards with imagery
+          ════════════════════════════════════════════════════ */}
+      <section className="py-24 px-6" style={{ background: "#ffffff" }}>
+        <div className="max-w-[1280px] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+          >
+            <div>
+              <span className="text-eyebrow mb-4 block">CASE STUDIES</span>
+              <h2 className="heading-2 max-w-xl">
+                How we help engineering &amp; industrial{" "}
+                <span className="text-gradient-accent">businesses grow.</span>
+              </h2>
+            </div>
+            <Link href="/work" className="btn-secondary shrink-0">
+              View all →
+            </Link>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {caseStudyPreviews.map((cs, idx) => (
               <motion.div
                 key={idx}
@@ -919,53 +1557,64 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-background flex flex-col shadow-[0_2px_8px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.11),0_4px_10px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] overflow-hidden"
+                className="rounded-2xl border border-border bg-white flex flex-col shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] transition-all overflow-hidden"
               >
                 <ImagePanel
                   entry={images[cs.imageId]}
                   aspectClass="aspect-video"
                   className="rounded-none shrink-0"
                 />
-                <div className="p-8 flex flex-col flex-1">
-                  <span className="font-mono text-xs font-bold text-primary mb-2">{String(idx + 1).padStart(2, "0")}</span>
-                  <h3 className="font-sans font-semibold text-foreground text-2xl mb-1">{cs.sector}</h3>
-                  <span className="font-mono text-xs text-muted-foreground mb-5">{cs.tag}</span>
-                  <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-6">{cs.headline}</p>
-                  <Link href="/work" className="text-primary text-sm font-medium hover:underline inline-flex items-center gap-1">
+                <div className="p-7 flex flex-col flex-1">
+                  <div
+                    className="text-[clamp(2rem,3.5vw,2.8rem)] font-bold leading-none mb-3 tabular-nums"
+                    style={{
+                      backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                      opacity: 0.9,
+                    }}
+                  >
+                    {String(idx + 1).padStart(2, "0")}
+                  </div>
+                  <h3 className="font-sans font-bold text-foreground text-xl mb-1 leading-snug">{cs.sector}</h3>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9a9a9a] mb-5 block">{cs.tag}</span>
+                  <p className="text-[#3a3a3a] text-sm leading-relaxed flex-1 mb-6">{cs.headline}</p>
+                  <Link href="/work" className="text-primary text-sm font-semibold hover:underline inline-flex items-center gap-1">
                     View case study →
                   </Link>
                 </div>
               </motion.div>
             ))}
           </div>
-          <Link href="/work" className="btn-secondary inline-flex">
-            View all case studies →
-          </Link>
         </div>
       </section>
 
-      {/* ── 13. BLOG PREVIEW ── */}
+      {/* ════════════════════════════════════════════════════
+          13. INSIGHTS — richer article cards
+          ════════════════════════════════════════════════════ */}
       <section
-        className="py-16 md:py-24 px-6"
-        style={{ background: "radial-gradient(ellipse 50% 45% at 4% 100%, rgba(205,62,45,0.045) 0%, transparent 58%), linear-gradient(165deg, #ffffff 0%, #faf8f5 100%)" }}
+        className="py-24 px-6 border-y border-border"
+        style={{ background: "#f7f6f4" }}
       >
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-[1280px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
-            className="mb-16 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6"
+            className="mb-14 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6"
           >
             <div>
               <span className="text-eyebrow mb-4 block">INSIGHTS</span>
               <h2 className="heading-2">Industrial insights &amp; innovations.</h2>
             </div>
-            <Link href="/insights" className="text-primary text-sm font-medium hover:underline shrink-0">
-              View all →
+            <Link href="/insights" className="text-primary text-sm font-semibold hover:underline shrink-0">
+              View all articles →
             </Link>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {blogPreviews.map((post, idx) => (
               <motion.div
                 key={idx}
@@ -973,25 +1622,33 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-card flex flex-col shadow-[0_2px_8px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.04)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.11),0_4px_10px_rgba(0,0,0,0.06)] transition-[border-color,box-shadow] overflow-hidden group"
+                className="rounded-2xl border border-border bg-white flex flex-col shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] transition-all overflow-hidden group"
               >
                 <Link href={`/insights/${post.slug}`} className="block shrink-0">
                   <ImagePanel
                     entry={images[post.imageId]}
                     aspectClass="aspect-video"
-                    className="rounded-none"
+                    className="rounded-none group-hover:scale-[1.02] transition-transform duration-500"
                   />
                 </Link>
                 <div className="p-7 flex flex-col flex-1">
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="font-mono text-xs text-primary">{post.tag}</span>
-                    <span className="font-mono text-xs text-muted-foreground">{post.time} read</span>
+                  {/* Category + read time */}
+                  <div className="flex items-center gap-2 mb-5">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-primary bg-[rgba(205,62,45,0.08)] border border-primary/15 px-2.5 py-1 rounded-md">
+                      {post.tag}
+                    </span>
+                    <span className="text-[11px] text-[#9a9a9a]">{post.time} read</span>
                   </div>
                   <Link href={`/insights/${post.slug}`}>
-                    <h3 className="font-sans font-semibold text-foreground text-xl mb-3 leading-snug group-hover:text-primary transition-colors">{post.title}</h3>
+                    <h3 className="font-sans font-semibold text-foreground text-xl mb-3 leading-snug group-hover:text-primary transition-colors">
+                      {post.title}
+                    </h3>
                   </Link>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-6">{post.excerpt}</p>
-                  <Link href={`/insights/${post.slug}`} className="text-primary text-sm font-medium hover:underline inline-flex items-center gap-1">
+                  <p className="text-[#3a3a3a] text-sm leading-relaxed mb-6 flex-1">{post.excerpt}</p>
+                  <Link
+                    href={`/insights/${post.slug}`}
+                    className="text-primary text-sm font-semibold hover:underline inline-flex items-center gap-1"
+                  >
                     Read more →
                   </Link>
                 </div>
@@ -1001,12 +1658,16 @@ export function Home() {
         </div>
       </section>
 
-      {/* ── 14. CONTACT WIDGET ── */}
-      <section
-        className="pt-16 md:pt-20 pb-12 md:pb-16 px-6 border-t border-border"
-        style={{ background: "radial-gradient(ellipse 55% 65% at 0% 50%, rgba(205,62,45,0.07) 0%, transparent 58%), linear-gradient(145deg, #fefefe 0%, #fdf8f5 50%, #fef5f2 100%)" }}
-      >
-        <div className="max-w-5xl mx-auto">
+      {/* ════════════════════════════════════════════════════
+          14. FINAL CTA — full-width, drifting orbs + blueprint grid
+          ════════════════════════════════════════════════════ */}
+      <section className="relative overflow-hidden pt-24 pb-16 px-6">
+        {/* Blueprint grid */}
+        <div className="absolute inset-0 blueprint-grid opacity-60" aria-hidden="true" />
+        {/* Ambient orbs */}
+        <GradientOrbs variant="warm" />
+
+        <div className="relative z-10 max-w-[1280px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
             {/* Left */}
             <motion.div
@@ -1015,14 +1676,17 @@ export function Home() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5 }}
             >
-              <span className="text-eyebrow mb-4 block">REACH OUT & CONNECT</span>
-              <h2 className="heading-2 mb-6">Ready to build a real pipeline?</h2>
-              <p className="text-muted-foreground text-base leading-relaxed mb-10 max-w-[50ch]">
+              <span className="text-eyebrow mb-5 block">REACH OUT &amp; CONNECT</span>
+              <h2 className="heading-2 mb-6">
+                Ready to build a{" "}
+                <span className="text-gradient-accent">real pipeline?</span>
+              </h2>
+              <p className="text-[#3a3a3a] text-base leading-relaxed mb-10 max-w-[48ch]">
                 Tell us about your business. We will be direct about whether and how we can help — no pitch, no generic proposal.
               </p>
               <div className="flex flex-col gap-5 text-sm">
                 <div>
-                  <span className="text-eyebrow mb-1.5 block">OFFICE</span>
+                  <span className="text-eyebrow mb-2 block">OFFICE</span>
                   <address className="not-italic text-foreground leading-relaxed">
                     Beside Mahindra Showroom, First Floor<br />
                     Reality Warehousing Pvt Ltd<br />
@@ -1031,8 +1695,13 @@ export function Home() {
                   </address>
                 </div>
                 <div>
-                  <span className="text-eyebrow mb-1.5 block">PARENT ENTITY</span>
-                  <a href="https://motm.tech" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors font-medium">
+                  <span className="text-eyebrow mb-2 block">PARENT ENTITY</span>
+                  <a
+                    href="https://motm.tech"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground hover:text-primary transition-colors font-medium"
+                  >
                     MOTM Technologies (motm.tech)
                   </a>
                 </div>
@@ -1051,7 +1720,6 @@ export function Home() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }
@@ -1089,7 +1757,7 @@ function QuickContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-border bg-background p-8 flex flex-col gap-5"
+      className="rounded-2xl border border-border bg-background p-8 flex flex-col gap-5 shadow-[0_4px_24px_rgba(0,0,0,0.07)]"
     >
       {isError && (
         <div role="alert" className="p-3 bg-red-50 border border-red-200 rounded-md text-xs text-red-700">

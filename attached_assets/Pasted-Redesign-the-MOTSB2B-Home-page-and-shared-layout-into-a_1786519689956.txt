@@ -1,0 +1,47 @@
+Redesign the MOTSB2B Home page and shared layout into a PREMIUM, high-impact site that outperforms competitors on first impression. Keep ALL existing copy, the 10 services, 5 real case studies and their EXACT numbers, contact facts, and NO pricing figures anywhere. Do not invent stats. Work in one pass, make all decisions yourself, make these changes directly and completely without asking questions.
+
+## ABSOLUTE CONSTRAINT — DO NOT TOUCH THE HERO
+KEEP the existing hero exactly as-is: the rotating word that lands on "MOTSB2B" in the vibrant red-orange gradient, and the main heading "Built for industrial businesses that need more than leads." Do NOT rewrite, restructure, or restyle the hero text/heading. You may ONLY add ambient background motion behind it and (desktop) a right-side visual panel — nothing that alters the existing hero copy or layout.
+
+## CORE PROBLEM TO FIX
+Every section is currently the SAME rounded white card — thin border, tiny grey label, bold title, small grey paragraph — repeated ~8 times. It looks basic and templated. Kill the monotony: give each section its own distinct layout, rhythm, and visual device. No two consecutive sections may share the same card pattern.
+
+## DESIGN SYSTEM — "Premium Industrial" 3-tone
+Use a deliberate white → black → red rhythm. This is the key to the premium feel.
+- WHITE/OFF-WHITE (#ffffff and #f7f6f4, alternating) — most sections. Layer subtle depth, never flat.
+- NEAR-BLACK (#0e0e0e) — TWO full-width "moment" blocks with white text + red-orange gradient accents: (1) the "Specialist, accountable, embedded" operating-principle quote, and (2) the big stat band. These black blocks create the white→black→white rhythm that reads expensive. Black is used ONLY as bold full-bleed section blocks — NEVER as card borders, small boxes, or scattered decoration.
+- RED-ORANGE GRADIENT linear-gradient(135deg,#cd3e2d 30%,#e26c49 70%) — the one loud accent: gradient words in headings, number highlights, accent rules, hover borders, one gradient CTA moment. Secondary blue #066aab for tiny telemetry micro-accents only.
+- Blueprint grid lines at ~3% opacity + faint brand-tinted radial washes for depth. Soft premium shadows (large blur, low opacity), not flat 1px borders everywhere.
+- Typography: Space Grotesk display, Inter body. Fix the flat scale — add a real mid-tier. Eyebrows uppercase letter-spaced #9a9a9a. Body #3a3a3a at 16–18px (NOT tiny/thin). Titles near-black #1a1a1a. Large gradient phrase treatments in section headers.
+- Fix dead whitespace: NO narrow column floating in a huge empty left gutter. Center or go full-width, max-w-[1280px], balanced py-24+.
+
+## AMBIENT MOTION — layered across the page (subtle, premium, never busy)
+- Slow-drifting soft red-orange gradient orbs behind the hero AND the final CTA (blurred, low opacity, gentle continuous drift).
+- Inside BOTH near-black blocks: a very slow-moving faint blueprint grid drift + faint particle/dot field.
+- Dual infinite marquees scrolling opposite directions (client/industry names).
+- Animated telemetry/pipeline numbers ticking in the hero panel.
+- Thin red-gradient scroll-progress bar fixed at the very top.
+- Keep it tasteful: ambient background motion + marquees + count-ups only. NO flying icons across the screen (that reads template). Respect prefers-reduced-motion (disable ambient/parallax, keep fades).
+
+## SHARED LAYOUT
+- Keep the floating pill navbar + mega-dropdowns; refine: crisper frosted blur, gradient CTA.
+- Footer stays dark and rich.
+- Lead form keeps posting to the existing endpoint — do NOT touch its logic.
+
+## HOME SECTIONS — each a DISTINCT layout
+1. HERO — UNCHANGED text/heading (see constraint). ADD: drifting gradient orbs behind it, and a desktop right-side light-glass "pipeline telemetry" panel in SVG/CSS — a stylized B2B funnel (Leads → Qualified → Meetings → Pipeline) with small count-up numbers and a pulsing red-orange dot on the active stage, gentle parallax on mouse move. Collapses below text on mobile.
+2. TRUST / STAT BAND — near-black moment block. "140+ / 100+ / B2B Only / Full Cycle" as LARGE tabular mono-style numbers with red-orange gradient, count-up on scroll, drifting grid behind — NOT four small identical boxes. Add a grayscale marquee of industries served.
+3. WHO THIS IS FOR — editorial asymmetric layout: one large lead card + supporting items of varied sizes, an icon per persona. Break the grid.
+4. THE PROBLEM (5 pain points) — interactive accordion/stacked-reveal with red-accent left rules + hover, NOT plain line-boxes.
+5. WHAT WE DO — keep tabbed service preview; add premium depth, larger imagery, gradient active-tab indicator.
+6. ABM / "Reaching the customers that actually matter" — alternating image-left/image-right editorial layout, big imagery, whitespace.
+7. PROCESS (4 steps) — connected numbered TIMELINE with a gradient connector line that draws on scroll, nodes glowing sequentially — NOT four identical boxes.
+8. THE TEAM — mixed-size feature layout with one standout block, not a uniform grid.
+9. "Specialist, accountable, embedded" + operating-principle quote — near-black moment block, white text on black with red-orange gradient phrases and the quote large, drifting grid + particles behind.
+10. CLIENT OUTCOMES / case studies — editorial cards with real imagery, big real metrics pulled forward (127 EPC conversations; 150+ leads / $2.5M+ pipeline; 300+ researched / 120+ qualified; 70+ customers / ~30% growth), industry chips. Numbers EXACT.
+11. DIAGNOSE quiz — keep, refine styling to match.
+12. INSIGHTS — richer article cards with imagery, category pill + read time.
+13. FINAL CTA — full-width over drifting red-orange gradient orbs + faint blueprint grid.
+
+## QUALITY BAR
+Zero console errors. Fully responsive (375/768/1280). Text-visibility audit — no invisible/low-contrast text (especially white-on-white in light sections and dark-on-dark in the black blocks). No large empty section gaps. Hero unchanged and fits cleanly. Lead form still works. Then STOP.
