@@ -33,6 +33,7 @@ import { Work } from '@/pages/Work';
 import { Insights } from '@/pages/Insights';
 import { InsightsPostPage } from '@/pages/InsightsPostPage';
 import { Contact } from '@/pages/Contact';
+import PipelineGenerationForEngineeringFirmsPage from '@/pages/PipelineGenerationForEngineeringFirmsPage';
 
 const queryClient = new QueryClient();
 
@@ -107,6 +108,7 @@ function Router() {
             <Route path="/privacy">
               <PageTransition locationKey="privacy"><PrivacyPage /></PageTransition>
             </Route>
+            <Route path="/pipeline-generation-for-engineering-firms" component={PipelineGenerationForEngineeringFirmsPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

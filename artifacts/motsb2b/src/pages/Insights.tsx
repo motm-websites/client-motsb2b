@@ -13,6 +13,16 @@ import { SEO } from "@/components/SEO";
 
 export const posts = [
   {
+    slug: "pipeline-generation-for-engineering-firms",
+    title: "pipeline generation for engineering firms",
+    excerpt: "Struggling to build consistent B2B pipeline for your engineering business? MOTSB2B combines strategy, execution, and accountability to generate qualified pipeline for Indian engineering firms.…",
+    date: "2026-08-12",
+    category: "Landing",
+    readTime: "15 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "why-referral-only-pipelines-are-a-silent-liability",
     title: "Why Referral-Only Pipelines Are a Silent Liability",
     excerpt:
