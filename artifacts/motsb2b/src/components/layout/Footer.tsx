@@ -1,19 +1,44 @@
-import { useState } from "react";
 import { Link } from "wouter";
-import { Mail, Phone, MapPin, Linkedin } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Facebook, Instagram, Twitter } from "lucide-react";
 
-const NAV_LINKS = [
-  { href: "/about",      label: "About" },
-  { href: "/services",   label: "Services" },
-  { href: "/industries", label: "Industries" },
-  { href: "/work",       label: "Work" },
-  { href: "/insights",   label: "Insights" },
-  { href: "/contact",    label: "Contact" },
+// ── Data ──────────────────────────────────────────────────────────────────────
+
+const SERVICES_LINKS = [
+  { href: "/services/b2b-lead-generation",            label: "B2B Lead Generation" },
+  { href: "/services/b2b-appointment-setting",         label: "B2B Appointment Setting" },
+  { href: "/services/account-based-marketing",         label: "Account-Based Marketing" },
+  { href: "/services/sales-outsourcing",               label: "Sales Outsourcing" },
+  { href: "/services/market-research-account-mapping", label: "Market Research" },
+  { href: "/services/digital-visibility-authority",    label: "Digital Visibility" },
 ];
+
+const COMPANY_LINKS = [
+  { href: "/industries",          label: "Industries" },
+  { href: "/resources/case-studies", label: "Case Studies" },
+  { href: "/resources/model-comparison", label: "Model Comparison" },
+  { href: "/resources/insights",   label: "Insights" },
+  { href: "/about/our-team",       label: "Our Team" },
+  { href: "/about/careers",        label: "Careers" },
+  { href: "/contact",              label: "Contact" },
+];
+
+const LEGAL_LINKS = [
+  { href: "/terms",   label: "Terms of Use" },
+  { href: "/privacy", label: "Privacy Policy" },
+];
+
+const SOCIAL = [
+  { href: "https://www.linkedin.com/company/motm-technologies", label: "LinkedIn",  icon: Linkedin },
+  { href: "https://www.instagram.com/motsb2b",                  label: "Instagram", icon: Instagram },
+  { href: "https://www.facebook.com/motsb2b",                   label: "Facebook",  icon: Facebook },
+  { href: "https://x.com/motsb2b",                               label: "X",         icon: Twitter },
+];
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
 
 function ColLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 mb-6">
+    <div className="flex items-center gap-2 mb-5">
       <span
         className="w-1.5 h-1.5 rounded-full shrink-0"
         style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
@@ -26,15 +51,32 @@ function ColLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const isExternal = href.startsWith("http");
+  if (isExternal) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"
+      >
+        <span className="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true" />
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit">
+      <span className="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true" />
+      {children}
+    </Link>
+  );
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.trim()) setSubscribed(true);
-  };
-
   return (
     <footer className="w-full relative overflow-hidden" style={{ background: "#0d0d0d" }}>
 
@@ -58,7 +100,7 @@ export function Footer() {
       <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-10">
 
         {/* ── Main grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr_1.2fr] gap-10 lg:gap-8 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] gap-10 lg:gap-8 mb-14">
 
           {/* ── Brand column ── */}
           <div className="flex flex-col gap-6">
@@ -77,12 +119,12 @@ export function Footer() {
 
             {/* Tagline */}
             <p className="text-sm text-white/55 leading-relaxed max-w-[260px]">
-              B2B Growth &amp; Sales Execution for Indian engineering, manufacturing, and industrial businesses.
+              B2B Lead Generation, Appointment Setting &amp; Sales Execution for Indian engineering and industrial businesses.
             </p>
 
             {/* Office address */}
-            <div className="border-t border-white/8 pt-5 flex flex-col gap-3">
-              <div className="flex items-start gap-2.5">
+            <div className="border-t border-white/8 pt-5">
+              <div className="flex items-start gap-2.5 mb-4">
                 <MapPin className="w-3.5 h-3.5 text-white/30 shrink-0 mt-0.5" aria-hidden="true" />
                 <address className="not-italic text-xs text-white/40 leading-relaxed">
                   Beside Mahindra Showroom, First Floor<br />
@@ -91,50 +133,64 @@ export function Footer() {
                   Wagholi, Pune – 412207
                 </address>
               </div>
+
+              {/* Google Maps embed */}
+              <div className="rounded-lg overflow-hidden border border-white/8 mt-3">
+                <iframe
+                  title="MOTSB2B Office Location"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.6143857396!2d73.9854!3d18.5596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c3c!2sWagholi%2C%20Pune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000"
+                  width="100%"
+                  height="140"
+                  style={{ border: 0, filter: "invert(90%) hue-rotate(180deg) brightness(0.85)" }}
+                  allowFullScreen={false}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
             </div>
 
-            {/* Parent entity + social */}
-            <div className="flex items-center justify-between">
-              <p className="text-[11px] text-white/28">
-                A brand under{" "}
-                <a
-                  href="https://motm.tech"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/45 hover:text-white/75 transition-colors underline-offset-2 hover:underline"
-                >
-                  MOTM Technologies
-                </a>
-              </p>
-              <a
-                href="https://www.linkedin.com/company/motm-technologies"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="MOTSB2B on LinkedIn"
-                className="w-8 h-8 rounded-full border border-white/12 flex items-center justify-center text-white/40 hover:text-white hover:border-white/35 transition-colors shrink-0"
-              >
-                <Linkedin className="w-3.5 h-3.5" />
-              </a>
+            {/* Social icons */}
+            <div className="flex items-center gap-2">
+              {SOCIAL.map((s) => {
+                const Icon = s.icon;
+                return (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`MOTSB2B on ${s.label}`}
+                    className="w-8 h-8 rounded-full border border-white/12 flex items-center justify-center text-white/40 hover:text-white hover:border-white/35 transition-colors"
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
-          {/* ── Quick Links ── */}
+          {/* ── Services ── */}
           <div>
-            <ColLabel>Quick Links</ColLabel>
-            <nav aria-label="Footer navigation">
+            <ColLabel>Services</ColLabel>
+            <nav aria-label="Services navigation">
               <ul className="flex flex-col gap-2.5">
-                {NAV_LINKS.map((link) => (
+                {SERVICES_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"
-                    >
-                      <span
-                        className="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200"
-                        aria-hidden="true"
-                      />
-                      {link.label}
-                    </Link>
+                    <FooterLink href={link.href}>{link.label}</FooterLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          {/* ── Company ── */}
+          <div>
+            <ColLabel>Company</ColLabel>
+            <nav aria-label="Company navigation">
+              <ul className="flex flex-col gap-2.5">
+                {COMPANY_LINKS.map((link) => (
+                  <li key={link.href}>
+                    <FooterLink href={link.href}>{link.label}</FooterLink>
                   </li>
                 ))}
               </ul>
@@ -176,55 +232,34 @@ export function Footer() {
                   Start a conversation →
                 </Link>
               </div>
-            </div>
-          </div>
 
-          {/* ── Subscribe ── */}
-          <div>
-            <ColLabel>Stay Updated</ColLabel>
-            <p className="text-sm text-white/50 leading-relaxed mb-5">
-              B2B growth and sales insights for industrial businesses — delivered monthly.
-            </p>
-            {subscribed ? (
-              <div
-                className="flex items-center gap-2 text-sm font-medium px-4 py-3 rounded-md"
-                style={{ color: "#e26c49", background: "rgba(226,108,73,0.08)", border: "1px solid rgba(226,108,73,0.2)" }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e26c49] shrink-0" />
-                You're subscribed. Thank you.
+              {/* Parent entity */}
+              <div className="pt-2 border-t border-white/8">
+                <p className="text-[11px] text-white/28">
+                  A brand under{" "}
+                  <a
+                    href="https://motm.tech"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/45 hover:text-white/75 transition-colors underline-offset-2 hover:underline"
+                  >
+                    MOTM Technologies
+                  </a>
+                </p>
               </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex flex-col gap-2.5">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@company.com"
-                  className="w-full px-4 py-2.5 rounded-md text-sm text-white placeholder:text-white/25 focus:outline-none transition-[border-color]"
-                  style={{
-                    background: "rgba(255,255,255,0.05)",
-                    border: "1px solid rgba(255,255,255,0.10)",
-                  }}
-                  onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.28)")}
-                  onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.10)")}
-                />
-                <button
-                  type="submit"
-                  className="w-full px-4 py-2.5 rounded-md text-sm font-semibold text-white transition-[filter,transform] hover:brightness-110 active:scale-[0.98]"
-                  style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
-                >
-                  Subscribe
-                </button>
-              </form>
-            )}
+            </div>
           </div>
         </div>
 
         {/* ── Bottom bar ── */}
         <div className="border-t border-white/[0.07] pt-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[11px] text-white/25">
           <p>© {new Date().getFullYear()} MOTSB2B · MOTM Technologies Pvt Ltd. All rights reserved.</p>
-          <p className="font-mono tracking-wide">Wagholi, Pune — India</p>
+          <div className="flex items-center gap-4">
+            {LEGAL_LINKS.map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-white/55 transition-colors">{l.label}</Link>
+            ))}
+            <p className="font-mono tracking-wide">Wagholi, Pune — India</p>
+          </div>
         </div>
       </div>
     </footer>

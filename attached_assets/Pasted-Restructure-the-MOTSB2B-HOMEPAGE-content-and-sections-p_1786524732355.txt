@@ -1,0 +1,50 @@
+Restructure the MOTSB2B HOMEPAGE content and sections per the new architecture below. This is a content + section-structure change. KEEP ALL existing animations, effects, smooth scroll, reveals, parallax, the premium look, and the theme exactly as they are — only change section content/structure. Real case-study numbers stay exact, no pricing figures anywhere. Make these changes directly and completely without asking questions.
+
+## HERO (keep animation, change copy only)
+- KEEP the rotating-word animation landing on "MOTSB2B" and all hero motion/orbs exactly as-is.
+- CHANGE the hero heading/supporting copy to communicate this H1 message: "Build a Predictable Sales Pipeline with Targeted B2B Lead Generation and Sales Execution Across India." Keep it as the main headline treatment (you may keep the rotating word as the animated lead-in, with this as the H1 line). 
+- REMOVE the right-side "Pipeline Telemetry" panel entirely (we have no figures to display). Rebalance the hero so it looks intentional and full without it — do not leave an empty gap. Keep the drifting gradient orbs and ambient motion.
+
+## HEADER NAV (update)
+Logo (left) | Home, Services, Industries, Resources (dropdown: Case Studies, Model Comparison, Insights), About (dropdown: Our Team, Careers), Contact | "Get a B2B Pipeline" CTA (right). Keep the floating pill style + mega-dropdowns + all animation.
+
+## TRUST STRIP (below hero)
+Trust badge row: clients list + our experts + industries we've worked with. Keep the marquee/animation style already in place.
+
+## SECTION 2 — keep same as current (the existing "who this is for"/problem area stays).
+
+## SECTION 3 — SERVICES (horizontal strip)
+6 service cards, one per service, each just a 2–3 word label + one-line sub-header, each linking to its dedicated service page (routes below). NO long descriptions here. Services: B2B Lead Generation, B2B Appointment Setting, Account-Based Marketing, Sales Outsourcing, Market Research & Account Mapping, Digital Visibility & Authority Support. Keep card hover/reveal animation.
+
+## SECTION 4 — EXECUTION PROCESS (replaces the "Digital Authority" block)
+Remove any standalone "Digital Authority" messaging block from the homepage. Replace with a 4–6 step execution-process strip with the existing timeline animation: Understand → Identify ICP → Build Prospects → Outreach → Qualify → Report.
+
+## SECTION 5 — INDUSTRIES (logo/icon grid)
+Icon grid, each linking to its industry page, NO descriptive copy. Use ONLY these: Manufacturing & Industrial Machinery, Precision Manufacturing & Engineering, Pumps Valves & Compressors, Energy & Renewables, Electronics & Electricals, Industrial & Professional Services, B2B Technology & SaaS, Packaging Equipment, Engineering Products. Keep staggered reveal animation.
+
+## SECTION 6 — WHY MOTSB2B
+Keep the existing "Specialist / Accountable / Embedded" black block + operating-principle quote exactly as-is (animations intact).
+
+## SECTION 7 — CASE STUDIES
+Keep the case-studies preview cards (real numbers), internal-link to the Case Studies page. Keep animation.
+
+## SECTION 8 — LATEST INSIGHTS
+Reduce to just 2–3 insight cards, titled "Latest Insights", linking to the Blog/Insights page. Keep card animation (and make sure the earlier stray-line hover bug stays fixed).
+
+## SECTION 9 — CLIENT REVIEWS & TESTIMONIALS (new, must look complete/live)
+Build a fully-styled testimonial section that matches the premium look and existing card animations. Populate it with GENERIC placeholder testimonials — do NOT attribute them to real or real-sounding company names, and do NOT invent named people or fake companies. Use neutral generic attributions only (e.g. "B2B Manufacturing Client", "Industrial Exporter", "Engineering Company") with short realistic B2B feedback about pipeline/qualified meetings/process. It must look finished and live — no "coming soon", no empty slots, no visible draft tags. These are temporary generic placeholders to be replaced with real quotes later.
+
+## SECTION 10 — FAQs
+Keep the existing FAQ section/animation.
+
+## SECTION 11 — FINAL CTA
+Keep the existing final CTA (drifting orbs/animation intact).
+
+## FOOTER (update)
+Logo left | Services, Industries, Resources, About, Contact, Terms, Privacy | Email (hello@motm.tech), Phone, full Wagholi address + Google Map embed | Social icons (Facebook, Instagram, X/Twitter, LinkedIn). Keep dark rich footer style.
+
+## ROUTES (create as styled placeholder pages if not present, reusing existing components so later phases can fill them)
+/services + /services/b2b-lead-generation, /services/b2b-appointment-setting, /services/account-based-marketing, /services/sales-outsourcing, /services/market-research-account-mapping, /services/digital-visibility-authority ; /industries + one route per industry above (lowercase-hyphenated slugs) ; /resources/case-studies, /resources/model-comparison, /resources/insights ; /about/our-team, /about/careers ; /contact, /terms, /privacy.
+
+## QUALITY BAR
+Do NOT weaken or remove any existing animation/effect. No pricing figures. Real case-study numbers exact. Positioning must stay DISTINCT from motm.tech — this is domestic commercial (lead gen / ABM / appointment setting / sales outsourcing), NOT corporate MOTM storytelling. Responsive 375/768/1280, no clipped text, no stray hover lines. Zero console errors. Then STOP.

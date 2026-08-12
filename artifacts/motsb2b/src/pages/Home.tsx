@@ -1,15 +1,14 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView, useMotionValue, useTransform, useScroll } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import { Link } from "wouter";
-import { Building2, Network, User, Target as TargetIcon, Globe2 } from "lucide-react";
+import { Building2, Network, User, Target as TargetIcon, Globe2, Factory, Settings, Gauge, Zap, Cpu, Briefcase, Monitor, Package, Wrench } from "lucide-react";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { MaskedHeading } from "@/components/MaskedHeading";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { useLeadCapture } from "@/hooks/useLeadCapture";
 import { SEO } from "@/components/SEO";
-import { DiagnosisEngine } from "@/components/DiagnosisEngine";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -132,24 +131,86 @@ const abmSteps = [
 const howItWorks = [
   {
     n: "01",
-    title: "Understanding Your Business",
-    desc: "We map your product, your market, your competitive position, and your current sales motion. The plan starts with understanding what is actually happening — not with a generic template.",
+    title: "Understand",
+    desc: "We immerse in your product, market, competitive position, and current sales motion — before any outreach is planned or any list is built.",
   },
   {
     n: "02",
-    title: "Defining the Right Direction",
-    desc: "ICP definition, account universe build, channel strategy, and KPI framework. We align on what qualified pipeline looks like for your business before we start any outreach.",
+    title: "Identify ICP",
+    desc: "Define the precise Ideal Customer Profile — industry, company size, geography, decision-maker roles, and buying signals that identify the right accounts.",
   },
   {
     n: "03",
-    title: "Executing Across the Market",
-    desc: "Research, outreach, follow-up, qualification, and appointment setting — executed by a cross-functional team across all relevant channels. We run the pipeline development function.",
+    title: "Build Prospects",
+    desc: "Research and build a qualified account list with verified decision-maker contacts across your target market. Quality-checked, not bulk-exported.",
   },
   {
     n: "04",
-    title: "Continuous Improvement",
-    desc: "Weekly dashboards, pipeline reviews, and feedback loops. What is working gets doubled down. What is not gets changed. We are accountable to outcomes, not activity.",
+    title: "Outreach",
+    desc: "Execute structured multi-channel outreach via calling, email, LinkedIn, and WhatsApp — with consistent, disciplined cadences across every account.",
   },
+  {
+    n: "05",
+    title: "Qualify",
+    desc: "Screen every conversation against your ICP criteria — only sales-ready, genuinely interested prospects reach your team. No noise.",
+  },
+  {
+    n: "06",
+    title: "Report",
+    desc: "Weekly dashboards and pipeline reviews. Clear visibility into what is active, what is stalling, and what actions are next.",
+  },
+];
+
+const services = [
+  { n: "01", title: "B2B Lead Generation",                sub: "Find and qualify your ideal buyers at scale",              href: "/services/b2b-lead-generation" },
+  { n: "02", title: "B2B Appointment Setting",            sub: "Sales-ready meetings, consistently delivered",             href: "/services/b2b-appointment-setting" },
+  { n: "03", title: "Account-Based Marketing",            sub: "Named-account precision, multi-stakeholder reach",         href: "/services/account-based-marketing" },
+  { n: "04", title: "Sales Outsourcing",                  sub: "A full outbound engine, embedded as your team",            href: "/services/sales-outsourcing" },
+  { n: "05", title: "Market Research & Account Mapping",  sub: "Know your market before you enter it",                    href: "/services/market-research-account-mapping" },
+  { n: "06", title: "Digital Visibility & Authority",     sub: "Build presence where your buyers look",                   href: "/services/digital-visibility-authority" },
+];
+
+const industryItems = [
+  { label: "Manufacturing & Industrial Machinery",  slug: "manufacturing-industrial-machinery",  icon: Factory },
+  { label: "Precision Manufacturing & Engineering", slug: "precision-manufacturing-engineering", icon: Settings },
+  { label: "Pumps, Valves & Compressors",           slug: "pumps-valves-compressors",            icon: Gauge },
+  { label: "Energy & Renewables",                   slug: "energy-renewables",                   icon: Zap },
+  { label: "Electronics & Electricals",             slug: "electronics-electricals",             icon: Cpu },
+  { label: "Industrial & Professional Services",    slug: "industrial-professional-services",    icon: Briefcase },
+  { label: "B2B Technology & SaaS",                 slug: "b2b-technology-saas",                 icon: Monitor },
+  { label: "Packaging Equipment",                   slug: "packaging-equipment",                 icon: Package },
+  { label: "Engineering Products",                  slug: "engineering-products",                icon: Wrench },
+];
+
+const testimonials = [
+  {
+    quote: "We went from 100% referral dependency to a consistent pipeline — qualified meetings booked with decision-makers at companies we had never reached before. The follow-up discipline is what changed everything.",
+    attribution: "B2B Manufacturing Client",
+    category: "Industrial Manufacturer · Pune",
+  },
+  {
+    quote: "The approach is methodical. They didn't just send emails — they researched every account, mapped the right contacts, and made sure our message reached the right person at the right time.",
+    attribution: "Industrial Exporter",
+    category: "Export Business · Maharashtra",
+  },
+  {
+    quote: "In the first quarter, we had qualified conversations with three plant-level decision-makers we had been unable to reach for two years. Structured, disciplined, and effective.",
+    attribution: "Engineering Company",
+    category: "Engineering Products · Mumbai",
+  },
+  {
+    quote: "My time in sales dropped significantly once the team took over pipeline development. I now focus entirely on closing. That shift alone justified the entire engagement.",
+    attribution: "MSME Business Owner",
+    category: "Industrial Trading · Gujarat",
+  },
+];
+
+const faqs = [
+  { q: "What types of businesses do you work with?", a: "We work exclusively with B2B companies in engineering, manufacturing, and industrial sectors across India — from precision component manufacturers and EPC contractors to automation companies, industrial equipment suppliers, and B2B technology firms targeting industrial buyers." },
+  { q: "How is MOTSB2B different from a marketing agency?", a: "We are a sales execution partner, not a marketing agency. We build pipeline through research, targeted outreach, and disciplined follow-up — not campaigns or content. We are measured by qualified conversations and meetings delivered, not impressions or engagement metrics." },
+  { q: "How long does it take to see results?", a: "The first qualified meetings typically occur within 4–6 weeks of engagement start. A mature, compounding pipeline takes 3–6 months to build — industrial sales cycles are long, and our system is designed accordingly. We are transparent about this from day one." },
+  { q: "Do you work on a short-term or project basis?", a: "Our core engagements are structured quarterly or annually to allow the pipeline development cycle to complete properly. Short-term outreach rarely produces qualified industrial pipeline. We align our work to the realistic sales cycle of your industry." },
+  { q: "What is included in an engagement?", a: "Every engagement includes ICP and account universe definition, prospect research and list building, multi-channel outreach (calling, email, LinkedIn, WhatsApp), disciplined follow-up, lead qualification, appointment setting, CRM setup, and weekly reporting. We run the full pipeline development function." },
 ];
 
 const teamRoles = [
@@ -778,8 +839,6 @@ function ParallaxCardImage({ entry, aspectClass }: { entry: any; aspectClass: st
 
 export function Home() {
   const [wordIdx, setWordIdx] = useState(0);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
 
   useEffect(() => {
     const t = setTimeout(
@@ -788,15 +847,6 @@ export function Home() {
     );
     return () => clearTimeout(t);
   }, [wordIdx]);
-
-  const handleHeroMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLElement>) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      mouseX.set(e.clientX - rect.left - rect.width / 2);
-      mouseY.set(e.clientY - rect.top - rect.height / 2);
-    },
-    [mouseX, mouseY],
-  );
 
   return (
     <div className="flex flex-col w-full">
@@ -813,7 +863,6 @@ export function Home() {
           ════════════════════════════════════════════════════ */}
       <section
         className="relative w-full overflow-hidden -mt-20 min-h-screen flex flex-col"
-        onMouseMove={handleHeroMouseMove}
       >
         {/* Full-bleed background image */}
         <div
@@ -858,16 +907,12 @@ export function Home() {
 
         {/* Content */}
         <div className="relative z-10 flex-1 flex flex-col justify-center w-full px-6 pt-24 pb-16">
-          <div className="max-w-6xl mx-auto w-full flex flex-col lg:flex-row items-center lg:items-center gap-12 lg:gap-16">
-
-            {/* Left — hero copy (centered on mobile, left on desktop) */}
-            <div className="flex-1 w-full">
+          <div className="max-w-[900px] mx-auto w-full">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               >
-                {/* All hero content centered */}
                 <div className="text-center lg:text-left">
                   <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-6 block">
                     B2B GROWTH &amp; SALES EXECUTION
@@ -907,12 +952,12 @@ export function Home() {
                   </h1>
 
                   <p className="text-base md:text-lg text-white/72 leading-relaxed mb-9 max-w-[540px] mx-auto lg:mx-0">
-                    MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
+                    Build a predictable sales pipeline with targeted B2B lead generation, appointment setting, and sales execution — designed exclusively for engineering, manufacturing, and industrial B2B companies across India.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                     <MagneticWrapper>
                       <Link href="/contact" className="btn-primary">
-                        Get Your B2B Growth Plan
+                        Get a B2B Pipeline
                       </Link>
                     </MagneticWrapper>
                     <Link
@@ -924,13 +969,6 @@ export function Home() {
                   </div>
                 </div>
               </motion.div>
-            </div>
-
-            {/* Right — Desktop-only pipeline telemetry panel */}
-            <div className="hidden lg:flex shrink-0">
-              <PipelineTelemetry mouseX={mouseX} mouseY={mouseY} />
-            </div>
-
           </div>
         </div>
       </section>
@@ -1146,7 +1184,7 @@ export function Home() {
               </p>
               <MagneticWrapper>
                 <Link href="/contact" className="btn-primary">
-                  Get Your B2B Growth Plan
+                  Get a B2B Pipeline
                 </Link>
               </MagneticWrapper>
             </motion.div>
@@ -1164,7 +1202,7 @@ export function Home() {
       </section>
 
       {/* ════════════════════════════════════════════════════
-          5. WHAT WE DO — tabbed service preview
+          5. SERVICES — 6 service cards
           ════════════════════════════════════════════════════ */}
       <section className="py-24 px-6" style={{ background: "#ffffff" }}>
         <div className="max-w-[1280px] mx-auto">
@@ -1175,36 +1213,56 @@ export function Home() {
             transition={{ duration: 0.5 }}
             className="mb-14"
           >
-            <span className="text-eyebrow mb-4 block">WHAT WE DO</span>
-            <MaskedHeading className="heading-2">
-              A growth partner that{" "}
-              <span className="text-gradient-accent">understands and executes.</span>
+            <span className="text-eyebrow mb-4 block">OUR SERVICES</span>
+            <MaskedHeading className="heading-2 max-w-2xl">
+              Six ways we build B2B pipeline for{" "}
+              <span className="text-gradient-accent">industrial businesses.</span>
             </MaskedHeading>
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <FeatureTabs />
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="mt-8"
-          >
-            <Link href="/services" className="text-primary text-sm font-semibold hover:underline">
-              View all 10 services →
-            </Link>
-          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {services.map((s, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Link
+                  href={s.href}
+                  className="block h-full rounded-2xl border border-border bg-white p-8 card-premium flex flex-col gap-5 group"
+                >
+                  <div
+                    className="text-[clamp(2rem,3.5vw,2.8rem)] font-bold leading-none tabular-nums"
+                    style={{
+                      backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                      opacity: 0.18,
+                    }}
+                  >
+                    {s.n}
+                  </div>
+                  <div>
+                    <h3 className="font-sans font-bold text-foreground text-xl mb-2 leading-snug group-hover:text-primary transition-colors">
+                      {s.title}
+                    </h3>
+                    <p className="text-[#3a3a3a] text-sm leading-relaxed">{s.sub}</p>
+                  </div>
+                  <div className="mt-auto text-primary text-sm font-semibold link-underline">
+                    Explore →
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════════════
-          6. ABM — alternating image-left/right editorial
+          6. EXECUTION PROCESS — 6-step timeline
           ════════════════════════════════════════════════════ */}
       <section
         className="py-24 px-6 border-y border-border"
@@ -1218,39 +1276,8 @@ export function Home() {
             transition={{ duration: 0.5 }}
             className="mb-16"
           >
-            <span className="text-eyebrow mb-4 block">ACCOUNT-BASED MARKETING</span>
-            <MaskedHeading className="heading-2 max-w-2xl">
-              Reaching the customers{" "}
-              <span className="text-gradient-accent">that actually matter.</span>
-            </MaskedHeading>
-            <p className="mt-5 text-[#3a3a3a] text-base leading-relaxed max-w-[55ch]">
-              Volume outreach does not work for premium industrial products. ABM targets the right accounts with the right message at the right stakeholder — before your competitor does.
-            </p>
-          </motion.div>
-
-          {/* Alternating editorial rows */}
-          <div className="flex flex-col divide-y divide-border">
-            {abmSteps.map((step, idx) => (
-            <ABMParallaxRow key={idx} step={step} idx={idx} isEven={idx % 2 === 0} />
-          ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════
-          7. PROCESS — timeline with gradient connector
-          ════════════════════════════════════════════════════ */}
-      <section className="py-24 px-6" style={{ background: "#ffffff" }}>
-        <div className="max-w-[1280px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="mb-16"
-          >
-            <span className="text-eyebrow mb-4 block">THE PROCESS</span>
-            <MaskedHeading className="heading-2">How we work with you.</MaskedHeading>
+            <span className="text-eyebrow mb-4 block">HOW IT WORKS</span>
+            <MaskedHeading className="heading-2">Our execution process.</MaskedHeading>
           </motion.div>
           <ProcessTimeline />
           <motion.div
@@ -1260,136 +1287,72 @@ export function Home() {
             transition={{ duration: 0.4, delay: 0.3 }}
             className="mt-14 flex justify-center"
           >
-            <Link href="/contact" className="btn-secondary">
-              Start the conversation →
-            </Link>
+            <MagneticWrapper>
+              <Link href="/contact" className="btn-primary">Get a B2B Pipeline →</Link>
+            </MagneticWrapper>
           </motion.div>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════════════
-          8. THE TEAM — mixed-size feature layout
+          7. INDUSTRIES — icon grid, 9 sectors
           ════════════════════════════════════════════════════ */}
-      <section
-        className="py-24 px-6 border-y border-border"
-        style={{ background: "#f7f6f4" }}
-      >
+      <section className="py-24 px-6" style={{ background: "#ffffff" }}>
         <div className="max-w-[1280px] mx-auto">
-          {/* Top row — large feature + supporting */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 mb-5">
-            {/* Large dark feature card */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.55 }}
-              className="lg:col-span-3 rounded-2xl p-10 flex flex-col gap-8"
-              style={{ background: "#0e0e0e" }}
-            >
-              <div>
-                <span className="text-eyebrow-white mb-5 block">THE TEAM</span>
-                <h2 className="font-sans font-bold text-white text-3xl md:text-4xl leading-snug mb-5">
-                  A team that works like your internal growth engine.
-                </h2>
-                <p className="text-white/55 text-base leading-relaxed max-w-[52ch]">
-                  100+ team members embedded as a cross-functional growth function — not a single freelancer, not an agency account manager. Researchers, tele-sales, email marketers, LinkedIn specialists, and supervisors working as an extension of your team.
-                </p>
-              </div>
-              <div className="flex gap-10 pt-2 border-t border-white/10">
-                {[
-                  { v: "100+", l: "Team Members" },
-                  { v: "5", l: "Specialisations" },
-                  { v: "Full", l: "Cycle Coverage" },
-                ].map((s, i) => (
-                  <div key={i}>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+          >
+            <div>
+              <span className="text-eyebrow mb-4 block">INDUSTRIES WE SERVE</span>
+              <MaskedHeading className="heading-2 max-w-xl">
+                Nine sectors we know{" "}
+                <span className="text-gradient-accent">deeply.</span>
+              </MaskedHeading>
+            </div>
+            <Link href="/industries" className="text-primary text-sm font-semibold link-underline shrink-0">View all industries →</Link>
+          </motion.div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {industryItems.map((ind, idx) => {
+              const Icon = ind.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <Link
+                    href={`/industries/${ind.slug}`}
+                    className="block h-full rounded-2xl border border-border bg-white p-7 card-premium flex flex-col gap-4 group"
+                  >
                     <div
-                      className="text-2xl font-bold leading-none mb-1"
+                      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
                       style={{
-                        backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                        backgroundClip: "text",
+                        background: "linear-gradient(135deg, rgba(205,62,45,0.10), rgba(226,108,73,0.06))",
+                        border: "1px solid rgba(205,62,45,0.18)",
                       }}
                     >
-                      {s.v}
+                      <Icon className="w-5 h-5 text-[#cd3e2d]" />
                     </div>
-                    <div className="text-white/38 text-xs">{s.l}</div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Supporting pair */}
-            <div className="lg:col-span-2 flex flex-col gap-5">
-              {[
-                {
-                  label: "EMBEDDED MODEL",
-                  title: "We operate as part of your team, not outside it.",
-                  body: "Every engagement is account-managed with weekly check-ins, shared dashboards, and direct access to the execution team — not a report delivered monthly.",
-                },
-                {
-                  label: "ACCOUNTABILITY",
-                  title: "Measured by outcomes, not activity.",
-                  body: "Pipeline visibility, qualified opportunities, and decision-maker access are the metrics. Not emails sent or calls made.",
-                },
-              ].map((card, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}
-                  className="flex-1 rounded-2xl border border-border bg-white p-7 card-premium"
-                >
-                  <span className="text-eyebrow mb-3 block">{card.label}</span>
-                  <h3 className="font-sans font-semibold text-foreground text-lg mb-3 leading-snug">{card.title}</h3>
-                  <p className="text-[#3a3a3a] text-sm leading-relaxed">{card.body}</p>
+                    <h3 className="font-sans font-semibold text-foreground text-base leading-snug group-hover:text-primary transition-colors">
+                      {ind.label}
+                    </h3>
+                  </Link>
                 </motion.div>
-              ))}
-            </div>
+              );
+            })}
           </div>
-
-          {/* 5 role cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {teamRoles.map((t, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 16, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-xl border border-border bg-white p-6 card-premium"
-              >
-                <div
-                  className="w-8 h-8 rounded-lg flex items-center justify-center mb-4"
-                  style={{ background: "rgba(205,62,45,0.08)", border: "1px solid rgba(205,62,45,0.14)" }}
-                >
-                  <span className="font-mono text-[10px] font-bold text-primary">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="font-sans font-semibold text-foreground text-base mb-2">{t.role}</h3>
-                <p className="text-[#3a3a3a] text-xs leading-relaxed">{t.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="mt-10"
-          >
-            <Link href="/about" className="btn-secondary inline-flex">
-              About our team →
-            </Link>
-          </motion.div>
         </div>
       </section>
 
       {/* ════════════════════════════════════════════════════
-          9. SPECIALIST, ACCOUNTABLE, EMBEDDED — near-black moment block
+          8. SPECIALIST, ACCOUNTABLE, EMBEDDED — near-black moment block
           ════════════════════════════════════════════════════ */}
       <section className="relative w-full overflow-hidden py-24 px-6" style={{ background: "#0e0e0e" }}>
         {/* Blueprint grid + dots */}
@@ -1523,87 +1486,7 @@ export function Home() {
       </section>
 
       {/* ════════════════════════════════════════════════════
-          10. CLIENT OUTCOMES — editorial cards, exact metrics
-          ════════════════════════════════════════════════════ */}
-      <section className="py-24 px-6" style={{ background: "#ffffff" }}>
-        <div className="max-w-[1280px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.5 }}
-            className="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
-          >
-            <div>
-              <span className="text-eyebrow mb-4 block">CLIENT OUTCOMES</span>
-              <MaskedHeading className="heading-2 max-w-xl">
-                What businesses report after working with{" "}
-                <span className="text-gradient-accent">MOTSB2B.</span>
-              </MaskedHeading>
-            </div>
-            <Link href="/work" className="text-primary text-sm font-semibold hover:underline shrink-0">
-              All case studies →
-            </Link>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {caseMetrics.map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-2xl border border-border bg-white overflow-hidden card-premium flex flex-col group"
-              >
-                {/* Image */}
-                <ParallaxCardImage entry={images[item.imageId]} aspectClass="aspect-video" />
-                {/* Content */}
-                <div className="p-7 flex flex-col flex-1">
-                  {/* Sector chip */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-primary bg-[rgba(205,62,45,0.08)] border border-primary/15 px-2.5 py-1 rounded-md">
-                      {item.chip}
-                    </span>
-                  </div>
-                  {/* Key metric */}
-                  <div
-                    className="text-[clamp(2.2rem,4vw,3.2rem)] font-bold leading-none mb-2 tabular-nums"
-                    style={{
-                      backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      backgroundClip: "text",
-                    }}
-                  >
-                    {item.keyMetric}
-                  </div>
-                  <p className="text-foreground font-semibold text-base mb-2">{item.metricLabel}</p>
-                  <p className="text-[#3a3a3a] text-sm leading-relaxed mb-4 flex-1">{item.support}</p>
-                  <div className="pt-4 border-t border-border">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9a9a9a]">
-                      {item.sector}
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════
-          11. PIPELINE DIAGNOSIS
-          ════════════════════════════════════════════════════ */}
-      <section
-        className="border-y border-border"
-        style={{ background: "#f7f6f4" }}
-      >
-        <DiagnosisEngine />
-      </section>
-
-      {/* ════════════════════════════════════════════════════
-          12. CASE STUDIES — editorial cards with imagery
+          CASE STUDIES — editorial cards with imagery
           ════════════════════════════════════════════════════ */}
       <section className="py-24 px-6" style={{ background: "#ffffff" }}>
         <div className="max-w-[1280px] mx-auto">
@@ -1680,15 +1563,15 @@ export function Home() {
           >
             <div>
               <span className="text-eyebrow mb-4 block">INSIGHTS</span>
-              <MaskedHeading className="heading-2">Industrial insights &amp; innovations.</MaskedHeading>
+              <MaskedHeading className="heading-2">Latest insights.</MaskedHeading>
             </div>
             <Link href="/insights" className="text-primary text-sm font-semibold hover:underline shrink-0">
               View all articles →
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {blogPreviews.map((post, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {blogPreviews.slice(0, 2).map((post, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20, scale: 0.96 }}
@@ -1728,7 +1611,98 @@ export function Home() {
       </section>
 
       {/* ════════════════════════════════════════════════════
-          14. FINAL CTA — full-width, drifting orbs + blueprint grid
+          TESTIMONIALS
+          ════════════════════════════════════════════════════ */}
+      <section className="relative overflow-hidden py-24 px-6" style={{ background: "#0e0e0e" }}>
+        <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
+        <div className="absolute inset-0 dot-field opacity-20" aria-hidden="true" />
+        <div className="relative z-10 max-w-[1280px] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.5 }}
+            className="mb-14"
+          >
+            <span className="text-eyebrow-white mb-4 block">CLIENT FEEDBACK</span>
+            <MaskedHeading
+              className="font-sans font-bold text-white text-[clamp(1.8rem,3.5vw,3rem)] leading-[1.1]"
+              style={{ letterSpacing: "-0.02em" }}
+            >
+              What our clients say.
+            </MaskedHeading>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {testimonials.map((t, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-2xl p-8 flex flex-col gap-5"
+                style={{
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(255,255,255,0.09)",
+                }}
+              >
+                <div
+                  className="text-[56px] leading-none font-serif"
+                  style={{
+                    backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                    opacity: 0.45,
+                  }}
+                >
+                  "
+                </div>
+                <p className="text-white/75 text-base leading-relaxed flex-1">{t.quote}</p>
+                <div className="pt-4 border-t border-white/10">
+                  <div className="text-white/70 font-semibold text-sm">{t.attribution}</div>
+                  <div className="text-white/30 text-xs uppercase tracking-wider mt-1">{t.category}</div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════════════
+          FAQs
+          ════════════════════════════════════════════════════ */}
+      <section className="py-24 px-6 border-y border-border" style={{ background: "#f7f6f4" }}>
+        <div className="max-w-[1280px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-16 lg:gap-24">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5 }}
+            >
+              <span className="text-eyebrow mb-4 block">FAQs</span>
+              <MaskedHeading className="heading-2 mb-6">Frequently asked questions.</MaskedHeading>
+              <p className="text-[#3a3a3a] text-base leading-relaxed max-w-[38ch]">
+                Direct answers to what most industrial businesses ask before engaging with us.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              <Accordion items={faqs} />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ════════════════════════════════════════════════════
+          FINAL CTA — full-width, drifting orbs + blueprint grid
           ════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden pt-24 pb-16 px-6">
         {/* Blueprint grid */}

@@ -4,70 +4,28 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 
-type DropdownKey = "services" | "work" | "insights" | null;
+type DropdownKey = "services" | "resources" | "about" | null;
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
 const SERVICES = [
-  { title: "B2B Lead Generation",      desc: "Qualified pipeline, not just leads",           href: "/services" },
-  { title: "Appointment Setting",       desc: "Sales-ready meetings booked",                  href: "/services" },
-  { title: "Account-Based Marketing",   desc: "Target the accounts that matter",              href: "/services" },
-  { title: "Demand Generation",         desc: "Create market awareness and intent",           href: "/services" },
-  { title: "Sales Outsourcing",         desc: "A full outbound engine, on demand",            href: "/services" },
-  { title: "SDR / BDR Outsourcing",    desc: "Dedicated reps without the hiring risk",       href: "/services" },
-  { title: "Inside Sales",             desc: "Structured pipeline from first call",          href: "/services" },
-  { title: "Market Research",          desc: "ICP and account mapping at depth",             href: "/services" },
-  { title: "Outbound Sales",           desc: "Multi-channel prospecting and follow-up",      href: "/services" },
-  { title: "Pipeline Management",      desc: "Visibility, forecasting, and follow-through",  href: "/services" },
+  { title: "B2B Lead Generation",                desc: "Qualified pipeline, not just leads",           href: "/services/b2b-lead-generation" },
+  { title: "B2B Appointment Setting",            desc: "Sales-ready meetings, booked",                 href: "/services/b2b-appointment-setting" },
+  { title: "Account-Based Marketing",            desc: "Named-account precision at scale",             href: "/services/account-based-marketing" },
+  { title: "Sales Outsourcing",                  desc: "A full outbound engine, embedded",             href: "/services/sales-outsourcing" },
+  { title: "Market Research & Account Mapping",  desc: "ICP and account mapping at depth",             href: "/services/market-research-account-mapping" },
+  { title: "Digital Visibility & Authority",     desc: "Build presence where your buyers look",        href: "/services/digital-visibility-authority" },
 ];
 
-const WORK_ITEMS = [
-  {
-    sector: "EPC & Environmental Services",
-    outcome: "127 new decision-maker conversations built from zero outreach",
-    href: "/work",
-  },
-  {
-    sector: "Precision Component Manufacturing",
-    outcome: "2×–3× revenue growth via system-driven acquisition",
-    href: "/work",
-  },
-  {
-    sector: "Industrial Automation ABM",
-    outcome: "Named-account pipeline built for high-value industrial buyers",
-    href: "/work",
-  },
-  {
-    sector: "Industrial Belt Export Expansion",
-    outcome: "60+ qualified international importers identified",
-    href: "/work",
-  },
-  {
-    sector: "Steel & Alloy Trading",
-    outcome: "−75% owner time in sales · +40% pipeline predictability",
-    href: "/work",
-  },
+const RESOURCES_ITEMS = [
+  { title: "Case Studies",      desc: "Real outcomes from real engagements",            href: "/resources/case-studies" },
+  { title: "Model Comparison",  desc: "MOTSB2B vs. agency vs. in-house sales hire",    href: "/resources/model-comparison" },
+  { title: "Insights",          desc: "B2B growth thinking for industrial businesses",  href: "/resources/insights" },
 ];
 
-const INSIGHTS_ITEMS = [
-  {
-    title: "Why Referral-Only Pipelines Are a Silent Liability",
-    excerpt: "Most industrial companies don't know they have a pipeline problem until they need growth.",
-    category: "Pipeline",
-    href: "/insights/why-referral-only-pipelines-are-a-silent-liability",
-  },
-  {
-    title: "The ICP Problem in Industrial Sales",
-    excerpt: "A precise ICP is the difference between a 30% and a 70% conversion rate on proposals.",
-    category: "Strategy",
-    href: "/insights/the-icp-problem-in-industrial-sales",
-  },
-  {
-    title: "How to Structure a B2B Sales Team for an Engineering Company",
-    excerpt: "When to hire your first salesperson and how to set targets that produce pipeline.",
-    category: "Sales Organisation",
-    href: "/insights/how-to-structure-a-b2b-sales-team-for-an-engineering-company",
-  },
+const ABOUT_ITEMS = [
+  { title: "Our Team",  desc: "100+ specialists in B2B pipeline",       href: "/about/our-team" },
+  { title: "Careers",   desc: "Join a fast-growing execution team",      href: "/about/careers" },
 ];
 
 // ── Sub-panels ─────────────────────────────────────────────────────────────────
@@ -75,7 +33,7 @@ const INSIGHTS_ITEMS = [
 function ServicesPanel({ close }: { close: () => void }) {
   return (
     <div>
-      <div className="grid grid-cols-3 gap-0.5 mb-3">
+      <div className="grid grid-cols-2 gap-0.5 mb-3">
         {SERVICES.map((s) => (
           <Link
             key={s.title}
@@ -103,101 +61,63 @@ function ServicesPanel({ close }: { close: () => void }) {
           onClick={close}
           className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#cd3e2d] hover:underline"
         >
-          View all services <ArrowRight className="w-3 h-3" />
+          All services <ArrowRight className="w-3 h-3" />
         </Link>
       </div>
     </div>
   );
 }
 
-function WorkPanel({ close }: { close: () => void }) {
+function ResourcesPanel({ close }: { close: () => void }) {
   return (
-    <div className="grid grid-cols-[1fr_auto] gap-8">
-      <div className="flex flex-col gap-0.5">
-        {WORK_ITEMS.map((w) => (
-          <Link
-            key={w.sector}
-            href={w.href}
-            onClick={close}
-            className="flex items-center justify-between p-3.5 rounded-xl hover:bg-[rgba(205,62,45,0.055)] transition-colors group"
-          >
-            <div className="flex items-start gap-3 min-w-0">
-              <span
-                className="mt-[5px] w-2 h-2 rounded-full shrink-0"
-                style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
-              />
-              <div>
-                <div className="text-[13px] font-semibold text-[#1a1a1a] group-hover:text-[#cd3e2d] transition-colors">
-                  {w.sector}
-                </div>
-                <div className="text-[12px] text-[#6b6b6b] mt-0.5 leading-snug">{w.outcome}</div>
-              </div>
-            </div>
-            <ArrowRight className="w-3.5 h-3.5 text-[#c0c0c0] shrink-0 ml-4 group-hover:text-[#cd3e2d] group-hover:translate-x-0.5 transition-all" />
-          </Link>
-        ))}
-      </div>
-      <div className="w-[180px] border-l border-black/[0.06] pl-8 flex flex-col justify-between py-1">
-        <div>
-          <div className="text-[10px] font-semibold uppercase tracking-widest text-[#6b6b6b] mb-3">All cases span</div>
-          {["EPC", "Precision Mfg.", "Automation", "Export", "Trading"].map((t) => (
-            <div key={t} className="text-[12px] text-[#1a1a1a] mb-1.5 font-medium">{t}</div>
-          ))}
-        </div>
+    <div className="flex flex-col gap-0.5">
+      {RESOURCES_ITEMS.map((r) => (
         <Link
-          href="/work"
+          key={r.href}
+          href={r.href}
           onClick={close}
-          className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#cd3e2d] hover:underline mt-4"
+          className="flex items-center justify-between p-3.5 rounded-xl hover:bg-[rgba(205,62,45,0.055)] transition-colors group"
         >
-          All case studies <ArrowRight className="w-3 h-3" />
+          <div className="flex items-start gap-3 min-w-0">
+            <span
+              className="mt-[5px] w-2 h-2 rounded-full shrink-0"
+              style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
+            />
+            <div>
+              <div className="text-[13px] font-semibold text-[#1a1a1a] group-hover:text-[#cd3e2d] transition-colors">{r.title}</div>
+              <div className="text-[12px] text-[#6b6b6b] mt-0.5 leading-snug">{r.desc}</div>
+            </div>
+          </div>
+          <ArrowRight className="w-3.5 h-3.5 text-[#c0c0c0] shrink-0 ml-4 group-hover:text-[#cd3e2d] group-hover:translate-x-0.5 transition-all" />
         </Link>
-      </div>
+      ))}
     </div>
   );
 }
 
-function InsightsPanel({ close }: { close: () => void }) {
+function AboutPanel({ close }: { close: () => void }) {
   return (
-    <div className="grid grid-cols-[1fr_auto] gap-8">
-      <div className="flex flex-col gap-0.5">
-        {INSIGHTS_ITEMS.map((p) => (
-          <Link
-            key={p.href}
-            href={p.href}
-            onClick={close}
-            className="flex items-center justify-between p-3.5 rounded-xl hover:bg-[rgba(205,62,45,0.055)] transition-colors group"
-          >
-            <div className="flex items-start gap-3 min-w-0">
-              <span
-                className="mt-[5px] w-2 h-2 rounded-full shrink-0"
-                style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
-              />
-              <div>
-                <div className="text-[13px] font-semibold text-[#1a1a1a] group-hover:text-[#cd3e2d] transition-colors">
-                  {p.title}
-                </div>
-                <div className="text-[12px] text-[#6b6b6b] mt-0.5 leading-snug">{p.excerpt}</div>
-              </div>
-            </div>
-            <ArrowRight className="w-3.5 h-3.5 text-[#c0c0c0] shrink-0 ml-4 group-hover:text-[#cd3e2d] group-hover:translate-x-0.5 transition-all" />
-          </Link>
-        ))}
-      </div>
-      <div className="w-[180px] border-l border-black/[0.06] pl-8 flex flex-col justify-between py-1">
-        <div>
-          <div className="text-[10px] font-semibold uppercase tracking-widest text-[#6b6b6b] mb-3">Topics</div>
-          {["Pipeline", "Strategy", "Sales Organisation", "ICP", "Outbound"].map((t) => (
-            <div key={t} className="text-[12px] text-[#1a1a1a] mb-1.5 font-medium">{t}</div>
-          ))}
-        </div>
+    <div className="flex flex-col gap-0.5">
+      {ABOUT_ITEMS.map((a) => (
         <Link
-          href="/insights"
+          key={a.href}
+          href={a.href}
           onClick={close}
-          className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#cd3e2d] hover:underline mt-4"
+          className="flex items-center justify-between p-3.5 rounded-xl hover:bg-[rgba(205,62,45,0.055)] transition-colors group"
         >
-          All articles <ArrowRight className="w-3 h-3" />
+          <div className="flex items-start gap-3 min-w-0">
+            <span
+              className="mt-[5px] w-2 h-2 rounded-full shrink-0"
+              style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
+            />
+            <div>
+              <div className="text-[13px] font-semibold text-[#1a1a1a] group-hover:text-[#cd3e2d] transition-colors">{a.title}</div>
+              <div className="text-[12px] text-[#6b6b6b] mt-0.5 leading-snug">{a.desc}</div>
+            </div>
+          </div>
+          <ArrowRight className="w-3.5 h-3.5 text-[#c0c0c0] shrink-0 ml-4 group-hover:text-[#cd3e2d] group-hover:translate-x-0.5 transition-all" />
         </Link>
-      </div>
+      ))}
     </div>
   );
 }
@@ -207,9 +127,9 @@ function InsightsPanel({ close }: { close: () => void }) {
 const panelVariants = {
   hidden:  { opacity: 0, y: -10, scale: 0.985 },
   visible: { opacity: 1, y: 0,   scale: 1,
-    transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } },
+    transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
   exit:    { opacity: 0, y: -8,  scale: 0.985,
-    transition: { duration: 0.14, ease: "easeIn" } },
+    transition: { duration: 0.14, ease: "easeIn" as const } },
 };
 
 // ── Main Navbar ────────────────────────────────────────────────────────────────
@@ -234,12 +154,17 @@ export function Navbar() {
     setActiveDropdown(null);
   }, []);
 
+  // Active state helper — "/" must be exact match
+  const isActive = (href: string) =>
+    href === "/" ? location === "/" : location.startsWith(href);
+
   const NAV_LINKS = [
-    { href: "/about",      label: "About",      dropdown: null },
-    { href: "/services",   label: "Services",   dropdown: "services" as DropdownKey },
-    { href: "/industries", label: "Industries", dropdown: null },
-    { href: "/work",       label: "Work",       dropdown: "work" as DropdownKey },
-    { href: "/insights",   label: "Insights",   dropdown: "insights" as DropdownKey },
+    { href: "/",            label: "Home",       dropdown: null },
+    { href: "/services",    label: "Services",   dropdown: "services" as DropdownKey },
+    { href: "/industries",  label: "Industries", dropdown: null },
+    { href: "/resources",   label: "Resources",  dropdown: "resources" as DropdownKey },
+    { href: "/about",       label: "About",      dropdown: "about" as DropdownKey },
+    { href: "/contact",     label: "Contact",    dropdown: null },
   ];
 
   return (
@@ -272,7 +197,7 @@ export function Navbar() {
                       else openDropdown(link.dropdown);
                     }}
                     className={`flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors select-none
-                      ${location.startsWith(link.href) || activeDropdown === link.dropdown
+                      ${isActive(link.href) || activeDropdown === link.dropdown
                         ? "text-[#cd3e2d] bg-[rgba(205,62,45,0.07)]"
                         : "text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]"
                       }`}
@@ -290,7 +215,7 @@ export function Navbar() {
                     href={link.href}
                     onClick={closeNow}
                     className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors
-                      ${location === link.href
+                      ${isActive(link.href)
                         ? "text-[#cd3e2d] bg-[rgba(205,62,45,0.07)]"
                         : "text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]"
                       }`}
@@ -308,7 +233,7 @@ export function Navbar() {
                 onClick={closeNow}
                 className="hidden md:inline-flex btn-primary !px-4 !py-2 !text-sm whitespace-nowrap"
               >
-                Get Your B2B Growth Plan
+                Get a B2B Pipeline
               </Link>
               <button
                 className="md:hidden text-[#1a1a1a] p-1.5"
@@ -337,9 +262,9 @@ export function Navbar() {
                   border border-black/[0.07] shadow-[0_16px_48px_rgba(0,0,0,0.11),0_2px_8px_rgba(0,0,0,0.06)]
                   p-5"
               >
-                {activeDropdown === "services"  && <ServicesPanel  close={closeNow} />}
-                {activeDropdown === "work"      && <WorkPanel      close={closeNow} />}
-                {activeDropdown === "insights"  && <InsightsPanel  close={closeNow} />}
+                {activeDropdown === "services"   && <ServicesPanel  close={closeNow} />}
+                {activeDropdown === "resources"  && <ResourcesPanel close={closeNow} />}
+                {activeDropdown === "about"      && <AboutPanel     close={closeNow} />}
               </motion.div>
             )}
           </AnimatePresence>
@@ -375,7 +300,7 @@ export function Navbar() {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`text-2xl font-sans font-medium ${
-                    location === link.href ? "text-primary" : "text-foreground"
+                    isActive(link.href) ? "text-primary" : "text-foreground"
                   }`}
                 >
                   {link.label}
@@ -387,7 +312,7 @@ export function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="btn-primary w-full text-base"
                 >
-                  Get Your B2B Growth Plan
+                  Get a B2B Pipeline
                 </Link>
               </div>
             </div>

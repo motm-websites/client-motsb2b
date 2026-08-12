@@ -19,7 +19,13 @@ import { Layout } from '@/components/layout/Layout';
 import { Home } from '@/pages/Home';
 import { About } from '@/pages/About';
 import { Services } from '@/pages/Services';
-import { Industries } from '@/pages/Industries';
+import { IndustriesListPage } from '@/pages/IndustriesListPage';
+import { IndustryDetailPage } from '@/pages/IndustryDetailPage';
+import { ServiceDetailPage } from '@/pages/ServiceDetailPage';
+import { ResourcesPage } from '@/pages/ResourcesPage';
+import { AboutSubPage } from '@/pages/AboutSubPage';
+import { TermsPage } from '@/pages/TermsPage';
+import { PrivacyPage } from '@/pages/PrivacyPage';
 import { Work } from '@/pages/Work';
 import { Insights } from '@/pages/Insights';
 import { InsightsPostPage } from '@/pages/InsightsPostPage';
@@ -53,14 +59,29 @@ function Router() {
             <Route path="/">
               <PageTransition locationKey="home"><Home /></PageTransition>
             </Route>
+            <Route path="/about/our-team">
+              <PageTransition locationKey="about-team"><AboutSubPage /></PageTransition>
+            </Route>
+            <Route path="/about/careers">
+              <PageTransition locationKey="about-careers"><AboutSubPage /></PageTransition>
+            </Route>
             <Route path="/about">
               <PageTransition locationKey="about"><About /></PageTransition>
+            </Route>
+            <Route path="/services/:slug">
+              <PageTransition locationKey={`service-${location}`}><ServiceDetailPage /></PageTransition>
             </Route>
             <Route path="/services">
               <PageTransition locationKey="services"><Services /></PageTransition>
             </Route>
+            <Route path="/industries/:slug">
+              <PageTransition locationKey={`industry-${location}`}><IndustryDetailPage /></PageTransition>
+            </Route>
             <Route path="/industries">
-              <PageTransition locationKey="industries"><Industries /></PageTransition>
+              <PageTransition locationKey="industries"><IndustriesListPage /></PageTransition>
+            </Route>
+            <Route path="/resources/:slug">
+              <PageTransition locationKey={`resource-${location}`}><ResourcesPage /></PageTransition>
             </Route>
             <Route path="/work">
               <PageTransition locationKey="work"><Work /></PageTransition>
@@ -75,6 +96,12 @@ function Router() {
             </Route>
             <Route path="/contact">
               <PageTransition locationKey="contact"><Contact /></PageTransition>
+            </Route>
+            <Route path="/terms">
+              <PageTransition locationKey="terms"><TermsPage /></PageTransition>
+            </Route>
+            <Route path="/privacy">
+              <PageTransition locationKey="privacy"><PrivacyPage /></PageTransition>
             </Route>
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
