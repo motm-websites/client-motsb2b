@@ -1160,48 +1160,6 @@ export function Home() {
       </section>
 
       {/* ════════════════════════════════════════════════════
-          4. THE PROBLEM — accordion with red left rules
-          ════════════════════════════════════════════════════ */}
-      <section
-        className="py-24 px-6 border-y border-border"
-        style={{ background: "#f7f6f4" }}
-      >
-        <div className="max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-16 lg:gap-24">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="text-eyebrow mb-4 block">THE PROBLEM</span>
-              <MaskedHeading className="heading-2 mb-6">
-                Why most industrial businesses{" "}
-                <span className="text-gradient-accent">struggle to grow.</span>
-              </MaskedHeading>
-              <p className="text-[#3a3a3a] text-base leading-relaxed mb-10 max-w-[42ch]">
-                The root cause is almost always the same — no system, no structure, no visibility. Just effort without infrastructure.
-              </p>
-              <MagneticWrapper>
-                <Link href="/contact" className="btn-primary">
-                  Get a B2B Pipeline
-                </Link>
-              </MagneticWrapper>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <Accordion items={problems} />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════
           5. SERVICES — 6 service cards
           ════════════════════════════════════════════════════ */}
       <section className="py-24 px-6" style={{ background: "#ffffff" }}>

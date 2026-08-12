@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 
-type DropdownKey = "services" | "resources" | "about" | null;
+type DropdownKey = "services" | "industries" | "resources" | "about" | null;
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -15,6 +15,19 @@ const SERVICES = [
   { title: "Sales Outsourcing",                  desc: "A full outbound engine, embedded",             href: "/services/sales-outsourcing" },
   { title: "Market Research & Account Mapping",  desc: "ICP and account mapping at depth",             href: "/services/market-research-account-mapping" },
   { title: "Digital Visibility & Authority",     desc: "Build presence where your buyers look",        href: "/services/digital-visibility-authority" },
+];
+
+const INDUSTRIES = [
+  { title: "Manufacturing & Industrial Machinery",  href: "/industries/manufacturing-industrial-machinery" },
+  { title: "Precision Manufacturing & Engineering", href: "/industries/precision-manufacturing-engineering" },
+  { title: "Pumps, Valves & Compressors",           href: "/industries/pumps-valves-compressors" },
+  { title: "Energy & Renewables",                   href: "/industries/energy-renewables" },
+  { title: "Electronics & Electricals",             href: "/industries/electronics-electricals" },
+  { title: "Industrial & Professional Services",    href: "/industries/industrial-professional-services" },
+  { title: "B2B Technology & SaaS",                 href: "/industries/b2b-technology-saas" },
+  { title: "Packaging Equipment",                   href: "/industries/packaging-equipment" },
+  { title: "Engineering Products",                  href: "/industries/engineering-products" },
+  { title: "Machinery & Capital Equipment",         href: "/industries/machinery-capital-equipment" },
 ];
 
 const RESOURCES_ITEMS = [
@@ -62,6 +75,41 @@ function ServicesPanel({ close }: { close: () => void }) {
           className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#cd3e2d] hover:underline"
         >
           All services <ArrowRight className="w-3 h-3" />
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function IndustriesPanel({ close }: { close: () => void }) {
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-0.5 mb-3">
+        {INDUSTRIES.map((ind) => (
+          <Link
+            key={ind.href}
+            href={ind.href}
+            onClick={close}
+            className="flex items-start gap-3 p-3.5 rounded-xl hover:bg-[rgba(205,62,45,0.055)] transition-colors group"
+          >
+            <span
+              className="mt-[5px] w-2 h-2 rounded-full shrink-0"
+              style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
+            />
+            <div className="text-[13px] font-semibold text-[#1a1a1a] group-hover:text-[#cd3e2d] transition-colors leading-snug">
+              {ind.title}
+            </div>
+          </Link>
+        ))}
+      </div>
+      <div className="border-t border-black/[0.06] pt-3 flex items-center justify-between">
+        <span className="text-[11px] text-[#6b6b6b]">B2B pipeline for Indian industrial sectors</span>
+        <Link
+          href="/industries"
+          onClick={close}
+          className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#cd3e2d] hover:underline"
+        >
+          All industries <ArrowRight className="w-3 h-3" />
         </Link>
       </div>
     </div>
@@ -161,7 +209,7 @@ export function Navbar() {
   const NAV_LINKS = [
     { href: "/",            label: "Home",       dropdown: null },
     { href: "/services",    label: "Services",   dropdown: "services" as DropdownKey },
-    { href: "/industries",  label: "Industries", dropdown: null },
+    { href: "/industries",  label: "Industries", dropdown: "industries" as DropdownKey },
     { href: "/resources",   label: "Resources",  dropdown: "resources" as DropdownKey },
     { href: "/about",       label: "About",      dropdown: "about" as DropdownKey },
     { href: "/contact",     label: "Contact",    dropdown: null },
@@ -262,9 +310,10 @@ export function Navbar() {
                   border border-black/[0.07] shadow-[0_16px_48px_rgba(0,0,0,0.11),0_2px_8px_rgba(0,0,0,0.06)]
                   p-5"
               >
-                {activeDropdown === "services"   && <ServicesPanel  close={closeNow} />}
-                {activeDropdown === "resources"  && <ResourcesPanel close={closeNow} />}
-                {activeDropdown === "about"      && <AboutPanel     close={closeNow} />}
+                {activeDropdown === "services"    && <ServicesPanel   close={closeNow} />}
+                {activeDropdown === "industries"  && <IndustriesPanel close={closeNow} />}
+                {activeDropdown === "resources"   && <ResourcesPanel  close={closeNow} />}
+                {activeDropdown === "about"       && <AboutPanel      close={closeNow} />}
               </motion.div>
             )}
           </AnimatePresence>

@@ -1,0 +1,16 @@
+Make these targeted fixes to the MOTSB2B site. KEEP all existing animations, effects, theme, and content elsewhere exactly as-is. Make these changes directly and completely without asking questions.
+
+## 1. SCROLL-TO-TOP ON ROUTE CHANGE (critical bug)
+Currently, navigating to a new page keeps the previous scroll position (the new page starts mid-way, not at the top). Add a global ScrollToTop behavior: on every React Router route/pathname change, reset scroll to the top (0,0). Apply site-wide so every page navigation lands at the top. Make sure it works with the Lenis smooth-scroll setup (reset Lenis scroll too, not just window).
+
+## 2. REMOVE THE PROBLEM SECTION FROM HOMEPAGE
+Remove the homepage "Why most industrial businesses struggle to grow" / problem section entirely (it duplicates a section on motm.tech and we must stay distinct). Close the gap cleanly so no empty space is left; the sections above and below should flow naturally with correct spacing.
+
+## 3. INDUSTRIES DROPDOWN IN NAV
+Add a mega-dropdown to the "Industries" nav item (same style/animation as the Services dropdown) listing all 10 industry pages, each linking to its route: Manufacturing & Industrial Machinery, Precision Manufacturing & Engineering, Pumps Valves & Compressors, Energy & Renewables, Electronics & Electricals, Industrial & Professional Services, B2B Technology & SaaS, Packaging Equipment, Engineering Products, Machinery & Capital Equipment.
+
+## 4. REMOVE NON-WORKING "COMING SOON" INSIGHTS
+On the Insights/blog index, remove the 3 "Coming Soon / Article publishing soon" placeholder cards that do not open (How to Build a B2B Outbound Programme, ABM vs Lead Generation, The Follow-Up Problem). Keep only the 3 fully-written working articles (Why Referral-Only Pipelines Are a Silent Liability, The ICP Problem in Industrial Sales, How to Structure a B2B Sales Team for an Engineering Company). Ensure the grid still looks balanced with 3 cards (no empty row/gap). Also remove those 3 dead entries from the homepage "Latest Insights" if present.
+
+## QUALITY BAR
+All animations preserved. No new empty gaps after removals. Dropdown works on desktop + mobile. Scroll-to-top works on every route change including smooth-scroll. Responsive 375/768/1280. Zero console errors. Then STOP.

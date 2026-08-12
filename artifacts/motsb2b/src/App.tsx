@@ -1,5 +1,8 @@
 import { type ReactNode, useEffect } from 'react';
 import Lenis from 'lenis';
+
+// Module-level ref so ScrollToTop can access the live Lenis instance
+let globalLenis: Lenis | null = null;
 import { CustomCursor } from '@/components/CustomCursor';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HelmetProvider } from 'react-helmet-async';
@@ -53,6 +56,7 @@ function Router() {
 
   return (
     <Layout>
+      <ScrollToTop />
       <RoutedErrorBoundary>
         <AnimatePresence mode="wait">
           <Switch location={location} key={location}>
@@ -118,6 +122,18 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
   return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
 }
 
+function ScrollToTop() {
+  const [location] = useLocation();
+  useEffect(() => {
+    if (globalLenis) {
+      globalLenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
+  return null;
+}
+
 function useLenis() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -127,6 +143,7 @@ function useLenis() {
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
+    globalLenis = lenis;
     let rafId: number;
     function raf(time: number) {
       lenis.raf(time);
@@ -136,6 +153,7 @@ function useLenis() {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      globalLenis = null;
     };
   }, []);
 }
