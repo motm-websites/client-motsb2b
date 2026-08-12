@@ -1,4 +1,6 @@
-import { type ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
+import Lenis from 'lenis';
+import { CustomCursor } from '@/components/CustomCursor';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HelmetProvider } from 'react-helmet-async';
 import { ErrorBoundary } from '@/components/error-boundary';
@@ -89,7 +91,30 @@ function RoutedErrorBoundary({ children }: { children: ReactNode }) {
   return <ErrorBoundary resetKey={location}>{children}</ErrorBoundary>;
 }
 
+function useLenis() {
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    let rafId: number;
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+}
+
 function App() {
+  useLenis();
   return (
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
@@ -98,6 +123,7 @@ function App() {
             <Router />
           </WouterRouter>
           <Toaster />
+          <CustomCursor />
         </TooltipProvider>
       </QueryClientProvider>
     </HelmetProvider>

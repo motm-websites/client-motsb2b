@@ -1,0 +1,36 @@
+Elevate the MOTSB2B Home page to award-level premium with a COHESIVE motion system. The goal is "Awwwards agency site," not a template with random effects. Keep ALL copy, layout structure, real case-study numbers, and no pricing. Make these changes directly and completely without asking questions.
+
+## FIX FIRST (bug)
+On the Insights cards, a broken hover/underline animation is bleeding pink/red horizontal lines across the cards. Remove the leaking lines. The "Read more →" underline should animate cleanly (underline grows left-to-right on hover only, clipped inside its own element, overflow-hidden). No stray lines anywhere at rest.
+
+## MOTION PHILOSOPHY (critical — read before building)
+Premium = restraint + consistency + 60fps, NOT more effects. Use ONE shared easing curve site-wide: cubic-bezier(0.16, 1, 0.3, 1) ("expo out"). Use GPU-only properties (opacity, transform, filter). Every animation must be smooth on mid-range devices. Respect prefers-reduced-motion.
+
+## 1. WEIGHTED SMOOTH SCROLL (biggest premium lever)
+Add Lenis smooth scrolling site-wide (weighted, ~1.0–1.2 duration, gentle). This alone makes the whole page feel like one continuous premium surface. Sync it with Framer Motion scroll hooks.
+
+## 2. MASKED TEXT REVEALS on every section heading
+Every section headline animates in as scroll enters view: split into words, each word rises from behind an invisible clip-mask (overflow-hidden per line) with a slight blur-to-sharp, staggered 0.06s, using the shared easing. Do NOT touch the hero rotating word — only the OTHER section headings. This masked reveal is the #1 "premium" signal.
+
+## 3. SCROLL-LINKED PARALLAX & DEPTH
+- In the ABM editorial section (Ideal Customer Identification / Target Decision-Makers / etc.), the images should parallax: as you scroll, each image moves at a slightly different speed than its text (useScroll + useTransform, ~15% offset). Add a subtle scale-from-1.1 clipPath reveal as each image enters view. This creates the depth that's currently missing.
+- Case-study and Insights images: same subtle parallax + clip reveal on entry.
+
+## 4. STAGGERED CARD ENTRANCES
+All card grids (Who This Is For, Team, Case Studies, Insights) reveal with staggered children (0.08s), fade + 24px rise + tiny scale 0.96→1, once, shared easing. Nothing pops in flat.
+
+## 5. PREMIUM CARD INTERACTION
+Every card: soft large-blur low-opacity shadow at rest; on hover → lift (translateY -8px), red-orange gradient border glow fades in, image inside scales 1.03, 400ms shared easing. In the ABM numbered list, on hover of a row, draw a thin red-orange line and lift that row (the interaction the user asked for).
+
+## 6. THE BLACK BLOCKS — make them alive
+Stat band + "Specialist/Accountable/Embedded" quote: slow-drifting blueprint grid + faint floating particle field + soft red-orange glow pulsing behind text. Numbers count up on view.
+
+## 7. AMBIENT + MICRO
+- 2–3 large blurred red-orange gradient orbs drifting slowly behind hero + final CTA.
+- ~2.5% film-grain/noise overlay across whole page + faint blueprint grid (3% opacity) in section backgrounds — kills the flat-white cheapness.
+- Thin red-orange gradient scroll-progress bar fixed at top.
+- Primary CTAs: magnetic hover (button drifts slightly toward cursor) + subtle gradient shine sweep.
+- Desktop custom cursor: soft red-orange radial glow following cursor at low opacity.
+
+## QUALITY BAR
+Do NOT alter the hero heading/rotating word. One easing curve everywhere. 60fps — test scroll smoothness. prefers-reduced-motion disables Lenis/parallax/orbs/cursor, keeps simple fades. Zero console errors. Responsive 375/768/1280, re-audit no clipped/overlapping text and no stray lines. Then STOP.

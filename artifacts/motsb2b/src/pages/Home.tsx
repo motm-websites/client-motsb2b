@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { motion, AnimatePresence, useInView, useMotionValue, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useInView, useMotionValue, useTransform, useScroll } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import { Link } from "wouter";
 import { Building2, Network, User, Target as TargetIcon, Globe2 } from "lucide-react";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { MaskedHeading } from "@/components/MaskedHeading";
+import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { useLeadCapture } from "@/hooks/useLeadCapture";
 import { SEO } from "@/components/SEO";
 import { DiagnosisEngine } from "@/components/DiagnosisEngine";
@@ -686,6 +688,92 @@ function ProcessTimeline() {
   );
 }
 
+// ─── ABM Parallax Row ─────────────────────────────────────────────────────────
+
+function ABMParallaxRow({ step, idx, isEven }: { step: typeof abmSteps[0]; idx: number; isEven: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const imgScale = useTransform(scrollYProgress, [0, 0.4], [1.12, 1]);
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -4 }}
+      className={`relative py-12 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center group ${isEven ? "" : "lg:[&>*:first-child]:order-2"}`}
+    >
+      {/* Hover accent line */}
+      <div
+        className="absolute top-0 left-0 w-full h-[1.5px] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: "linear-gradient(90deg, #cd3e2d 0%, #e26c49 60%, transparent 100%)" }}
+      />
+
+      {/* Parallax image */}
+      <div className="rounded-2xl overflow-hidden shadow-[0_8px_36px_rgba(0,0,0,0.12)] aspect-[4/3]">
+        <motion.div style={{ y: imgY, scale: imgScale }} className="w-full h-[120%] -mt-[10%]">
+          <ImagePanel
+            entry={images[step.imageId]}
+            aspectClass="aspect-[4/3]"
+            className="rounded-none h-full w-full"
+          />
+        </motion.div>
+      </div>
+
+      {/* Content */}
+      <div>
+        <div
+          className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold leading-none mb-5 tabular-nums"
+          style={{
+            backgroundImage: "linear-gradient(135deg, #cd3e2d 20%, #e26c49 70%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text",
+            opacity: 0.22,
+          }}
+        >
+          {step.n}
+        </div>
+        <h3 className="font-sans font-bold text-foreground text-2xl md:text-3xl mb-4 leading-snug">
+          {step.title}
+        </h3>
+        <p className="text-[#3a3a3a] text-base leading-relaxed">{step.desc}</p>
+      </div>
+    </motion.div>
+  );
+}
+
+// ─── Parallax Card Image ──────────────────────────────────────────────────────
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function ParallaxCardImage({ entry, aspectClass }: { entry: any; aspectClass: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
+  const imgScale = useTransform(scrollYProgress, [0, 0.4], [1.08, 1]);
+
+  return (
+    <div ref={ref} className={`overflow-hidden ${aspectClass} shrink-0`}>
+      <motion.div style={{ y, scale: imgScale }} className="w-full h-[116%] -mt-[8%]">
+        <ImagePanel
+          entry={entry}
+          aspectClass={aspectClass}
+          className="rounded-none h-full w-full group-hover:scale-[1.03] transition-transform duration-500"
+        />
+      </motion.div>
+    </div>
+  );
+}
+
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export function Home() {
@@ -822,9 +910,11 @@ export function Home() {
                     MOTSB2B combines market research, decision-maker targeting, multi-channel outreach, and disciplined pipeline management into one embedded growth system — built exclusively for engineering and industrial B2B companies in India.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                    <Link href="/contact" className="btn-primary">
-                      Get Your B2B Growth Plan
-                    </Link>
+                    <MagneticWrapper>
+                      <Link href="/contact" className="btn-primary">
+                        Get Your B2B Growth Plan
+                      </Link>
+                    </MagneticWrapper>
                     <Link
                       href="/contact?source=strategy"
                       className="inline-flex items-center justify-center px-6 py-[13px] rounded-xl font-medium text-white/90 border border-white/30 hover:bg-white/10 hover:border-white/55 hover:-translate-y-0.5 transition-all duration-200"
@@ -956,20 +1046,20 @@ export function Home() {
             className="mb-14"
           >
             <span className="text-eyebrow mb-4 block">WHO THIS IS FOR</span>
-            <h2 className="heading-2 max-w-xl">
+            <MaskedHeading className="heading-2 max-w-xl">
               Built for industrial businesses that need{" "}
               <span className="text-gradient-accent">more than leads.</span>
-            </h2>
+            </MaskedHeading>
           </motion.div>
 
           {/* Asymmetric editorial grid */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {/* Large lead card */}
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="lg:row-span-2 rounded-2xl border border-border bg-white p-9 card-premium flex flex-col gap-6"
             >
               <div
@@ -1006,10 +1096,10 @@ export function Home() {
             {targetProfiles.slice(1).map((p, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: 0.08 + idx * 0.07 }}
+                transition={{ duration: 0.5, delay: 0.08 + idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-2xl border border-border bg-white p-7 card-premium flex flex-col gap-4"
               >
                 <div className="flex items-center gap-3">
@@ -1047,16 +1137,18 @@ export function Home() {
               transition={{ duration: 0.5 }}
             >
               <span className="text-eyebrow mb-4 block">THE PROBLEM</span>
-              <h2 className="heading-2 mb-6">
+              <MaskedHeading className="heading-2 mb-6">
                 Why most industrial businesses{" "}
                 <span className="text-gradient-accent">struggle to grow.</span>
-              </h2>
+              </MaskedHeading>
               <p className="text-[#3a3a3a] text-base leading-relaxed mb-10 max-w-[42ch]">
                 The root cause is almost always the same — no system, no structure, no visibility. Just effort without infrastructure.
               </p>
-              <Link href="/contact" className="btn-primary">
-                Get Your B2B Growth Plan
-              </Link>
+              <MagneticWrapper>
+                <Link href="/contact" className="btn-primary">
+                  Get Your B2B Growth Plan
+                </Link>
+              </MagneticWrapper>
             </motion.div>
 
             <motion.div
@@ -1084,10 +1176,10 @@ export function Home() {
             className="mb-14"
           >
             <span className="text-eyebrow mb-4 block">WHAT WE DO</span>
-            <h2 className="heading-2">
+            <MaskedHeading className="heading-2">
               A growth partner that{" "}
               <span className="text-gradient-accent">understands and executes.</span>
-            </h2>
+            </MaskedHeading>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1127,10 +1219,10 @@ export function Home() {
             className="mb-16"
           >
             <span className="text-eyebrow mb-4 block">ACCOUNT-BASED MARKETING</span>
-            <h2 className="heading-2 max-w-2xl">
+            <MaskedHeading className="heading-2 max-w-2xl">
               Reaching the customers{" "}
               <span className="text-gradient-accent">that actually matter.</span>
-            </h2>
+            </MaskedHeading>
             <p className="mt-5 text-[#3a3a3a] text-base leading-relaxed max-w-[55ch]">
               Volume outreach does not work for premium industrial products. ABM targets the right accounts with the right message at the right stakeholder — before your competitor does.
             </p>
@@ -1138,48 +1230,9 @@ export function Home() {
 
           {/* Alternating editorial rows */}
           <div className="flex flex-col divide-y divide-border">
-            {abmSteps.map((step, idx) => {
-              const isEven = idx % 2 === 0;
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.55, delay: 0.05 }}
-                  className={`py-12 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center ${isEven ? "" : "lg:[&>*:first-child]:order-2"}`}
-                >
-                  {/* Image */}
-                  <div className="rounded-2xl overflow-hidden shadow-[0_8px_36px_rgba(0,0,0,0.12)] aspect-[4/3]">
-                    <ImagePanel
-                      entry={images[step.imageId]}
-                      aspectClass="aspect-[4/3]"
-                      className="rounded-none h-full w-full"
-                    />
-                  </div>
-
-                  {/* Content */}
-                  <div>
-                    <div
-                      className="text-[clamp(3.5rem,6vw,5.5rem)] font-bold leading-none mb-5 tabular-nums"
-                      style={{
-                        backgroundImage: "linear-gradient(135deg, #cd3e2d 20%, #e26c49 70%)",
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                        backgroundClip: "text",
-                        opacity: 0.22,
-                      }}
-                    >
-                      {step.n}
-                    </div>
-                    <h3 className="font-sans font-bold text-foreground text-2xl md:text-3xl mb-4 leading-snug">
-                      {step.title}
-                    </h3>
-                    <p className="text-[#3a3a3a] text-base leading-relaxed">{step.desc}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
+            {abmSteps.map((step, idx) => (
+            <ABMParallaxRow key={idx} step={step} idx={idx} isEven={idx % 2 === 0} />
+          ))}
           </div>
         </div>
       </section>
@@ -1197,7 +1250,7 @@ export function Home() {
             className="mb-16"
           >
             <span className="text-eyebrow mb-4 block">THE PROCESS</span>
-            <h2 className="heading-2">How we work with you.</h2>
+            <MaskedHeading className="heading-2">How we work with you.</MaskedHeading>
           </motion.div>
           <ProcessTimeline />
           <motion.div
@@ -1301,10 +1354,10 @@ export function Home() {
             {teamRoles.map((t, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-xl border border-border bg-white p-6 card-premium"
               >
                 <div
@@ -1361,7 +1414,7 @@ export function Home() {
             className="text-center mb-16"
           >
             <span className="text-eyebrow-white mb-6 block">WHY MOTSB2B</span>
-            <h2
+            <MaskedHeading
               className="font-sans font-bold text-white text-[clamp(2rem,4.5vw,4rem)] leading-[1.1] mb-0"
               style={{ letterSpacing: "-0.025em" }}
             >
@@ -1396,7 +1449,7 @@ export function Home() {
               >
                 Embedded.
               </span>
-            </h2>
+            </MaskedHeading>
           </motion.div>
 
           {/* Quote */}
@@ -1483,10 +1536,10 @@ export function Home() {
           >
             <div>
               <span className="text-eyebrow mb-4 block">CLIENT OUTCOMES</span>
-              <h2 className="heading-2 max-w-xl">
+              <MaskedHeading className="heading-2 max-w-xl">
                 What businesses report after working with{" "}
                 <span className="text-gradient-accent">MOTSB2B.</span>
-              </h2>
+              </MaskedHeading>
             </div>
             <Link href="/work" className="text-primary text-sm font-semibold hover:underline shrink-0">
               All case studies →
@@ -1497,20 +1550,14 @@ export function Home() {
             {caseMetrics.map((item, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
-                className="rounded-2xl border border-border bg-white overflow-hidden card-premium flex flex-col"
+                transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-2xl border border-border bg-white overflow-hidden card-premium flex flex-col group"
               >
                 {/* Image */}
-                <div className="aspect-video shrink-0 overflow-hidden">
-                  <ImagePanel
-                    entry={images[item.imageId]}
-                    aspectClass="aspect-video"
-                    className="rounded-none h-full w-full"
-                  />
-                </div>
+                <ParallaxCardImage entry={images[item.imageId]} aspectClass="aspect-video" />
                 {/* Content */}
                 <div className="p-7 flex flex-col flex-1">
                   {/* Sector chip */}
@@ -1569,10 +1616,10 @@ export function Home() {
           >
             <div>
               <span className="text-eyebrow mb-4 block">CASE STUDIES</span>
-              <h2 className="heading-2 max-w-xl">
+              <MaskedHeading className="heading-2 max-w-xl">
                 How we help engineering &amp; industrial{" "}
                 <span className="text-gradient-accent">businesses grow.</span>
-              </h2>
+              </MaskedHeading>
             </div>
             <Link href="/work" className="btn-secondary shrink-0">
               View all →
@@ -1583,17 +1630,13 @@ export function Home() {
             {caseStudyPreviews.map((cs, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-white flex flex-col card-premium overflow-hidden"
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-2xl border border-border bg-white flex flex-col card-premium overflow-hidden group"
               >
-                <ImagePanel
-                  entry={images[cs.imageId]}
-                  aspectClass="aspect-video"
-                  className="rounded-none shrink-0"
-                />
+                <ParallaxCardImage entry={images[cs.imageId]} aspectClass="aspect-video" />
                 <div className="p-7 flex flex-col flex-1">
                   <div
                     className="text-[clamp(2rem,3.5vw,2.8rem)] font-bold leading-none mb-3 tabular-nums"
@@ -1610,7 +1653,7 @@ export function Home() {
                   <h3 className="font-sans font-bold text-foreground text-xl mb-1 leading-snug">{cs.sector}</h3>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9a9a9a] mb-5 block">{cs.tag}</span>
                   <p className="text-[#3a3a3a] text-sm leading-relaxed flex-1 mb-6">{cs.headline}</p>
-                  <Link href="/work" className="text-primary text-sm font-semibold hover:underline inline-flex items-center gap-1">
+                  <Link href="/work" className="text-primary text-sm font-semibold link-underline">
                     View case study →
                   </Link>
                 </div>
@@ -1637,7 +1680,7 @@ export function Home() {
           >
             <div>
               <span className="text-eyebrow mb-4 block">INSIGHTS</span>
-              <h2 className="heading-2">Industrial insights &amp; innovations.</h2>
+              <MaskedHeading className="heading-2">Industrial insights &amp; innovations.</MaskedHeading>
             </div>
             <Link href="/insights" className="text-primary text-sm font-semibold hover:underline shrink-0">
               View all articles →
@@ -1648,18 +1691,14 @@ export function Home() {
             {blogPreviews.map((post, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-2xl border border-border bg-white flex flex-col card-premium overflow-hidden group"
               >
                 <Link href={`/insights/${post.slug}`} className="block shrink-0">
-                  <ImagePanel
-                    entry={images[post.imageId]}
-                    aspectClass="aspect-video"
-                    className="rounded-none group-hover:scale-[1.02] transition-transform duration-500"
-                  />
+                  <ParallaxCardImage entry={images[post.imageId]} aspectClass="aspect-video" />
                 </Link>
                 <div className="p-7 flex flex-col flex-1">
                   {/* Category + read time */}
@@ -1677,7 +1716,7 @@ export function Home() {
                   <p className="text-[#3a3a3a] text-sm leading-relaxed mb-6 flex-1">{post.excerpt}</p>
                   <Link
                     href={`/insights/${post.slug}`}
-                    className="text-primary text-sm font-semibold hover:underline inline-flex items-center gap-1"
+                    className="text-primary text-sm font-semibold link-underline"
                   >
                     Read more →
                   </Link>
@@ -1707,10 +1746,10 @@ export function Home() {
               transition={{ duration: 0.5 }}
             >
               <span className="text-eyebrow mb-5 block">REACH OUT &amp; CONNECT</span>
-              <h2 className="heading-2 mb-6">
+              <MaskedHeading className="heading-2 mb-6">
                 Ready to build a{" "}
                 <span className="text-gradient-accent">real pipeline?</span>
-              </h2>
+              </MaskedHeading>
               <p className="text-[#3a3a3a] text-base leading-relaxed mb-10 max-w-[48ch]">
                 Tell us about your business. We will be direct about whether and how we can help — no pitch, no generic proposal.
               </p>

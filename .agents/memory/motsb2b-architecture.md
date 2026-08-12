@@ -37,12 +37,21 @@ Posts array in `Insights.tsx` exports `posts` with these required field names:
 **Do NOT rename these** — detected by automated content-publishing pipeline.
 
 ## Home page design system (locked)
-- `src/index.css` — `.card-premium` class handles ALL white-card hover: lift (translateY -6px) + red-orange gradient border glow + layered shadow. Add this class to any new white card; do NOT add conflicting `hover:border-*` or `hover:shadow-*` Tailwind classes alongside it.
+- `src/index.css` — `.card-premium` class handles ALL white-card hover: lift (translateY **-8px**) + layered shadow + **box-shadow ring** `0 0 0 1.5px rgba(205,62,45,0.30)`. NEVER use `border-color` change on hover — it bleeds as a visible pink line on `overflow:hidden` cards. Box-shadow ring is not clipped by overflow.
+- `.link-underline` in index.css — grows a 1px underline via `::after scaleX(0→1)` on hover. Use instead of `hover:underline` for in-card links.
 - Stat band (near-black #0e0e0e) text-based stats must render as two stacked lines (e.g. "B2B" / "Only") — never as a single long string with non-breaking space. Single-line gradient text at `clamp(2.8rem+)` clips at 375px mobile in a 2-col grid.
 - Film-grain noise overlay: `body::after` fixed pseudo-element at 2.8% opacity with `mix-blend-mode: multiply` — already in index.css.
 - Button shine sweep: `.btn-primary::after` keyframe animation triggered on `:hover` — already in index.css; disable in `prefers-reduced-motion`.
 - Scroll progress bar: `ScrollProgressBar` component in `Layout.tsx` using framer-motion `useScroll`+`useSpring`.
 - Pipeline Telemetry panel: `PipelineTelemetry` in `Home.tsx` — desktop-only (`hidden lg:flex`), mouse parallax via `useMotionValue`/`useTransform`.
+
+## Scroll & motion layer (Brief 3 additions)
+- **Lenis smooth scroll**: initialized via `useLenis()` hook called inside `App()` in `App.tsx`; reads `(prefers-reduced-motion: reduce)` and skips if set; duration 1.15, expo-out easing. Framer Motion `useScroll` hooks automatically pick up Lenis-updated `window.scrollY`.
+- **MaskedHeading**: `src/components/MaskedHeading.tsx` — word-by-word rise from clip mask (`overflow-hidden` wrapper per word, `motion.span y: 115%→0%`). Handles mixed JSX children: strings split into words, React elements (gradient spans) are atomic units. Use for ALL section `<h2>` headings except hero. Accepts `as`, `className`, `style`, `delay` props.
+- **CustomCursor**: `src/components/CustomCursor.tsx` — red-orange radial glow (340px), spring physics, `hidden lg:block`, mounted in `App.tsx`. Respects `prefers-reduced-motion`.
+- **ABMParallaxRow**: function component in `Home.tsx` (before Home function) — per-row `useScroll` + `useTransform` for image parallax (`±8%`) and entry scale reveal (1.12→1); hover accent line + `whileHover={{ y: -4 }}`.
+- **ParallaxCardImage**: function component in `Home.tsx` (before Home function) — subtle card image parallax (`±6%`) + entry scale (1.08→1) + `group-hover:scale-[1.03]` for hover depth. Replaces raw `ImagePanel` in case study, client outcomes, and insights card images.
+- All card entrance animations now include `scale: 0.96→1` alongside the existing `opacity + y` motion.
 
 **Why:** These patterns were battle-tested across the full redesign; consistent application prevents regressions on future edits.
 
