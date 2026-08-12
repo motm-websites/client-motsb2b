@@ -36,6 +36,16 @@ Posts array in `Insights.tsx` exports `posts` with these required field names:
 `slug`, `title`, `excerpt`, `date`, `category`, `readTime`
 **Do NOT rename these** — detected by automated content-publishing pipeline.
 
+## Home page design system (locked)
+- `src/index.css` — `.card-premium` class handles ALL white-card hover: lift (translateY -6px) + red-orange gradient border glow + layered shadow. Add this class to any new white card; do NOT add conflicting `hover:border-*` or `hover:shadow-*` Tailwind classes alongside it.
+- Stat band (near-black #0e0e0e) text-based stats must render as two stacked lines (e.g. "B2B" / "Only") — never as a single long string with non-breaking space. Single-line gradient text at `clamp(2.8rem+)` clips at 375px mobile in a 2-col grid.
+- Film-grain noise overlay: `body::after` fixed pseudo-element at 2.8% opacity with `mix-blend-mode: multiply` — already in index.css.
+- Button shine sweep: `.btn-primary::after` keyframe animation triggered on `:hover` — already in index.css; disable in `prefers-reduced-motion`.
+- Scroll progress bar: `ScrollProgressBar` component in `Layout.tsx` using framer-motion `useScroll`+`useSpring`.
+- Pipeline Telemetry panel: `PipelineTelemetry` in `Home.tsx` — desktop-only (`hidden lg:flex`), mouse parallax via `useMotionValue`/`useTransform`.
+
+**Why:** These patterns were battle-tested across the full redesign; consistent application prevents regressions on future edits.
+
 ## InsightsPostPage article structure
 - Each article has: `slug`, `title`, `description` (≤160 chars, for meta), `category`, `readTime`, `date`, `image`, `lead`, `sections[]`, `faq[]`
 - `description` field was added — used for SEO meta and Article schema

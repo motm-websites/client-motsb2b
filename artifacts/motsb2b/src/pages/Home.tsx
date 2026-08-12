@@ -863,39 +863,69 @@ export function Home() {
         />
 
         <div className="relative z-10 max-w-[1280px] mx-auto px-6 pt-16 pb-8">
-          {/* 4 large stats */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px border border-white/[0.07] rounded-2xl overflow-hidden mb-0">
-            {[
-              { value: 140, suffix: "+", label: "Businesses Supported", detail: "EPC, manufacturing, automation, export, trading" },
-              { value: 100, suffix: "+", label: "Team Members", detail: "Researchers, outreach, email, LinkedIn, coordinators" },
-              { text: "B2B", suffix: "\u00a0Only", label: "Industrial Specialist", detail: "Exclusively engineering & industrial B2B" },
-              { text: "Full", suffix: "\u00a0Cycle", label: "Strategy + Execution", detail: "Research through pipeline management" },
-            ].map((stat, idx) => (
+          {/* 4 large stats — overflow-visible so nothing clips at any breakpoint */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/[0.07] rounded-2xl overflow-hidden mb-0">
+            {([
+              { kind: "num", value: 140, suffix: "+", label: "Businesses Supported", detail: "EPC, manufacturing, automation, export, trading" },
+              { kind: "num", value: 100, suffix: "+", label: "Team Members", detail: "Researchers, outreach, email, LinkedIn, coordinators" },
+              { kind: "text", top: "B2B", bottom: "Only", label: "Industrial Specialist", detail: "Exclusively engineering & industrial B2B" },
+              { kind: "text", top: "Full", bottom: "Cycle", label: "Strategy + Execution", detail: "Research through pipeline management" },
+            ] as Array<
+              | { kind: "num"; value: number; suffix: string; label: string; detail: string }
+              | { kind: "text"; top: string; bottom: string; label: string; detail: string }
+            >).map((stat, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="bg-[#0e0e0e] px-8 py-10 border-r border-b border-white/[0.06] last:border-r-0 lg:[&:nth-child(2)]:border-r lg:[&:nth-child(3)]:border-r lg:[&:nth-child(4)]:border-r-0 [&:nth-child(odd)]:border-r [&:nth-child(3)]:border-b-0 [&:nth-child(4)]:border-b-0"
+                className="bg-[#0e0e0e] px-5 py-7 sm:px-7 sm:py-9 border-r border-b border-white/[0.06] [&:nth-child(2)]:border-r lg:[&:nth-child(2)]:border-r [&:nth-child(3)]:border-b-0 [&:nth-child(4)]:border-r-0 [&:nth-child(4)]:border-b-0 lg:[&:nth-child(3)]:border-r lg:[&:nth-child(4)]:border-r-0"
               >
-                <div
-                  className="text-[clamp(2.8rem,5vw,4.5rem)] font-bold leading-none mb-2 tabular-nums"
-                  style={{
-                    backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }}
-                >
-                  {"value" in stat ? (
+                {stat.kind === "num" ? (
+                  <div
+                    className="font-bold leading-none mb-2 tabular-nums"
+                    style={{
+                      fontSize: "clamp(2.1rem, 4vw, 3.8rem)",
+                      backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                    }}
+                  >
                     <CountUp end={stat.value} suffix={stat.suffix} />
-                  ) : (
-                    <span>{stat.text}{stat.suffix}</span>
-                  )}
-                </div>
-                <div className="text-white font-semibold text-lg mb-1">{stat.label}</div>
-                <div className="text-white/38 text-sm leading-snug">{stat.detail}</div>
+                  </div>
+                ) : (
+                  <div className="leading-none mb-2">
+                    <div
+                      className="font-bold"
+                      style={{
+                        fontSize: "clamp(2rem, 3.8vw, 3.6rem)",
+                        backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        backgroundClip: "text",
+                      }}
+                    >
+                      {stat.top}
+                    </div>
+                    <div
+                      className="font-semibold"
+                      style={{
+                        fontSize: "clamp(1.1rem, 2.2vw, 2rem)",
+                        backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        backgroundClip: "text",
+                        opacity: 0.8,
+                      }}
+                    >
+                      {stat.bottom}
+                    </div>
+                  </div>
+                )}
+                <div className="text-white font-semibold text-base sm:text-lg mb-1 leading-snug">{stat.label}</div>
+                <div className="text-white/38 text-xs sm:text-sm leading-snug">{stat.detail}</div>
               </motion.div>
             ))}
           </div>
@@ -940,7 +970,7 @@ export function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.55 }}
-              className="lg:row-span-2 rounded-2xl border border-border bg-white p-9 shadow-[0_2px_12px_rgba(0,0,0,0.06)] hover:border-primary/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] transition-all flex flex-col gap-6"
+              className="lg:row-span-2 rounded-2xl border border-border bg-white p-9 card-premium flex flex-col gap-6"
             >
               <div
                 className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0"
@@ -980,7 +1010,7 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: 0.08 + idx * 0.07 }}
-                className="rounded-2xl border border-border bg-white p-7 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/40 hover:shadow-[0_14px_36px_rgba(0,0,0,0.09)] transition-all flex flex-col gap-4"
+                className="rounded-2xl border border-border bg-white p-7 card-premium flex flex-col gap-4"
               >
                 <div className="flex items-center gap-3">
                   <div
@@ -1256,7 +1286,7 @@ export function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-80px" }}
                   transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}
-                  className="flex-1 rounded-2xl border border-border bg-white p-7 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/35 hover:shadow-[0_14px_36px_rgba(0,0,0,0.09)] transition-all"
+                  className="flex-1 rounded-2xl border border-border bg-white p-7 card-premium"
                 >
                   <span className="text-eyebrow mb-3 block">{card.label}</span>
                   <h3 className="font-sans font-semibold text-foreground text-lg mb-3 leading-snug">{card.title}</h3>
@@ -1275,7 +1305,7 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
-                className="rounded-xl border border-border bg-white p-6 hover:border-primary/35 hover:shadow-[0_10px_28px_rgba(0,0,0,0.08)] transition-all"
+                className="rounded-xl border border-border bg-white p-6 card-premium"
               >
                 <div
                   className="w-8 h-8 rounded-lg flex items-center justify-center mb-4"
@@ -1471,7 +1501,7 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.06 }}
-                className="rounded-2xl border border-border bg-white overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] transition-all flex flex-col"
+                className="rounded-2xl border border-border bg-white overflow-hidden card-premium flex flex-col"
               >
                 {/* Image */}
                 <div className="aspect-video shrink-0 overflow-hidden">
@@ -1557,7 +1587,7 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-white flex flex-col shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] transition-all overflow-hidden"
+                className="rounded-2xl border border-border bg-white flex flex-col card-premium overflow-hidden"
               >
                 <ImagePanel
                   entry={images[cs.imageId]}
@@ -1622,7 +1652,7 @@ export function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-2xl border border-border bg-white flex flex-col shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:border-primary/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.10)] transition-all overflow-hidden group"
+                className="rounded-2xl border border-border bg-white flex flex-col card-premium overflow-hidden group"
               >
                 <Link href={`/insights/${post.slug}`} className="block shrink-0">
                   <ImagePanel

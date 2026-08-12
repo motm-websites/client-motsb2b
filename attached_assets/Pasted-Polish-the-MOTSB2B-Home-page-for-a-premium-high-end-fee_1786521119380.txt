@@ -1,0 +1,21 @@
+Polish the MOTSB2B Home page for a premium, high-end feel and fix a critical bug. Keep ALL copy, layout structure, real case-study numbers, and no pricing. Make these changes directly and completely without asking questions.
+
+## BUG FIX (critical)
+In the black STAT BAND ("140+ / 100+ / B2B Only / Full Cycle"), the text is being CLIPPED — "B2B Only" shows as "B2B On" and "Full Cycle" as "Full Cyc". Fix so nothing truncates at any width: reduce the giant number font-size with clamp(), give each stat its own column with enough width, allow labels to wrap cleanly, add overflow-visible, and test at 1280/768/375px. The word-based stats ("B2B Only", "Full Cycle") should size DOWN to fit — they must never clip.
+
+## PREMIUM POLISH — apply site-wide
+1. CARDS: replace flat thin-border cards everywhere with layered premium cards — pure white bg, soft large-blur low-opacity shadow, subtle border, and on hover: lift (translateY -6px), red-orange gradient border glow, smooth 300ms transition. Give every card real depth.
+2. ENTRY MOTION: add Framer Motion whileInView reveals to EVERY section — fade + 24px rise, staggered children (0.08s), trigger once. Nothing should just pop in flat.
+3. COUNT-UP: the big stat numbers (140+, 100+) count up from 0 when the black band scrolls into view.
+4. BACKGROUND TEXTURE (this is what makes it feel premium, not flat):
+   - Add a faint blueprint grid pattern (~3% opacity, thin lines) in section backgrounds.
+   - Add a ~2.5% film-grain/noise overlay across the whole page.
+   - Add faint red-orange radial gradient washes (very low opacity) behind key sections for depth.
+5. BLACK BLOCKS (stat band + "Specialist/Accountable/Embedded" quote): fill the dead space with a SLOWLY drifting blueprint grid + a faint floating particle/dot field + a soft red-orange glow behind the text. Make these blocks feel alive, not static.
+6. DRIFTING ORBS: behind the hero and the final CTA, add 2–3 large blurred red-orange gradient orbs that drift slowly and continuously (subtle, low opacity).
+7. HERO TELEMETRY PANEL: if the right-side animated pipeline/funnel panel from the previous prompt is missing or weak, build it now — a light-glass panel showing Leads → Qualified → Meetings → Pipeline with ticking count-up numbers and a pulsing red-orange dot on the active stage, gentle parallax on mouse move. Desktop only; collapses on mobile. This is the signature "wow" element.
+8. SCROLL PROGRESS: thin red-orange gradient bar fixed at the very top, fills as you scroll.
+9. BUTTONS: primary CTAs get a subtle magnetic hover + gradient shine sweep.
+
+## QUALITY BAR
+Do NOT touch the hero heading or rotating word. Respect prefers-reduced-motion (disable drift/parallax/orbs, keep fades). Zero console errors. Fully responsive 375/768/1280 — re-audit that NO text clips or overlaps, especially the stat band. No large empty gaps. Then STOP.
