@@ -1,0 +1,94 @@
+Build the 10 MOTSB2B INDUSTRY PAGES with full content. KEEP all existing animations, effects, smooth scroll, reveals, parallax, theme, header/footer, and popup/lead form exactly as-is — reuse existing components. NO pricing figures, NO invented statistics or percentages (no "x%"/"x times" — use qualitative labels or REAL case numbers only), NO fabricated named testimonials, NO fake certifications. Real case-study numbers exact. Make these changes directly and completely without asking questions.
+
+## SHARED RULES (all 10 pages)
+- Reuse existing nav/footer/animations/card styles/black block/lead form.
+- Each page: self-referencing canonical, unique meta title/description, semantic H1/H2/H3, WebP hero (alt "[action] — [Industry] — MOTSB2B"), lazy-load below fold, Service + FAQ schema.
+- Hero: left copy + CTA, right-side supporting graphic (NO fake-number panels). Below hero: trust badge strip.
+- Case studies: ONLY the 5 real ones (EPC & Environmental 127 convos/92% follow-up; Precision Component Mfg 150+ leads/$2.5M+; Industrial Automation Enterprise ABM; Belt/Export 300+ researched/120+ qualified; Steel & Alloy 70+ customers/~30% growth). Pick 2–3 most relevant per page; repeats fine; never invent.
+- Testimonials: generic non-attributed placeholders ("B2B Manufacturing Client" etc.), look complete/live, no "coming soon"/draft tags.
+- Certifications/Compliance callouts (Types 2 & 3): use ONLY true statements — "Powered by MOTM Technologies", manual data verification, trusted B2B data sources, secure data handling. NO invented ISO/certification badges.
+- Word count 1,000–1,400 per page.
+- CRITICAL: rotate the 4 templates so no two adjacent pages are structurally identical (avoid thin/duplicate content).
+
+## TEMPLATE ASSIGNMENT
+1 Manufacturing & Industrial Machinery → TYPE 1
+2 Precision Manufacturing & Engineering → TYPE 2
+3 Pumps, Valves & Compressors → TYPE 3
+4 Energy & Renewables → TYPE 4
+5 Electronics & Electricals → TYPE 1
+6 Industrial & Professional Services → TYPE 2
+7 B2B Technology & SaaS → TYPE 3
+8 Packaging Equipment → TYPE 4
+9 Engineering Products → TYPE 2
+10 Machinery & Capital Equipment → TYPE 1
+
+TYPE 1 order: Hero → Challenges → Sub-Vertical Breakout table → How We Help (5 cards) → Growth Outcomes (4 cards) → Case Studies → FAQs → CTA+Footer
+TYPE 2 order: Hero → ICP-by-role table → How We Help (4 cards) → Certifications & Compliance callout → Growth Outcomes (4 cards) → Case Studies → FAQs → CTA+Footer
+TYPE 3 order: Hero → Project & Tender Cycle narrative block → How We Help (5 cards) → Compliance/Regulatory callout → Growth Outcomes (3 cards) → Case Studies → FAQs → CTA+Footer
+TYPE 4 order: Hero (shorter, growth-toned) → Comparison table: Traditional Agency vs MOTSB2B → How We Help (4 cards) → Growth Outcomes (3 cards) → Case Studies → FAQs → CTA+Footer
+
+## PAGE 1 — /industries/manufacturing-industrial-machinery (TYPE 1)
+Meta Title: B2B Lead Generation Services for Manufacturing and Industrial Machinery Companies | MOTSB2B
+Meta Desc: Generate qualified B2B leads for manufacturing and industrial machinery companies by connecting with key decision-makers, identifying high-value prospects, and building a stronger sales pipeline.
+H1: India's Leading B2B Lead Generation Agency for Manufacturing and Industrial Machinery Companies
+H2: Transform Your Manufacturing & Industrial Machinery Business With Data-Driven Sales Growth
+Intro + CTA "Get More B2B Manufacturing Opportunities". Use the full Challenges (5 cards), How We Help (5 cards), Growth Outcomes (4 cards) content from the source doc for this industry. Case studies: Precision Component + Industrial Automation. FAQs. CTA: Discuss Your Growth Opportunities With Our Experts.
+
+## PAGE 2 — /industries/precision-manufacturing-engineering (TYPE 2)
+Meta Title: B2B Lead Generation for Precision Manufacturing & Engineering Companies | MOTSB2B
+Meta Desc: Qualified B2B lead generation, ABM and appointment setting for precision manufacturing and engineering firms — reach technical buyers and build a predictable pipeline.
+H1: B2B Growth Solutions for Precision Manufacturing & Engineering Companies
+H2: Reach Technical Decision-Makers and Build a Predictable Pipeline
+ICP-by-role table (procurement, design/engineering heads, quality, plant, C-suite — role + what they care about + how we engage). How We Help (4 cards: Lead Gen, ABM, Market Research & Account Mapping, Sales Pipeline Development). Certifications & Compliance callout (true statements only). Growth Outcomes (4). Case studies: Precision Component Mfg + EPC. FAQs. CTA.
+
+## PAGE 3 — /industries/pumps-valves-compressors (TYPE 3)
+Meta Title: B2B Lead Generation for Pumps, Valves & Compressors Companies | MOTSB2B
+Meta Desc: Targeted B2B lead generation and appointment setting for pump, valve and compressor manufacturers — connect with plant, project and procurement decision-makers.
+H1: B2B Growth Solutions for Pumps, Valves & Compressors Companies
+Project & Tender Cycle narrative block (long capital-equipment buying cycles, tenders, multi-stakeholder). How We Help (5 cards). Compliance/Regulatory callout (true only). Growth Outcomes (3). Case studies: Industrial Automation + Belt/Export. FAQs. CTA.
+
+## PAGE 4 — /industries/energy-renewables (TYPE 4)
+Meta Title: B2B Lead Generation for Energy & Renewables Companies | MOTSB2B
+Meta Desc: Build a qualified B2B pipeline in energy and renewables — reach EPC, utility and project decision-makers with targeted outreach and account-based marketing.
+H1: B2B Growth for Energy & Renewables Companies (shorter growth-toned hero)
+Comparison table: Traditional Agency vs MOTSB2B (no pricing). How We Help (4). Growth Outcomes (3). Case studies: EPC & Environmental + Industrial Automation. FAQs. CTA.
+
+## PAGE 5 — /industries/electronics-electricals (TYPE 1)
+Meta Title: B2B Lead Generation for Electronics & Electricals Companies | MOTSB2B
+Meta Desc: Generate qualified B2B leads for electronics and electricals manufacturers — reach OEM, industrial and procurement buyers and build a stronger sales pipeline.
+H1: India's B2B Lead Generation Agency for Electronics & Electricals Companies
+Challenges (5) → Sub-Vertical Breakout table (components, industrial electricals, control/automation, OEM supply) → How We Help (5) → Growth Outcomes (4) → Case studies: Precision Component + Industrial Automation → FAQs → CTA.
+
+## PAGE 6 — /industries/industrial-professional-services (TYPE 2)
+Meta Title: B2B Lead Generation for Industrial & Professional Services Firms | MOTSB2B
+Meta Desc: Qualified B2B lead generation and appointment setting for industrial and professional services firms — reach the right buyers and grow a predictable pipeline.
+H1: B2B Growth Solutions for Industrial & Professional Services Firms
+ICP-by-role table → How We Help (4) → Certifications & Compliance callout (true only) → Growth Outcomes (4) → Case studies: EPC + Steel & Alloy → FAQs → CTA.
+
+## PAGE 7 — /industries/b2b-technology-saas (TYPE 3)
+Meta Title: B2B Lead Generation & ABM for B2B Technology & SaaS Companies | MOTSB2B
+Meta Desc: Targeted B2B lead generation, ABM and SDR support for technology and SaaS companies — reach decision-makers and accelerate qualified pipeline.
+H1: B2B Growth Solutions for Technology & SaaS Companies
+Buying/evaluation-cycle narrative block (eval cycles, buying committees, POCs). How We Help (5). Compliance/data-handling callout (true only). Growth Outcomes (3). Case studies: Industrial Automation + Precision Component. FAQs. CTA.
+
+## PAGE 8 — /industries/packaging-equipment (TYPE 4)
+Meta Title: B2B Lead Generation for Packaging Equipment Companies | MOTSB2B
+Meta Desc: Build a qualified B2B pipeline for packaging equipment manufacturers — reach FMCG, pharma and industrial buyers with targeted outreach and ABM.
+H1: B2B Growth for Packaging Equipment Companies (shorter growth-toned hero)
+Comparison table: Traditional Agency vs MOTSB2B (no pricing) → How We Help (4) → Growth Outcomes (3) → Case studies: Precision Component + Belt/Export → FAQs → CTA.
+
+## PAGE 9 — /industries/engineering-products (TYPE 2)
+Meta Title: B2B Lead Generation for Engineering Products Companies | MOTSB2B
+Meta Desc: Accelerate sales for your engineering products business with B2B lead generation, appointment setting, ABM, sales outsourcing and market research across India.
+H1: B2B Growth Solutions for Engineering Products Companies
+H2: Drive Qualified B2B Leads & Accelerate Sales for Your Engineering Products Business
+Use the source doc's content: Key Decision-Makers table (ICP-by-role), Solutions "How We Help" (6→condense to 4–5: Lead Gen, Appointment Setting, ABM, Market Research & Account Mapping, Sales Outsourcing, Digital Visibility), Certifications & Compliance callout (true only), Growth Outcomes (4: more qualified leads / accelerate sales cycles / increase market visibility / sustainable revenue). Case studies: Precision Component + EPC. FAQs. CTA.
+
+## PAGE 10 — /industries/machinery-capital-equipment (TYPE 1)
+Meta Title: B2B Lead Generation for Machinery & Capital Equipment Companies | MOTSB2B
+Meta Desc: Generate qualified B2B leads for machinery and capital equipment manufacturers — navigate long buying cycles and reach the decision-makers who control purchases.
+H1: India's B2B Lead Generation Agency for Machinery & Capital Equipment Companies
+Challenges (5) → Sub-Vertical Breakout table → How We Help (5) → Growth Outcomes (4) → Case studies: Industrial Automation + Precision Component → FAQs → CTA.
+
+## QUALITY BAR
+Verify the 10 pages use their assigned templates and are visibly structurally different (rotate 1-2-3-4-1-2-3-4-2-1). All animations preserved. No pricing, no "x%"/invented stats, no fake testimonials, no fake certifications. Real case numbers exact. Distinct from motm.tech (domestic commercial, not corporate). Responsive 375/768/1280, no clipped text, no stray hover lines, schema valid, canonicals self-referencing. Zero console errors. Then STOP.

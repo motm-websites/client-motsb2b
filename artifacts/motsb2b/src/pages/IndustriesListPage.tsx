@@ -17,6 +17,7 @@ const INDUSTRIES = [
   { label: "B2B Technology & SaaS",                    slug: "b2b-technology-saas",                   icon: Monitor },
   { label: "Packaging Equipment",                      slug: "packaging-equipment",                   icon: Package },
   { label: "Engineering Products",                     slug: "engineering-products",                  icon: Wrench },
+  { label: "Machinery & Capital Equipment",            slug: "machinery-capital-equipment",           icon: Factory },
 ];
 
 export function IndustriesListPage() {
