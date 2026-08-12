@@ -1,0 +1,95 @@
+Build the 6 MOTSB2B SERVICE PAGES with full content. KEEP all existing animations, effects, smooth scroll, reveals, parallax, theme, header/footer, and the popup/lead form exactly as-is — reuse existing components. Real case-study numbers exact. NO pricing figures, NO invented statistics or percentages, NO fabricated named testimonials. Make these changes directly and completely without asking questions.
+
+## SHARED RULES FOR ALL 6 PAGES
+- Reuse the existing nav, footer, animation system, card styles, black-block style, and lead form.
+- Each page: self-referencing canonical, unique meta title/description (given below), semantic H1/H2/H3, WebP hero graphic with alt pattern "[action] — [Service] — MOTSB2B", lazy-load below-fold, Service schema markup + FAQ schema where FAQs exist.
+- Hero on every service page: left copy + CTA, right-side supporting GRAPHIC/illustration (NOT a figures/telemetry panel — no fake numbers). Below hero: trust badge strip.
+- Case-study blocks: use ONLY the 5 real case studies (EPC & Environmental — 127 EPC conversations/92% follow-up; Precision Component Mfg MNC — 150+ leads/$2.5M+ pipeline; Industrial Automation — Enterprise ABM; Industrial Belt — Export, 300+ researched/120+ qualified; Steel & Alloy — 70+ customers/~30% growth). Pick the 2–3 most relevant per page; repeats across pages are fine. Never invent numbers.
+- Testimonials: generic, non-attributed placeholders (e.g. "B2B Manufacturing Client") — look complete/live, no "coming soon", no draft tags. Same as homepage.
+- Word count target 1,200–1,600 per page.
+- CRITICAL: the 6 pages must use DIFFERENT section templates (below) so they are NOT thin/duplicate content.
+
+## TEMPLATE ASSIGNMENT (rotate so no two adjacent pages match)
+- Lead Generation → TYPE 1
+- Appointment Setting → TYPE 2
+- Account-Based Marketing → TYPE 3
+- Sales Outsourcing → TYPE 2
+- Market Research & Account Mapping → TYPE 1
+- Digital Visibility & Authority → TYPE 3
+
+TYPE 1 order: Hero+Trust → Why Businesses Choose Us → Our Framework (cards) → What's Included (click-to-reveal accordion, content shows on right) → Why Partner With Us → Case Studies → Testimonials → Final CTA+Footer
+TYPE 2 order: Hero+Trust → By The Numbers (use REAL case metrics only, no invented stats) → Coverage table → Our Framework (condensed 4–5 step timeline) → Why Partner With Us → Case Studies + Testimonials (combined spotlight) → Final CTA+Footer
+TYPE 3 order: Hero+Trust → Case Study Spotlight → Old Way vs Our Way (comparison table, NO pricing) → What We Deliver → Our Framework → Why Partner With Us → FAQs → Final CTA+Footer
+
+## PAGE 1 — /services/b2b-lead-generation (TYPE 1)
+Meta Title: B2B Lead Generation Services | India | MOTSB2B
+Meta Desc: Get more qualified B2B leads through targeted outreach, verified prospect data, and personalized campaigns designed to grow your pipeline.
+H1: Top B2B Lead Generation Services in India
+H2: Find the Right Sales Prospects and Improve Conversion Rates
+Intro: Finding the right buyers shouldn't be difficult. We research, verify, and connect you with decision-makers who genuinely match your ideal customer profile, helping your team build a stronger, more predictable sales pipeline.
+CTA: Get Qualified Leads.
+"Why Businesses Choose Our Outsourced Lead Generation": lead line "We create opportunities through personalized outreach—not purchased databases or generic cold emails." Then a horizontal approach strip: ICP definition · Account research · Decision-maker identification · Outreach · Qualification · Meeting generation · Sales feedback.
+Framework cards (6): Understand Your Business / Identify Your ICP / Build High-Quality Prospects / Multi-Channel Outreach / Lead Qualification / Reporting & Optimization — with the descriptions from the source doc.
+What's Included (click-to-reveal accordion, selected item content shows on the right): Strategic Planning, Prospect Research, Email Copywriting, LinkedIn Outreach, CRM Updates, Performance Reports — each with its one-line benefit from the doc.
+Why Partner With Us (4): Dedicated Specialists / Tailored Strategy / Transparent Reporting / Scalable Growth.
+Case Studies: EPC & Environmental + Precision Component Mfg. Testimonials: 2–3 generic. Final CTA: Book a Growth Consultation.
+
+## PAGE 2 — /services/b2b-appointment-setting (TYPE 2)
+Meta Title: B2B Appointment Setting Services in India | Book Qualified Sales Meetings
+Meta Desc: Generate qualified meetings with B2B appointment setting services in India. We connect with decision-makers, qualify prospects, and grow your sales pipeline.
+H1: Top B2B Appointment Setting Services in India
+H2: Turn Qualified Prospects into Sales Meetings
+Intro (from doc): booking qualified meetings with the right decision-makers, targeted outreach + qualification so sales teams spend time on meaningful conversations.
+CTA: Book Qualified Meetings.
+"By The Numbers": use ONLY real case metrics (e.g. 127 conversations, 92% follow-up, 150+ leads) — no invented figures.
+Coverage table: "Why Generic Lead-Gen Agencies Don't Work for Appointment Setting" — two columns (why generic fails / our approach).
+Framework condensed timeline (7 steps compressed to 4–5 visually): Discovery & Sales Strategy → Define ICP → Build Target List → Reach Decision-Makers → Qualify → Schedule → Performance Insights.
+Why Partner With Us (4): Experienced Appointment-Setting Specialists / Qualified Leads Not Just Contacts / Data-Driven Reporting / Scalable Appointment Setting.
+Combined Case Studies + Testimonials spotlight (real cases + generic reviews). Final CTA: Book a Growth Consultation.
+
+## PAGE 3 — /services/account-based-marketing (TYPE 3)
+Meta Title: Account-Based Marketing Services in India | MOTSB2B
+Meta Desc: Grow your B2B pipeline with ABM services in India. Identify target accounts, engage decision-makers, and launch personalized campaigns that drive growth.
+H1: Top Account-Based Marketing Services in India
+H2: Personalized ABM Strategies Built for B2B Growth
+Intro: help B2B businesses identify, engage, and convert high-value accounts through data-driven ABM.
+CTA: Build Your Account Strategy.
+IMPORTANT: the source doc lists "x% / x times" placeholder stats — DO NOT render invented percentages. Replace that "Results" block with qualitative outcome statements OR real case metrics only.
+Case Study Spotlight: Industrial Automation Enterprise ABM (+ Precision Component).
+Old Way vs Our Way comparison table (broad outreach vs targeted ABM) — NO pricing.
+What We Deliver: data-driven account selection, personalized campaigns, decision-maker engagement, end-to-end execution, transparent reporting.
+Our Framework: ABM coverage across growth stages (targeting → engagement → conversion → expansion) as a table/steps.
+Why Partner With Us (5): Data-Driven Account Selection / Personalized Campaign Strategy / B2B Sales Expertise / End-to-End ABM Execution / Transparent Reporting.
+FAQs (ABM objections). Final CTA: Book a Growth Consultation.
+
+## PAGE 4 — /services/sales-outsourcing (TYPE 2)
+Meta Title: B2B Sales Outsourcing Services in India | MOTSB2B
+Meta Desc: Scale your sales with outsourced B2B specialists managing prospecting, outreach, qualification, and pipeline — an expert team working as an extension of yours.
+H1: B2B Sales Outsourcing Services in India
+H2: An Embedded Outbound Sales Team, Without the Hiring Overhead
+Intro: experienced B2B professionals managing prospecting, lead qualification, follow-ups and pipeline management as an extension of your team.
+CTA: Build Your Sales Engine.
+By The Numbers (real case metrics only) → Coverage table (what an outsourced team covers vs in-house gaps, no pricing) → Framework condensed timeline (onboarding → ICP → prospecting → outreach → qualification → pipeline handoff → reporting) → Why Partner With Us (4) → Combined Case Studies + Testimonials (Steel & Alloy + Belt/Export) → Final CTA: Book a Growth Consultation.
+
+## PAGE 5 — /services/market-research-account-mapping (TYPE 1)
+Meta Title: B2B Market Research & Account Mapping Services in India | MOTSB2B
+Meta Desc: Data-driven B2B market research and account mapping — ICP definition, TAM/account universe, decision-maker mapping and opportunity research to focus your sales.
+H1: B2B Market Research & Account Mapping Services in India
+H2: Target the Right Accounts Before You Spend a Rupee on Outreach
+Intro: analyze industries, markets, competitors and buying organizations to identify high-potential accounts and map decision-makers.
+CTA: Map Your Market.
+Why Businesses Choose Us → Framework cards (ICP definition / account universe build / decision-maker mapping / importer & competitor research / opportunity research / validation) → What's Included accordion → Why Partner With Us → Case Studies (Belt/Export 300+ researched/120+ qualified + EPC) → Testimonials → Final CTA: Book a Growth Consultation.
+
+## PAGE 6 — /services/digital-visibility-authority (TYPE 3)
+Meta Title: B2B Digital Visibility & Authority Support in India | MOTSB2B
+Meta Desc: Strengthen your B2B brand's online presence with strategic content, search visibility, and LinkedIn authority that turns digital interest into qualified conversations.
+H1: B2B Digital Visibility & Authority Support in India
+H2: Turn Digital Interest into Qualified Sales Conversations
+Intro: strengthen online presence through strategic content, improved search visibility and targeted digital campaigns that position the brand as a trusted industry partner.
+CTA: Strengthen Your Authority.
+Case Study Spotlight → Old Way vs Our Way (invisible online vs authority-led inbound, no pricing) → What We Deliver (content strategy, search visibility, LinkedIn authority, thought leadership, digital lead nurturing) → Our Framework → Why Partner With Us → FAQs → Final CTA: Book a Growth Consultation.
+
+## QUALITY BAR
+Every page uses its assigned template — verify the 6 pages are visibly structurally different. All animations preserved. No pricing, no invented stats/percentages, no fake named testimonials, real case numbers exact. Distinct from motm.tech (commercial, not corporate). Responsive 375/768/1280, no clipped text, no stray hover lines, schema valid, canonicals self-referencing. Zero console errors. Then STOP.
+
+In the ABM "Results" block, remove all "x%" and "x times" placeholders completely. Do NOT display any number that is not a real MOTSB2B case-study figure. Use qualitative labels (e.g. "Precise Account Targeting", "Higher Engagement", "Stronger Marketing ROI", "High-Value Accounts Identified") with descriptive sub-text and NO numeric value, unless a real case number genuinely applies.
