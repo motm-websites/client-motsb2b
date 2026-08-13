@@ -36,7 +36,7 @@ export const posts = [
     slug: "pipeline-generation-for-engineering-firms",
     title: "pipeline generation for engineering firms",
     excerpt: "Struggling to build consistent B2B pipeline for your engineering business? MOTSB2B combines strategy, execution, and accountability to generate qualified pipeline for Indian engineering firms.…",
-    date: "2026-08-12",
+    date: "2026-08-13",
     category: "Landing",
     readTime: "15 min",
     icon: TrendingDown,
