@@ -13,6 +13,16 @@ import { SEO } from "@/components/SEO";
 
 export const posts = [
   {
+    slug: "b2b-sales-outsourcing-india",
+    title: "B2B sales outsourcing India",
+    excerpt: "Learn what B2B sales outsourcing means for Indian manufacturers, the real pros and cons, and how to decide if outsourced sales execution fits your business. Practical guidance from MOTSB2B.",
+    date: "2026-08-13",
+    category: "Article",
+    readTime: "11 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "pipeline-generation-for-engineering-firms",
     title: "pipeline generation for engineering firms",
     excerpt: "Struggling to build consistent B2B pipeline for your engineering business? MOTSB2B combines strategy, execution, and accountability to generate qualified pipeline for Indian engineering firms.…",
