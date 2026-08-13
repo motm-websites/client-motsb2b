@@ -13,6 +13,16 @@ import { SEO } from "@/components/SEO";
 
 export const posts = [
   {
+    slug: "b2b-lead-generation-for-industrial-companies-in-india",
+    title: "B2B lead generation for industrial companies in India",
+    excerpt: "Learn how Indian engineering and manufacturing companies can build a qualified B2B pipeline. Proven strategies, industry-specific tactics, and accountable execution from MOTSB2B.",
+    date: "2026-08-13",
+    category: "Guide",
+    readTime: "17 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-sales-outsourcing-india",
     title: "B2B sales outsourcing India",
     excerpt: "Learn what B2B sales outsourcing means for Indian manufacturers, the real pros and cons, and how to decide if outsourced sales execution fits your business. Practical guidance from MOTSB2B.",

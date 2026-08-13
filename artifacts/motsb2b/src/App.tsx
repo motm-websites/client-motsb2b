@@ -35,6 +35,7 @@ import { InsightsPostPage } from '@/pages/InsightsPostPage';
 import { Contact } from '@/pages/Contact';
 import PipelineGenerationForEngineeringFirmsPage from '@/pages/PipelineGenerationForEngineeringFirmsPage';
 import B2bSalesOutsourcingIndiaPage from '@/pages/B2bSalesOutsourcingIndiaPage';
+import B2bLeadGenerationForIndustrialCompaniesInIndiaPage from '@/pages/B2bLeadGenerationForIndustrialCompaniesInIndiaPage';
 
 const queryClient = new QueryClient();
 
@@ -111,6 +112,7 @@ function Router() {
             </Route>
             <Route path="/pipeline-generation-for-engineering-firms" component={PipelineGenerationForEngineeringFirmsPage} />
             <Route path="/b2b-sales-outsourcing-india" component={B2bSalesOutsourcingIndiaPage} />
+            <Route path="/b2b-lead-generation-for-industrial-companies-in-india" component={B2bLeadGenerationForIndustrialCompaniesInIndiaPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
