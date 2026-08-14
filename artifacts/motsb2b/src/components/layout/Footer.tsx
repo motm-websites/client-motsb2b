@@ -18,7 +18,6 @@ const COMPANY_LINKS = [
   { href: "/resources/model-comparison", label: "Model Comparison" },
   { href: "/resources/insights",   label: "Insights" },
   { href: "/about/our-team",       label: "Our Team" },
-  { href: "/about/careers",        label: "Careers" },
   { href: "/contact",              label: "Contact" },
 ];
 

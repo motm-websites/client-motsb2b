@@ -33,7 +33,7 @@ export function BrandMark({ size = "default", className = "" }: BrandMarkProps) 
       aria-label="MOTSB2B — B2B Growth & Sales Execution"
     >
       <img
-        src="/logo-mark.jpeg"
+        src="/logo-mark.png"
         alt="MOTSB2B"
         className="h-8 w-auto object-contain"
       />

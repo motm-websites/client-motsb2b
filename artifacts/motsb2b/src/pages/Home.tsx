@@ -867,7 +867,7 @@ export function Home() {
         {/* Full-bleed background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/images/hero-poster.webp')" }}
+          style={{ backgroundImage: "url('/images/hero-poster.png')" }}
           aria-hidden="true"
         />
         {/* Dark scrim */}
@@ -1402,44 +1402,6 @@ export function Home() {
               — MOTSB2B operating principle
             </cite>
           </motion.div>
-
-          {/* 4 stat cards — glass-style on dark */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              { stat: "140+", label: "Businesses Supported", detail: "Across EPC, manufacturing, automation, export, and trading." },
-              { stat: "100+", label: "Team Members", detail: "A cross-functional team — researchers, outreach, email, LinkedIn, and coordinators." },
-              { stat: "B2B Only", label: "Industrial Specialist", detail: "We operate exclusively in engineering, manufacturing, and industrial B2B." },
-              { stat: "Full Cycle", label: "Strategy + Execution", detail: "Research, targeting, outreach, follow-up, qualification, and pipeline management — in one engagement." },
-            ].map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="rounded-xl p-7"
-                style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.09)",
-                  backdropFilter: "blur(10px)",
-                }}
-              >
-                <div
-                  className="text-2xl font-bold mb-2"
-                  style={{
-                    backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }}
-                >
-                  {item.stat}
-                </div>
-                <div className="text-white font-semibold text-base mb-2">{item.label}</div>
-                <p className="text-white/40 text-sm leading-relaxed">{item.detail}</p>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -1479,18 +1441,6 @@ export function Home() {
               >
                 <ParallaxCardImage entry={images[cs.imageId]} aspectClass="aspect-video" />
                 <div className="p-7 flex flex-col flex-1">
-                  <div
-                    className="text-[clamp(2rem,3.5vw,2.8rem)] font-bold leading-none mb-3 tabular-nums"
-                    style={{
-                      backgroundImage: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      backgroundClip: "text",
-                      opacity: 0.9,
-                    }}
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </div>
                   <h3 className="font-sans font-bold text-foreground text-xl mb-1 leading-snug">{cs.sector}</h3>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9a9a9a] mb-5 block">{cs.tag}</span>
                   <p className="text-[#3a3a3a] text-sm leading-relaxed flex-1 mb-6">{cs.headline}</p>

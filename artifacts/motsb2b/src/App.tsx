@@ -67,9 +67,6 @@ function Router() {
             <Route path="/about/our-team">
               <PageTransition locationKey="about-team"><AboutSubPage /></PageTransition>
             </Route>
-            <Route path="/about/careers">
-              <PageTransition locationKey="about-careers"><AboutSubPage /></PageTransition>
-            </Route>
             <Route path="/about">
               <PageTransition locationKey="about"><About /></PageTransition>
             </Route>

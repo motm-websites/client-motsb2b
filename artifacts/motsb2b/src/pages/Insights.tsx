@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { TrendingDown, Target, Users } from "lucide-react";
+import { TrendingDown, Target, Users, type LucideIcon } from "lucide-react";
 import { ImagePanel } from "@/components/ImagePanel";
-import { images } from "@/data/images";
+import { images, type ImageEntry } from "@/data/images";
 import { SEO } from "@/components/SEO";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -11,16 +11,31 @@ import { SEO } from "@/components/SEO";
 // content-publishing pipeline. The icon and image fields are additive.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const posts = [
+type Post = {
+  slug: string;
+  /** Optional override for posts whose full article lives outside /insights/:slug */
+  href?: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  category: string;
+  readTime: string;
+  icon: LucideIcon;
+  image: ImageEntry;
+};
+
+export const posts: Post[] = [
   {
     slug: "pipeline-generation-for-engineering-firms",
-    title: "pipeline generation for engineering firms",
+    // Full pSEO article lives at its own top-level route, not /insights/:slug
+    href: "/pipeline-generation-for-engineering-firms",
+    title: "Pipeline Generation for Engineering Firms",
     excerpt: "Struggling to build consistent B2B pipeline for your engineering business? MOTSB2B combines strategy, execution, and accountability to generate qualified pipeline for Indian engineering firms.…",
     date: "2026-08-12",
     category: "Landing",
     readTime: "15 min",
     icon: TrendingDown,
-    image: images,
+    image: images["pipeline-generation-engineering-article-hero"],
   },
   {
     slug: "why-referral-only-pipelines-are-a-silent-liability",
@@ -130,6 +145,7 @@ export function Insights() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {posts.map((post, idx) => {
               const Icon = post.icon;
+              const href = post.href ?? `/insights/${post.slug}`;
               return (
                 <motion.article
                   key={post.slug}
@@ -140,7 +156,7 @@ export function Insights() {
                   className="card-base flex flex-col group overflow-hidden"
                 >
                   {/* Image */}
-                  <Link href={`/insights/${post.slug}`} className="block shrink-0">
+                  <Link href={href} className="block shrink-0">
                     <ImagePanel
                       entry={post.image}
                       aspectClass="aspect-video"
@@ -167,7 +183,7 @@ export function Insights() {
                     </div>
 
                     {/* Title */}
-                    <Link href={`/insights/${post.slug}`}>
+                    <Link href={href}>
                       <h3 className="font-sans font-semibold text-xl text-foreground mb-3 leading-snug group-hover:text-primary transition-colors">
                         {post.title}
                       </h3>
@@ -180,7 +196,7 @@ export function Insights() {
 
                     {/* Read link */}
                     <Link
-                      href={`/insights/${post.slug}`}
+                      href={href}
                       className="text-sm font-medium text-primary hover:underline inline-flex items-center gap-1.5 w-fit"
                     >
                       Read article →

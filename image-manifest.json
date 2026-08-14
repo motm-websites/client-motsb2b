@@ -189,6 +189,15 @@
     "path": "public/images/industry-professional-services.png"
   },
   {
+    "id": "industry-packaging",
+    "prompt": "A modern automated packaging line inside a bright FMCG/pharma manufacturing facility — vertical form-fill-seal machinery producing sealed pouches, conveyor belt with sealed cardboard boxes, bottles and stand-up pouches in the foreground. No text, no logos, no watermarks. Sharp, professional corporate photography.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "industries",
+    "path": "public/images/industry-packaging.png"
+  },
+  {
     "id": "case-epc",
     "prompt": "Wide interior shot of an operating effluent treatment plant pump room — a long bank of six stainless steel centrifugal chemical dosing pumps mounted on a structural steel frame, thick grey and red (#cd3e2d) pipework rising from each pump head and connecting via manifold above, polished pipe flanges catching warm amber sodium overhead light, the floor below the pump array showing a wet epoxy surface with a shallow puddle reflecting the lights. Shot from a low side angle looking along the pump bank to emphasize repetition and scale. No text, no logos, no watermarks. Sharp, professional industrial photography.",
     "aspect": "16:9",
@@ -259,5 +268,23 @@
     "height": 675,
     "section": "blog",
     "path": "public/images/post-sales-team-structure.png"
+  },
+  {
+    "id": "post-pipeline-generation-engineering",
+    "prompt": "A confident B2B sales strategist reviewing a pipeline funnel dashboard on a laptop in a bright modern office, engineering/manufacturing facility visible through the window in the background. Clean, professional corporate photography. No text, no logos, no watermarks.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/post-pipeline-generation-engineering.png"
+  },
+  {
+    "id": "pipeline-generation-engineering-article-hero",
+    "prompt": "An industrial B2B growth composite — a metal pipe with a glowing data stream flowing into a laptop showing a world map and pipeline dashboard, growth bar chart, business team icons, robot arms and a refinery in the background, engineering blueprint and gears on the desk. No text, no logos, no watermarks.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/pipeline-generation-engineering-article.png"
   }
 ]

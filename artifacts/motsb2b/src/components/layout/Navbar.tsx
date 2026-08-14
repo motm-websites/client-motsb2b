@@ -38,7 +38,6 @@ const RESOURCES_ITEMS = [
 
 const ABOUT_ITEMS = [
   { title: "Our Team",  desc: "100+ specialists in B2B pipeline",       href: "/about/our-team" },
-  { title: "Careers",   desc: "Join a fast-growing execution team",      href: "/about/careers" },
 ];
 
 // ── Sub-panels ─────────────────────────────────────────────────────────────────
@@ -219,7 +218,7 @@ export function Navbar() {
     <>
       <nav className="fixed top-4 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none">
         {/* This container is relative — dropdown panels are anchored here */}
-        <div className="max-w-5xl mx-auto relative">
+        <div className="max-w-[1280px] mx-auto relative">
 
           {/* ── Pill ── */}
           <div
@@ -228,9 +227,22 @@ export function Navbar() {
               border border-black/[0.07] shadow-[0_4px_24px_rgba(0,0,0,0.10)]"
           >
             {/* Logo */}
-            <Link href="/" aria-label="MOTSB2B — Home" className="shrink-0" onClick={closeNow}>
-              <BrandMark />
-            </Link>
+            <div className="flex items-center gap-3 shrink-0 min-w-0">
+              <Link href="/" aria-label="MOTSB2B — Home" className="shrink-0" onClick={closeNow}>
+                <BrandMark />
+              </Link>
+              <span className="hidden xl:flex items-center pl-3 border-l border-black/10 text-[11px] text-[#8a8a8a] whitespace-nowrap">
+                A brand under{" "}
+                <a
+                  href="https://motm.tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-1 font-semibold text-[#5a5a5a] hover:text-[#cd3e2d] transition-colors"
+                >
+                  MOTM Technologies
+                </a>
+              </span>
+            </div>
 
             {/* Desktop links */}
             <div className="hidden md:flex items-center gap-0.5">

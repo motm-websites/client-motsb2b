@@ -1,4 +1,4 @@
-import { Link, useParams } from "wouter";
+import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { MaskedHeading } from "@/components/MaskedHeading";
@@ -12,80 +12,7 @@ const TEAM_ROLES = [
   { role: "Coordinators & Supervisors", count: "15+", desc: "Campaign coordination, reporting systems, KPI tracking, and management oversight behind every engagement." },
 ];
 
-const OPEN_ROLES = [
-  { title: "B2B Research Analyst", type: "Full-Time", location: "Pune, Wagholi" },
-  { title: "Outreach & Tele-Sales Executive", type: "Full-Time", location: "Pune, Wagholi" },
-  { title: "LinkedIn & Email Outreach Specialist", type: "Full-Time", location: "Pune, Wagholi" },
-  { title: "ABM Campaign Coordinator", type: "Full-Time", location: "Pune, Wagholi" },
-  { title: "Sales Operations & Reporting Analyst", type: "Full-Time", location: "Pune, Wagholi" },
-];
-
 export function AboutSubPage() {
-  const { section } = useParams<{ section: string }>();
-
-  if (section === "careers") {
-    return (
-      <>
-        <SEO
-          title="Careers — MOTSB2B"
-          description="Join the MOTSB2B team. We are a fast-growing B2B sales execution team based in Pune, India."
-          canonical="/about/careers"
-        />
-
-        <section className="relative pt-32 pb-20 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
-          <div className="relative max-w-[1280px] mx-auto">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-              <span className="text-eyebrow-white mb-4 block">CAREERS</span>
-              <MaskedHeading
-                className="font-sans font-bold text-white text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.1] mb-5"
-                style={{ letterSpacing: "-0.025em" }}
-              >
-                Grow with us.
-              </MaskedHeading>
-              <p className="text-white/55 text-lg max-w-[48ch]">
-                MOTSB2B is a fast-growing B2B sales execution team based in Wagholi, Pune. We are always looking for disciplined, execution-focused people.
-              </p>
-            </motion.div>
-          </div>
-        </section>
-
-        <section className="py-20 px-6">
-          <div className="max-w-[1280px] mx-auto">
-            <span className="text-eyebrow mb-4 block">OPEN ROLES</span>
-            <MaskedHeading className="heading-2 mb-10">Current openings.</MaskedHeading>
-            <div className="flex flex-col divide-y divide-border rounded-2xl border border-border overflow-hidden">
-              {OPEN_ROLES.map((role, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -16 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.45, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 bg-white hover:bg-[rgba(205,62,45,0.025)] transition-colors"
-                >
-                  <div>
-                    <div className="font-semibold text-foreground text-lg">{role.title}</div>
-                    <div className="text-sm text-[#6b6b6b] mt-1">{role.location} · {role.type}</div>
-                  </div>
-                  <Link
-                    href="/contact"
-                    className="shrink-0 text-primary text-sm font-semibold link-underline"
-                  >
-                    Apply now →
-                  </Link>
-                </motion.div>
-              ))}
-            </div>
-            <p className="mt-8 text-sm text-[#9a9a9a] text-center">
-              Don't see a role that fits? <Link href="/contact" className="text-primary hover:underline">Send us your CV →</Link>
-            </p>
-          </div>
-        </section>
-      </>
-    );
-  }
-
-  // Default: our-team
   return (
     <>
       <SEO

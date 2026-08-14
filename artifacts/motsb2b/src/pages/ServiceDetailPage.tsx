@@ -399,11 +399,11 @@ function Type1Layout({ slug, page, data }: { slug: string; page: PageData; data:
       />
 
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-28 pb-0 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
+      <section className="relative overflow-hidden pt-28 pb-20 lg:pb-24 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
         <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
         <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 55% 65% at 0% 50%, rgba(205,62,45,0.09) 0%, transparent 60%)" }} aria-hidden="true" />
         <div className="relative max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center pb-16 lg:pb-0">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Left */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -425,12 +425,12 @@ function Type1Layout({ slug, page, data }: { slug: string; page: PageData; data:
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:block h-[380px] rounded-t-2xl overflow-hidden"
+              className="hidden lg:block h-[380px] rounded-2xl overflow-hidden shadow-2xl"
             >
               <ImagePanel
                 entry={images[page.hero.imageId]}
                 aspectClass="h-full w-full"
-                className="rounded-t-2xl"
+                className="rounded-2xl"
                 loading="eager"
               />
             </motion.div>
@@ -672,11 +672,11 @@ function Type2Layout({ slug, page, data }: { slug: string; page: PageData; data:
       />
 
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-28 pb-0 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
+      <section className="relative overflow-hidden pt-28 pb-20 lg:pb-24 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
         <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
         <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 55% 65% at 0% 50%, rgba(205,62,45,0.09) 0%, transparent 60%)" }} aria-hidden="true" />
         <div className="relative max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center pb-16 lg:pb-0">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -696,12 +696,12 @@ function Type2Layout({ slug, page, data }: { slug: string; page: PageData; data:
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:block h-[380px] rounded-t-2xl overflow-hidden"
+              className="hidden lg:block h-[380px] rounded-2xl overflow-hidden shadow-2xl"
             >
               <ImagePanel
                 entry={images[page.hero.imageId]}
                 aspectClass="h-full w-full"
-                className="rounded-t-2xl"
+                className="rounded-2xl"
                 loading="eager"
               />
             </motion.div>
@@ -957,11 +957,11 @@ function Type3Layout({ slug, page, data }: { slug: string; page: PageData; data:
       />
 
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden pt-28 pb-0 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
+      <section className="relative overflow-hidden pt-28 pb-20 lg:pb-24 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
         <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
         <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 55% 65% at 0% 50%, rgba(205,62,45,0.09) 0%, transparent 60%)" }} aria-hidden="true" />
         <div className="relative max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center pb-16 lg:pb-0">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -981,12 +981,12 @@ function Type3Layout({ slug, page, data }: { slug: string; page: PageData; data:
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden lg:block h-[380px] rounded-t-2xl overflow-hidden"
+              className="hidden lg:block h-[380px] rounded-2xl overflow-hidden shadow-2xl"
             >
               <ImagePanel
                 entry={images[page.hero.imageId]}
                 aspectClass="h-full w-full"
-                className="rounded-t-2xl"
+                className="rounded-2xl"
                 loading="eager"
               />
             </motion.div>

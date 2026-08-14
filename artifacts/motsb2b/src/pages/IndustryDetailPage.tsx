@@ -171,11 +171,11 @@ function IndustryHero({ eyebrow, h1, h2, intro, cta, imageId, short = false }: {
   eyebrow: string; h1: string; h2?: string; intro: string; cta: string; imageId: string; short?: boolean;
 }) {
   return (
-    <section className="relative overflow-hidden pt-28 pb-0 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
+    <section className="relative overflow-hidden pt-28 pb-20 lg:pb-24 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
       <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
       <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 55% 65% at 0% 50%, rgba(205,62,45,0.09) 0%, transparent 60%)" }} aria-hidden="true" />
       <div className="relative max-w-[1280px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center pb-16 lg:pb-0">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}>
             <span className="text-eyebrow-white mb-4 block">{eyebrow}</span>
             <h1 className={`font-sans font-bold text-white ${short ? "text-[clamp(1.7rem,3.2vw,2.8rem)]" : "text-[clamp(1.9rem,3.8vw,3.2rem)]"} leading-[1.1] mb-3`} style={{ letterSpacing: "-0.025em" }}>
@@ -187,8 +187,8 @@ function IndustryHero({ eyebrow, h1, h2, intro, cta, imageId, short = false }: {
               <Link href="/contact" className="btn-primary">{cta} →</Link>
             </MagneticWrapper>
           </motion.div>
-          <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="hidden lg:block h-[380px] rounded-t-2xl overflow-hidden">
-            <ImagePanel entry={images[imageId]} aspectClass="h-full w-full" className="rounded-t-2xl" loading="eager" />
+          <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="hidden lg:block h-[380px] rounded-2xl overflow-hidden shadow-2xl">
+            <ImagePanel entry={images[imageId]} aspectClass="h-full w-full" className="rounded-2xl" loading="eager" />
           </motion.div>
         </div>
       </div>
@@ -242,7 +242,7 @@ const PAGES: Record<string, PageMeta> = {
   },
   "packaging-equipment": {
     seo: { title: "B2B Lead Generation for Packaging Equipment Companies | MOTSB2B", description: "Build a qualified B2B pipeline for packaging equipment manufacturers — reach FMCG, pharma and industrial buyers with targeted outreach and ABM." },
-    hero: { eyebrow: "INDUSTRY", h1: "B2B Growth for Packaging Equipment Companies", intro: "Packaging equipment manufacturers need to reach production heads, plant managers, and procurement in FMCG, pharma, food, and industrial sectors — buyers with long approval cycles and multiple stakeholders. We identify those buyers and build qualified pipeline.", cta: "Build Your Packaging Equipment Pipeline", imageId: "industry-machinery", short: true },
+    hero: { eyebrow: "INDUSTRY", h1: "B2B Growth for Packaging Equipment Companies", intro: "Packaging equipment manufacturers need to reach production heads, plant managers, and procurement in FMCG, pharma, food, and industrial sectors — buyers with long approval cycles and multiple stakeholders. We identify those buyers and build qualified pipeline.", cta: "Build Your Packaging Equipment Pipeline", imageId: "industry-packaging", short: true },
     template: 4,
   },
   "engineering-products": {
