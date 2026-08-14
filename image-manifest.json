@@ -286,5 +286,23 @@
     "height": 675,
     "section": "blog",
     "path": "public/images/pipeline-generation-engineering-article.png"
+  },
+  {
+    "id": "post-b2b-lead-generation-industrial-india",
+    "prompt": "A B2B sales professional reviewing a lead-generation pipeline dashboard on a laptop, industrial/manufacturing facility visible in the background. Clean, professional corporate photography. No text, no logos, no watermarks.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/post-b2b-lead-generation-industrial-india.png"
+  },
+  {
+    "id": "post-b2b-sales-outsourcing-india",
+    "prompt": "An outsourced B2B sales team in a modern office reviewing pipeline reports and call metrics, Indian manufacturing context suggested through subtle industrial cues. Clean, professional corporate photography. No text, no logos, no watermarks.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/post-b2b-sales-outsourcing-india.png"
   }
 ]

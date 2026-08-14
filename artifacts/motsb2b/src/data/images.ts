@@ -290,4 +290,20 @@ export const images: Record<string, ImageEntry> = {
     gradient: ["#0B1622", "#152033"],
     label: "LANDING",
   },
+
+  "post-b2b-lead-generation-industrial-india": {
+    id: "post-b2b-lead-generation-industrial-india",
+    path: "",
+    alt: "B2B lead generation for industrial companies in India",
+    gradient: ["#0B1622", "#152033"],
+    label: "GUIDE",
+  },
+
+  "post-b2b-sales-outsourcing-india": {
+    id: "post-b2b-sales-outsourcing-india",
+    path: "",
+    alt: "B2B sales outsourcing India — pros, cons, and how to decide",
+    gradient: ["#160D1F", "#221330"],
+    label: "ARTICLE",
+  },
 };

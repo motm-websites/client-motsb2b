@@ -26,12 +26,36 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-for-industrial-companies-in-india",
+    // Full pSEO article lives at its own top-level route, not /insights/:slug
+    href: "/b2b-lead-generation-for-industrial-companies-in-india",
+    title: "B2B lead generation for industrial companies in India",
+    excerpt: "Learn how Indian engineering and manufacturing companies can build a qualified B2B pipeline. Proven strategies, industry-specific tactics, and accountable execution from MOTSB2B.",
+    date: "2026-08-13",
+    category: "Guide",
+    readTime: "17 min",
+    icon: TrendingDown,
+    image: images["post-b2b-lead-generation-industrial-india"],
+  },
+  {
+    slug: "b2b-sales-outsourcing-india",
+    // Full pSEO article lives at its own top-level route, not /insights/:slug
+    href: "/b2b-sales-outsourcing-india",
+    title: "B2B sales outsourcing India",
+    excerpt: "Learn what B2B sales outsourcing means for Indian manufacturers, the real pros and cons, and how to decide if outsourced sales execution fits your business. Practical guidance from MOTSB2B.",
+    date: "2026-08-13",
+    category: "Article",
+    readTime: "11 min",
+    icon: TrendingDown,
+    image: images["post-b2b-sales-outsourcing-india"],
+  },
+  {
     slug: "pipeline-generation-for-engineering-firms",
     // Full pSEO article lives at its own top-level route, not /insights/:slug
     href: "/pipeline-generation-for-engineering-firms",
     title: "Pipeline Generation for Engineering Firms",
     excerpt: "Struggling to build consistent B2B pipeline for your engineering business? MOTSB2B combines strategy, execution, and accountability to generate qualified pipeline for Indian engineering firms.…",
-    date: "2026-08-12",
+    date: "2026-08-13",
     category: "Landing",
     readTime: "15 min",
     icon: TrendingDown,
