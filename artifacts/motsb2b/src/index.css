@@ -35,7 +35,7 @@
   --color-destructive: hsl(var(--destructive));
   --color-destructive-foreground: hsl(var(--destructive-foreground));
 
-  --color-text-secondary: hsl(0, 0%, 42%);
+  --color-text-secondary: hsl(0, 0%, 30%);
   --color-text-tertiary: hsl(0, 0%, 30%);
 
   --font-sans: var(--app-font-sans);
@@ -50,29 +50,31 @@
 
 /*
   Brand palette — LIGHT THEME
-  Primary accent:   #cd3e2d  → HSL(6, 64%, 49%)  — MOTM orange-red (CTAs, links, highlights)
-  Secondary accent: #066aab  → HSL(207, 89%, 35%) — MOTM blue (supporting elements, sparingly)
-  Background:       #ffffff  → HSL(0, 0%, 100%)
-  Card:             #ffffff  → HSL(0, 0%, 100%)
-  Foreground:       #1a1a1a  → HSL(0, 0%, 10%)
+  Primary accent:   #CD3E2D  → HSL(6, 64%, 49%)   — MOTM orange-red (CTAs, links, highlights)
+  Secondary accent: #066aab  → HSL(207, 89%, 35%)  — MOTM blue (supporting elements, sparingly)
+  Background:       #F4F4F4  → HSL(0, 0%, 96%)
+  Light Orange:      #FDF9FC  → HSL(315, 50%, 98%)  — subtle light accent surface (cards/muted areas)
+  Card:              #ffffff  → HSL(0, 0%, 100%)
+  Heading:           #000000  → HSL(0, 0%, 0%)
+  Subtext:           #4d4d4d  → HSL(0, 0%, 30%)
   Fonts: Space Grotesk (headings) + Inter (body)
 */
 
 :root {
   /* ── Surfaces ── */
-  --background: 0 0% 100%;          /* #ffffff — page white */
-  --foreground: 0 0% 10%;           /* #1a1a1a — dark charcoal body text */
+  --background: 0 0% 96%;           /* #F4F4F4 — page background */
+  --foreground: 0 0% 0%;            /* #000000 — heading / primary text */
 
   --border: 0 0% 86%;               /* #dbdbdb — refined, slightly crisper border */
   --card: 0 0% 100%;                /* #ffffff — pure white card surfaces */
-  --card-foreground: 0 0% 10%;
+  --card-foreground: 0 0% 0%;
   --card-border: 0 0% 86%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 10%;
+  --popover-foreground: 0 0% 0%;
   --popover-border: 0 0% 90%;
 
-  /* ── Primary — MOTM orange-red #cd3e2d ── */
+  /* ── Primary — MOTM orange-red #CD3E2D ── */
   --primary: 6 64% 49%;
   --primary-foreground: 0 0% 100%;
 
@@ -80,9 +82,9 @@
   --secondary: 207 89% 35%;
   --secondary-foreground: 0 0% 100%;
 
-  /* ── Muted / supporting ── */
-  --muted: 0 0% 95%;
-  --muted-foreground: 0 0% 23%;     /* #3b3b3b — rich charcoal for body text */
+  /* ── Muted / supporting — Light Orange #FDF9FC ── */
+  --muted: 315 50% 98%;
+  --muted-foreground: 0 0% 30%;     /* #4d4d4d — subtext */
 
   --accent: 6 64% 49%;
   --accent-foreground: 0 0% 100%;
@@ -143,7 +145,7 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     font-weight: 600;
-    color: #9a9a9a;
+    color: #4d4d4d;
   }
 
   .text-eyebrow-white {
@@ -220,7 +222,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, #cd3e2d 30%, #e26c49 70%);
+    background: linear-gradient(90deg, #CD3E2D 30%, #e26c49 70%);
     border-radius: var(--radius) var(--radius) 0 0;
     transform: scaleX(0);
     transform-origin: left center;
@@ -239,7 +241,7 @@
   }
 
   .btn-primary {
-    background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%);
+    background: linear-gradient(135deg, #CD3E2D 30%, #e26c49 70%);
     color: white;
     border-radius: 12px;
     padding: 13px 26px;
@@ -278,7 +280,7 @@
 
   /* Gradient text — applies the brand accent gradient to text content */
   .text-gradient-accent {
-    background: linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%);
+    background: linear-gradient(135deg, #CD3E2D 30%, #e26c49 70%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

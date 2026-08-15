@@ -29,7 +29,7 @@ export const images: Record<string, ImageEntry> = {
 
   "hero-poster": {
     id: "hero-poster",
-    path: "/images/hero-poster.png",
+    path: "/images/hero-poster.jpeg",
     alt: "MOTSB2B — B2B growth and sales execution for industrial businesses",
     gradient: ["#050B16", "#0C1827"],
     label: "GROWTH",

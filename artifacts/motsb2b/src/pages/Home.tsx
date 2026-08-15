@@ -867,7 +867,7 @@ export function Home() {
         {/* Full-bleed background image */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/images/hero-poster.png')" }}
+          style={{ backgroundImage: "url('/images/hero-poster.jpeg')" }}
           aria-hidden="true"
         />
         {/* Dark scrim */}
