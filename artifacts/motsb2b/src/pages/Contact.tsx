@@ -18,14 +18,21 @@ async function notifyByEmail(payload: {
 }) {
   if (!WEB3FORMS_ACCESS_KEY) return;
   try {
+    // FormData (not JSON) is required: a JSON content-type forces a CORS
+    // preflight that Web3Forms rejects for arbitrary origins, while a
+    // FormData POST is a "simple request" that skips preflight entirely.
+    const formData = new FormData();
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    formData.append("subject", `New contact form submission — ${payload.company}`);
+    formData.append("name", payload.name);
+    formData.append("email", payload.email);
+    formData.append("company", payload.company);
+    if (payload.phone) formData.append("phone", payload.phone);
+    formData.append("message", payload.message);
+
     await fetch("https://api.web3forms.com/submit", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `New contact form submission — ${payload.company}`,
-        ...payload,
-      }),
+      body: formData,
     });
   } catch {
     // Best-effort — silently ignore, the lead is already captured above.

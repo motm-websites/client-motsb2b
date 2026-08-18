@@ -12,4 +12,4 @@ export const LEADS_ENDPOINT = "https://studio.b2botix.ai/api/leads";
  * signup required) and paste it here. Safe to expose client-side — it is a
  * public form identifier, not a secret.
  */
-export const WEB3FORMS_ACCESS_KEY = "";
+export const WEB3FORMS_ACCESS_KEY = "c70739ef-bf68-440a-916d-9f3d9531bc4f";
