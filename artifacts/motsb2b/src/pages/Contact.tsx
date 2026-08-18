@@ -1,7 +1,36 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useLeadCapture } from "@/hooks/useLeadCapture";
+import { WEB3FORMS_ACCESS_KEY } from "@/config/site";
 import { SEO } from "@/components/SEO";
+
+/**
+ * Best-effort email notification via Web3Forms — the lead is already
+ * captured via `useLeadCapture` above, so a failure here must never affect
+ * the visitor-facing success state.
+ */
+async function notifyByEmail(payload: {
+  name: string;
+  email: string;
+  phone?: string;
+  company: string;
+  message: string;
+}) {
+  if (!WEB3FORMS_ACCESS_KEY) return;
+  try {
+    await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New contact form submission — ${payload.company}`,
+        ...payload,
+      }),
+    });
+  } catch {
+    // Best-effort — silently ignore, the lead is already captured above.
+  }
+}
 
 const issueLabels: Record<string, string> = {
   "market-access-gap": "Market Access Gap",
@@ -88,6 +117,14 @@ export function Contact() {
       .join("\n");
 
     await submit({
+      name,
+      email,
+      phone: phone || undefined,
+      company,
+      message: contextLines,
+    });
+
+    notifyByEmail({
       name,
       email,
       phone: phone || undefined,
@@ -324,7 +361,7 @@ export function Contact() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="lg:col-span-5"
             >
-              <div className="card-base p-8 md:p-10 sticky top-32">
+              <div className="card-base p-8 md:p-10 lg:!sticky lg:!top-32">
                 <h2 className="text-xl font-medium mb-8 pb-8 border-b border-border">What to expect</h2>
 
                 <ol className="flex flex-col gap-6 mb-12" aria-label="What happens after you submit">

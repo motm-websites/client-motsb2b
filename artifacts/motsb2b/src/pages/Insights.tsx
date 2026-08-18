@@ -27,13 +27,15 @@ type Post = {
 export const posts: Post[] = [
   {
     slug: "b2b-lead-generation-for-manufacturing-companies-india",
+    // Full pSEO article lives at its own top-level route, not /insights/:slug
+    href: "/b2b-lead-generation-for-manufacturing-companies-india",
     title: "B2B lead generation for manufacturing companies India",
     excerpt: "Learn how Indian manufacturing companies can build a consistent B2B lead pipeline. Proven strategies, execution steps, and expert guidance from MOTSB2B.",
     date: "2026-08-14",
     category: "Guide",
     readTime: "16 min",
     icon: TrendingDown,
-    image: images,
+    image: images["post-b2b-lead-generation-manufacturing-india"],
   },
   {
     slug: "b2b-lead-generation-for-industrial-companies-in-india",

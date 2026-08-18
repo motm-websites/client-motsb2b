@@ -27,10 +27,10 @@ const LEGAL_LINKS = [
 ];
 
 const SOCIAL = [
-  { href: "https://www.linkedin.com/company/motm-technologies", label: "LinkedIn",  icon: Linkedin },
-  { href: "https://www.instagram.com/motsb2b",                  label: "Instagram", icon: Instagram },
-  { href: "https://www.facebook.com/motsb2b",                   label: "Facebook",  icon: Facebook },
-  { href: "https://x.com/motsb2b",                               label: "X",         icon: Twitter },
+  { href: "https://in.linkedin.com/company/mot-marketings",                                                        label: "LinkedIn",  icon: Linkedin },
+  { href: "https://www.instagram.com/we_are_motm?igsh=MXR1ZTl4eXptbmN5aQ==&igsi=MXR1ZTl4eXptbmN5aQ==",              label: "Instagram", icon: Instagram },
+  { href: "https://www.facebook.com/motmtechnologies?mibextid=ZbWKwL",                                              label: "Facebook",  icon: Facebook },
+  { href: "https://x.com/motsb2b",                                                                                  label: "X",         icon: Twitter },
 ];
 
 // ── Helpers ───────────────────────────────────────────────────────────────────

@@ -181,9 +181,17 @@ const panelVariants = {
 
 // ── Main Navbar ────────────────────────────────────────────────────────────────
 
+const MOBILE_SUBMENUS: Record<Exclude<DropdownKey, null>, { title: string; href: string }[]> = {
+  services: SERVICES.map((s) => ({ title: s.title, href: s.href })),
+  industries: INDUSTRIES.map((i) => ({ title: i.title, href: i.href })),
+  resources: RESOURCES_ITEMS.map((r) => ({ title: r.title, href: r.href })),
+  about: ABOUT_ITEMS.map((a) => ({ title: a.title, href: a.href })),
+};
+
 export function Navbar() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileExpanded, setMobileExpanded] = useState<DropdownKey>(null);
   const [activeDropdown, setActiveDropdown] = useState<DropdownKey>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -345,7 +353,7 @@ export function Navbar() {
           >
             <button
               className="absolute top-7 right-6 text-foreground"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); }}
               aria-label="Close menu"
               data-testid="button-menu-close"
             >
@@ -354,23 +362,75 @@ export function Navbar() {
             <div className="absolute top-6 left-6">
               <BrandMark />
             </div>
-            <div className="flex flex-col gap-8 mt-12">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-2xl font-sans font-medium ${
-                    isActive(link.href) ? "text-primary" : "text-foreground"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="mt-8">
+            <div className="flex flex-col gap-2 mt-12 overflow-y-auto">
+              {NAV_LINKS.map((link) =>
+                link.dropdown ? (
+                  <div key={link.href} className="flex flex-col">
+                    <button
+                      onClick={() =>
+                        setMobileExpanded((cur) => (cur === link.dropdown ? null : link.dropdown))
+                      }
+                      className={`flex items-center justify-between py-2 text-2xl font-sans font-medium select-none ${
+                        isActive(link.href) ? "text-primary" : "text-foreground"
+                      }`}
+                      aria-expanded={mobileExpanded === link.dropdown}
+                    >
+                      {link.label}
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform duration-200 ${
+                          mobileExpanded === link.dropdown ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {mobileExpanded === link.dropdown && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="flex flex-col gap-1 py-2 pl-4 border-l border-border">
+                            {MOBILE_SUBMENUS[link.dropdown].map((item) => (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); }}
+                                className="py-2 text-base text-muted-foreground hover:text-primary transition-colors"
+                              >
+                                {item.title}
+                              </Link>
+                            ))}
+                            <Link
+                              href={link.href}
+                              onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); }}
+                              className="py-2 text-base font-semibold text-primary"
+                            >
+                              All {link.label} →
+                            </Link>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); }}
+                    className={`py-2 text-2xl font-sans font-medium ${
+                      isActive(link.href) ? "text-primary" : "text-foreground"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              )}
+              <div className="mt-6">
                 <Link
                   href="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); }}
                   className="btn-primary w-full text-base"
                 >
                   Get a B2B Pipeline

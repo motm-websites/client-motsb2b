@@ -906,8 +906,9 @@ export function Home() {
         />
 
         {/* Content */}
-        <div className="relative z-10 flex-1 flex flex-col justify-center w-full px-6 pt-24 pb-16">
-          <div className="max-w-[900px] mx-auto w-full">
+        <div className="relative z-10 flex-1 flex flex-col justify-center w-full px-6 md:px-8 pt-24 pb-16">
+          <div className="max-w-[1280px] mx-auto w-full">
+            <div className="max-w-[900px] mx-auto w-full lg:mx-0 lg:ml-5">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -969,6 +970,7 @@ export function Home() {
                   </div>
                 </div>
               </motion.div>
+            </div>
           </div>
         </div>
       </section>

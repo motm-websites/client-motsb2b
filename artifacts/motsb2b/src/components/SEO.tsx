@@ -44,7 +44,9 @@ export const ORG_JSONLD = {
         "Channel Partner Development",
       ],
       sameAs: [
-        "https://www.linkedin.com/company/motsb2b",
+        "https://in.linkedin.com/company/mot-marketings",
+        "https://www.facebook.com/motmtechnologies?mibextid=ZbWKwL",
+        "https://www.instagram.com/we_are_motm?igsh=MXR1ZTl4eXptbmN5aQ==&igsi=MXR1ZTl4eXptbmN5aQ==",
         "https://motm.tech",
       ],
     },
