@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { SEO } from "@/components/SEO";
+import { SITE_URL } from "@/config/site";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Restructured to match the /insights/:slug article template
@@ -333,13 +334,13 @@ function RenderSection({ section }: { section: Section }) {
 export default function PipelineGenerationForEngineeringFirmsPage() {
   const articleJsonLd = {
     "@type": "Article",
-    "@id": "https://motsb2b.in/pipeline-generation-for-engineering-firms",
+    "@id": `${SITE_URL}/pipeline-generation-for-engineering-firms`,
     headline: META.title,
     description: META.description,
     datePublished: META.date,
-    author: { "@type": "Organization", name: "MOTSB2B", url: "https://motsb2b.in" },
-    publisher: { "@type": "Organization", name: "MOTSB2B", url: "https://motsb2b.in" },
-    mainEntityOfPage: { "@type": "WebPage", "@id": "https://motsb2b.in/pipeline-generation-for-engineering-firms" },
+    author: { "@type": "Organization", name: "MOTSB2B", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "MOTSB2B", url: SITE_URL },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/pipeline-generation-for-engineering-firms` },
   };
 
   const faqJsonLd = {

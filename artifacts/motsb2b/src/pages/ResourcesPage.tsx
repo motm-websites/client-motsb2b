@@ -7,6 +7,7 @@ import { MaskedHeading } from "@/components/MaskedHeading";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { SITE_URL } from "@/config/site";
 
 // ─── CASE STUDIES ─────────────────────────────────────────────────────────────
 
@@ -325,13 +326,13 @@ export function ResourcesPage() {
       "@type": "WebPage",
       name: "MOTSB2B vs Alternatives — B2B Sales Model Comparison",
       description: "How MOTSB2B compares to in-house sales teams, marketing agencies, and different sales approaches for B2B lead generation in industrial and manufacturing markets.",
-      url: "https://motsb2b.com/resources/model-comparison",
+      url: `${SITE_URL}/resources/model-comparison`,
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://motsb2b.com/" },
-          { "@type": "ListItem", position: 2, name: "Resources", item: "https://motsb2b.com/resources/model-comparison" },
-          { "@type": "ListItem", position: 3, name: "Model Comparison", item: "https://motsb2b.com/resources/model-comparison" },
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Resources", item: `${SITE_URL}/resources/model-comparison` },
+          { "@type": "ListItem", position: 3, name: "Model Comparison", item: `${SITE_URL}/resources/model-comparison` },
         ],
       },
     };
@@ -386,7 +387,7 @@ export function ResourcesPage() {
     "@type": "ItemList",
     name: "MOTSB2B Client Case Studies",
     description: "Real outcomes from MOTSB2B B2B sales execution engagements across Indian industrial sectors.",
-    url: "https://motsb2b.com/resources/case-studies",
+    url: `${SITE_URL}/resources/case-studies`,
     numberOfItems: CASE_STUDIES.length,
     itemListElement: CASE_STUDIES.map((cs, i) => ({
       "@type": "ListItem",

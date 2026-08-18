@@ -13,4 +13,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://motsb2b.in/sitemap.xml
+Sitemap: https://www.motsb2b.com/sitemap.xml

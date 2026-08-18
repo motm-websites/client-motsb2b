@@ -4,6 +4,7 @@ import { TrendingDown, Target, Users, type LucideIcon } from "lucide-react";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images, type ImageEntry } from "@/data/images";
 import { SEO } from "@/components/SEO";
+import { SITE_URL } from "@/config/site";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LOAD-BEARING: field names slug / title / excerpt / date / category /
@@ -135,14 +136,14 @@ export function Insights() {
       "@type": "Blog",
       name: "MOTSB2B Insights",
       description: "Practical thinking on B2B sales, pipeline building, and revenue operations for industrial and manufacturing businesses.",
-      url: "https://motsb2b.com/insights",
+      url: `${SITE_URL}/insights`,
       publisher: { "@type": "Organization", name: "MOTSB2B" },
       blogPost: posts.map((p) => ({
         "@type": "BlogPosting",
         headline: p.title,
         description: p.excerpt,
         datePublished: p.date,
-        url: `https://motsb2b.com/insights/${p.slug}`,
+        url: `${SITE_URL}/insights/${p.slug}`,
         author: { "@type": "Organization", name: "MOTSB2B" },
         publisher: { "@type": "Organization", name: "MOTSB2B" },
       })),

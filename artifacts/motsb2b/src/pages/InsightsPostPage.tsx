@@ -3,6 +3,7 @@ import { Link, useParams } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { SEO } from "@/components/SEO";
+import { SITE_URL } from "@/config/site";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Full long-form article content — one entry per slug
@@ -458,13 +459,13 @@ export function InsightsPostPage() {
   // Per-article Article schema for GEO/AEO
   const articleJsonLd = {
     "@type": "Article",
-    "@id": `https://motsb2b.in/insights/${article.slug}`,
+    "@id": `${SITE_URL}/insights/${article.slug}`,
     headline: article.title,
     description: article.description,
     datePublished: article.date,
-    author: { "@type": "Organization", name: "MOTSB2B", url: "https://motsb2b.in" },
-    publisher: { "@type": "Organization", name: "MOTSB2B", url: "https://motsb2b.in" },
-    mainEntityOfPage: { "@type": "WebPage", "@id": `https://motsb2b.in/insights/${article.slug}` },
+    author: { "@type": "Organization", name: "MOTSB2B", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "MOTSB2B", url: SITE_URL },
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/insights/${article.slug}` },
   };
 
   const faqJsonLd = {
