@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "industrial-b2b-pipeline-building",
+    title: "industrial B2B pipeline building",
+    excerpt: "Learn what B2B pipeline building means for industrial businesses in India, why it drives predictable revenue, and how engineering and manufacturing companies can build qualified pipeline with…",
+    date: "2026-08-18",
+    category: "Article",
+    readTime: "13 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-sales-strategy-for-manufacturing-companies",
     title: "B2B sales strategy for manufacturing companies",
     excerpt: "Discover proven B2B sales strategies built for manufacturing companies. Learn how to build qualified pipeline, close complex deals, and drive consistent revenue growth in industrial markets.",
