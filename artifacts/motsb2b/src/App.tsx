@@ -37,7 +37,6 @@ import PipelineGenerationForEngineeringFirmsPage from '@/pages/PipelineGeneratio
 import B2bSalesOutsourcingIndiaPage from '@/pages/B2bSalesOutsourcingIndiaPage';
 import B2bLeadGenerationForIndustrialCompaniesInIndiaPage from '@/pages/B2bLeadGenerationForIndustrialCompaniesInIndiaPage';
 import B2bLeadGenerationForManufacturingCompaniesIndiaPage from '@/pages/B2bLeadGenerationForManufacturingCompaniesIndiaPage';
-import B2bLeadGenerationForIndianManufacturingCompaniesPage from '@/pages/B2bLeadGenerationForIndianManufacturingCompaniesPage';
 
 const queryClient = new QueryClient();
 
@@ -113,7 +112,6 @@ function Router() {
             <Route path="/b2b-sales-outsourcing-india" component={B2bSalesOutsourcingIndiaPage} />
             <Route path="/b2b-lead-generation-for-industrial-companies-in-india" component={B2bLeadGenerationForIndustrialCompaniesInIndiaPage} />
             <Route path="/b2b-lead-generation-for-manufacturing-companies-india" component={B2bLeadGenerationForManufacturingCompaniesIndiaPage} />
-            <Route path="/b2b-lead-generation-for-indian-manufacturing-companies" component={B2bLeadGenerationForIndianManufacturingCompaniesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
