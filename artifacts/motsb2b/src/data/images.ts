@@ -314,4 +314,12 @@ export const images: Record<string, ImageEntry> = {
     gradient: ["#0B1622", "#152033"],
     label: "GUIDE",
   },
+
+  "post-b2b-lead-generation-indian-manufacturing": {
+    id: "post-b2b-lead-generation-indian-manufacturing",
+    path: "",
+    alt: "B2B lead generation for Indian manufacturing companies",
+    gradient: ["#0B1622", "#152033"],
+    label: "GUIDE",
+  },
 };
