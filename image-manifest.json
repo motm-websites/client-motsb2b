@@ -304,14 +304,5 @@
     "height": 675,
     "section": "blog",
     "path": "public/images/post-b2b-sales-outsourcing-india.png"
-  },
-  {
-    "id": "post-b2b-lead-generation-manufacturing-india",
-    "prompt": "A B2B sales professional reviewing a lead-generation dashboard on a laptop, Indian manufacturing facility visible in the background. Clean, professional corporate photography. No text, no logos, no watermarks.",
-    "aspect": "16:9",
-    "width": 1200,
-    "height": 675,
-    "section": "blog",
-    "path": "public/images/post-b2b-lead-generation-manufacturing-india.png"
   }
 ]
