@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-sales-strategy-for-manufacturing-companies",
+    title: "B2B sales strategy for manufacturing companies",
+    excerpt: "Discover proven B2B sales strategies built for manufacturing companies. Learn how to build qualified pipeline, close complex deals, and drive consistent revenue growth in industrial markets.",
+    date: "2026-08-18",
+    category: "Guide",
+    readTime: "17 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-for-industrial-companies-india",
     title: "B2B lead generation for industrial companies India",
     excerpt: "Learn how B2B lead generation works for Indian engineering and manufacturing companies. Discover proven strategies, qualification steps, and how MOTSB2B builds qualified pipeline for industrial…",
