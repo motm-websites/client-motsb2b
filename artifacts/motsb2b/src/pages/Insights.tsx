@@ -28,33 +28,39 @@ type Post = {
 export const posts: Post[] = [
   {
     slug: "industrial-b2b-pipeline-building",
+    // Full pSEO article lives at its own top-level route, not /insights/:slug
+    href: "/industrial-b2b-pipeline-building",
     title: "industrial B2B pipeline building",
     excerpt: "Learn what B2B pipeline building means for industrial businesses in India, why it drives predictable revenue, and how engineering and manufacturing companies can build qualified pipeline with…",
     date: "2026-08-18",
     category: "Article",
     readTime: "13 min",
     icon: TrendingDown,
-    image: images,
+    image: images["post-industrial-b2b-pipeline-building"],
   },
   {
     slug: "b2b-sales-strategy-for-manufacturing-companies",
+    // Full pSEO article lives at its own top-level route, not /insights/:slug
+    href: "/b2b-sales-strategy-for-manufacturing-companies",
     title: "B2B sales strategy for manufacturing companies",
     excerpt: "Discover proven B2B sales strategies built for manufacturing companies. Learn how to build qualified pipeline, close complex deals, and drive consistent revenue growth in industrial markets.",
     date: "2026-08-18",
     category: "Guide",
     readTime: "17 min",
     icon: TrendingDown,
-    image: images,
+    image: images["post-b2b-sales-strategy-manufacturing"],
   },
   {
     slug: "b2b-lead-generation-for-industrial-companies-india",
+    // Full pSEO article lives at its own top-level route, not /insights/:slug
+    href: "/b2b-lead-generation-for-industrial-companies-india",
     title: "B2B lead generation for industrial companies India",
     excerpt: "Learn how B2B lead generation works for Indian engineering and manufacturing companies. Discover proven strategies, qualification steps, and how MOTSB2B builds qualified pipeline for industrial…",
     date: "2026-08-18",
     category: "Guide",
     readTime: "16 min",
     icon: TrendingDown,
-    image: images,
+    image: images["post-b2b-lead-generation-industrial-companies-india"],
   },
   {
     slug: "b2b-lead-generation-for-industrial-companies-in-india",

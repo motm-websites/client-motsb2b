@@ -306,4 +306,28 @@ export const images: Record<string, ImageEntry> = {
     gradient: ["#160D1F", "#221330"],
     label: "ARTICLE",
   },
+
+  "post-industrial-b2b-pipeline-building": {
+    id: "post-industrial-b2b-pipeline-building",
+    path: "",
+    alt: "Industrial B2B pipeline building",
+    gradient: ["#0B1622", "#152033"],
+    label: "ARTICLE",
+  },
+
+  "post-b2b-sales-strategy-manufacturing": {
+    id: "post-b2b-sales-strategy-manufacturing",
+    path: "",
+    alt: "B2B sales strategy for manufacturing companies",
+    gradient: ["#160D1F", "#221330"],
+    label: "GUIDE",
+  },
+
+  "post-b2b-lead-generation-industrial-companies-india": {
+    id: "post-b2b-lead-generation-industrial-companies-india",
+    path: "",
+    alt: "B2B lead generation for industrial companies India",
+    gradient: ["#0B1622", "#152033"],
+    label: "GUIDE",
+  },
 };

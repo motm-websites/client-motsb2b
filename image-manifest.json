@@ -304,5 +304,32 @@
     "height": 675,
     "section": "blog",
     "path": "public/images/post-b2b-sales-outsourcing-india.png"
+  },
+  {
+    "id": "post-industrial-b2b-pipeline-building",
+    "prompt": "A B2B sales team building a pipeline dashboard on a large screen in a modern office, industrial manufacturing facility visible through the window. Clean, professional corporate photography. No text, no logos, no watermarks.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/post-industrial-b2b-pipeline-building.png"
+  },
+  {
+    "id": "post-b2b-sales-strategy-manufacturing",
+    "prompt": "A sales strategy planning session with charts and a manufacturing floor plan on a table, professionals discussing account targeting. Clean, professional corporate photography. No text, no logos, no watermarks.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/post-b2b-sales-strategy-manufacturing.png"
+  },
+  {
+    "id": "post-b2b-lead-generation-industrial-companies-india",
+    "prompt": "A B2B sales professional qualifying leads on a laptop dashboard, Indian industrial/engineering facility visible in the background. Clean, professional corporate photography. No text, no logos, no watermarks.",
+    "aspect": "16:9",
+    "width": 1200,
+    "height": 675,
+    "section": "blog",
+    "path": "public/images/post-b2b-lead-generation-industrial-companies-india.png"
   }
 ]
