@@ -7,9 +7,12 @@ export const SITE_NAME = "MOTSB2B";
 export const LEADS_ENDPOINT = "https://studio.b2botix.ai/api/leads";
 
 /**
- * Web3Forms access key — routes contact-form submissions to an inbox by email.
- * Get one free at https://web3forms.com (enter the destination email, no
- * signup required) and paste it here. Safe to expose client-side — it is a
- * public form identifier, not a secret.
+ * First-party API server (artifacts/api-server). Handles the email
+ * notification side of form submissions — the Resend API key stays
+ * server-side, never in this bundle.
+ *
+ * Override locally with VITE_API_BASE_URL (e.g. http://localhost:3001) to
+ * test against a local api-server instead of production.
  */
-export const WEB3FORMS_ACCESS_KEY = "c70739ef-bf68-440a-916d-9f3d9531bc4f";
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "https://api.motsb2b.com";

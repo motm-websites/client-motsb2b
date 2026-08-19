@@ -1,43 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useLeadCapture } from "@/hooks/useLeadCapture";
-import { WEB3FORMS_ACCESS_KEY } from "@/config/site";
 import { SEO } from "@/components/SEO";
-
-/**
- * Best-effort email notification via Web3Forms — the lead is already
- * captured via `useLeadCapture` above, so a failure here must never affect
- * the visitor-facing success state.
- */
-async function notifyByEmail(payload: {
-  name: string;
-  email: string;
-  phone?: string;
-  company: string;
-  message: string;
-}) {
-  if (!WEB3FORMS_ACCESS_KEY) return;
-  try {
-    // FormData (not JSON) is required: a JSON content-type forces a CORS
-    // preflight that Web3Forms rejects for arbitrary origins, while a
-    // FormData POST is a "simple request" that skips preflight entirely.
-    const formData = new FormData();
-    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
-    formData.append("subject", `New contact form submission — ${payload.company}`);
-    formData.append("name", payload.name);
-    formData.append("email", payload.email);
-    formData.append("company", payload.company);
-    if (payload.phone) formData.append("phone", payload.phone);
-    formData.append("message", payload.message);
-
-    await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData,
-    });
-  } catch {
-    // Best-effort — silently ignore, the lead is already captured above.
-  }
-}
 
 const issueLabels: Record<string, string> = {
   "market-access-gap": "Market Access Gap",
@@ -124,14 +88,6 @@ export function Contact() {
       .join("\n");
 
     await submit({
-      name,
-      email,
-      phone: phone || undefined,
-      company,
-      message: contextLines,
-    });
-
-    notifyByEmail({
       name,
       email,
       phone: phone || undefined,
