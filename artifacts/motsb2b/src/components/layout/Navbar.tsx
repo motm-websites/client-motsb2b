@@ -402,13 +402,15 @@ export function Navbar() {
                                 {item.title}
                               </Link>
                             ))}
-                            <Link
-                              href={link.href}
-                              onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); }}
-                              className="py-2 text-base font-semibold text-primary"
-                            >
-                              All {link.label} →
-                            </Link>
+                            {link.dropdown !== "resources" && (
+                              <Link
+                                href={link.href}
+                                onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); }}
+                                className="py-2 text-base font-semibold text-primary"
+                              >
+                                All {link.label} →
+                              </Link>
+                            )}
                           </div>
                         </motion.div>
                       )}

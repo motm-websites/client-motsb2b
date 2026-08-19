@@ -51,18 +51,6 @@ export const posts: Post[] = [
     image: images["post-b2b-sales-strategy-manufacturing"],
   },
   {
-    slug: "b2b-lead-generation-for-industrial-companies-india",
-    // Full pSEO article lives at its own top-level route, not /insights/:slug
-    href: "/b2b-lead-generation-for-industrial-companies-india",
-    title: "B2B lead generation for industrial companies India",
-    excerpt: "Learn how B2B lead generation works for Indian engineering and manufacturing companies. Discover proven strategies, qualification steps, and how MOTSB2B builds qualified pipeline for industrial…",
-    date: "2026-08-18",
-    category: "Guide",
-    readTime: "16 min",
-    icon: TrendingDown,
-    image: images["post-b2b-lead-generation-industrial-companies-india"],
-  },
-  {
     slug: "b2b-lead-generation-for-industrial-companies-in-india",
     // Full pSEO article lives at its own top-level route, not /insights/:slug
     href: "/b2b-lead-generation-for-industrial-companies-in-india",
