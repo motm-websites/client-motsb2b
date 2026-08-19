@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from "react";
-import { PROJECT_ID, LEADS_ENDPOINT, API_BASE_URL } from "@/config/site";
+import { API_BASE_URL } from "@/config/site";
 
 export type LeadPayload = {
   name: string;
@@ -12,26 +12,9 @@ export type LeadPayload = {
 type State = "idle" | "loading" | "success" | "error";
 
 /**
- * Best-effort email notification via the first-party API server (Resend-
- * backed). The lead is already captured via the CRM POST below, so a
- * failure here must never affect the visitor-facing success state.
- */
-async function notifyByEmail(payload: LeadPayload) {
-  try {
-    await fetch(`${API_BASE_URL}/api/contact`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-  } catch {
-    // Best-effort — silently ignore, the lead is already captured above.
-  }
-}
-
-/**
  * Real lead-capture hook.
- * POSTs to the shared leads endpoint and only transitions to "success"
- * after a genuine 2xx response. Never simulates success.
+ * POSTs to the first-party API server (Resend-backed) and only transitions
+ * to "success" after a genuine 2xx response. Never simulates success.
  */
 export function useLeadCapture() {
   const [state, setState] = useState<State>("idle");
@@ -46,10 +29,10 @@ export function useLeadCapture() {
     setState("loading");
     setErrorMsg(null);
     try {
-      const res = await fetch(LEADS_ENDPOINT, {
+      const res = await fetch(`${API_BASE_URL}/api/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ projectId: PROJECT_ID, ...payload }),
+        body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setState("success");
@@ -59,9 +42,6 @@ export function useLeadCapture() {
         "Something went wrong — please try again or contact us directly."
       );
     } finally {
-      // Fires regardless of the CRM outcome above — a redundant capture
-      // path so an enquiry still reaches an inbox if the CRM is down.
-      notifyByEmail(payload);
       isSubmittingRef.current = false;
     }
   }, []);
