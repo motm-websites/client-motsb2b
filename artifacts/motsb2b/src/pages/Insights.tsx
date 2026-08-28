@@ -153,7 +153,7 @@ export function Insights() {
   return (
     <div className="w-full">
       <SEO
-        title="Case Studies — B2B Sales & Pipeline Insights | Strategies & Trends"
+        title="B2B Sales & Pipeline Insights | Strategies & Trends"
         description="Explore B2B sales, lead generation, account targeting, and pipeline insights to help businesses improve prospecting, reach decision-makers, and drive growth."
         canonical="/insights"
         jsonLd={insightsSchema}

@@ -340,7 +340,7 @@ export function ResourcesPage() {
     return (
       <>
         <SEO
-          title="Case Studies — B2B Sales Model Comparison: In-House vs MOTSB2B vs Agency"
+          title="B2B Sales Model Comparison: In-House vs MOTSB2B vs Agency"
           description="Compare in-house sales, MOTSB2B, and traditional agencies across cost, control, expertise, execution, and scalability to choose the right B2B sales model."
           canonical="/resources/model-comparison"
           jsonLd={modelSchema}
