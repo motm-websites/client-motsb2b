@@ -13,14 +13,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <title>MOTSB2B — B2B Growth &amp; Sales Execution for Industrial Businesses</title>
-    <meta name="description" content="MOTSB2B builds qualified B2B pipeline for Indian engineering, manufacturing, and industrial businesses — combining strategy, execution, and accountability in one engagement." />
+    <!--
+      No static description/og/twitter meta here on purpose: every real
+      route is prerendered (see scripts/prerender.mjs) with its own
+      correct tags baked in by the SEO component. A static fallback here
+      would duplicate — not override — those tags, since react-helmet-async
+      only dedupes against other Helmet-rendered tags, not raw static ones,
+      and most crawlers/parsers take the first of a duplicate. Only pages
+      with no <SEO>/<Helmet> call (e.g. the 404 route) fall back to just
+      this <title>.
+    -->
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="MOTSB2B — B2B Growth &amp; Sales Execution" />
-    <meta property="og:description" content="Build qualified B2B pipeline — not just more leads. MOTSB2B serves engineering, manufacturing, and industrial businesses across India." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MOTSB2B — B2B Growth &amp; Sales Execution" />
-    <meta name="twitter:description" content="Build qualified B2B pipeline — not just more leads. MOTSB2B serves engineering, manufacturing, and industrial businesses across India." />
     <link rel="icon" type="image/jpeg" href="/favicon.jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

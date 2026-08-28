@@ -1,0 +1,167 @@
+// Post-build static prerender step.
+//
+// The production deploy serves this app as a pure static SPA with a
+// catch-all "/* -> /index.html" rewrite (see .replit-artifact/artifact.toml).
+// That means every route's raw HTML response is byte-identical — the
+// per-page <title>/<meta description>/canonical/OG tags are only applied
+// client-side by react-helmet-async after JS runs. Crawlers, link
+// unfurlers, and `curl`/view-source all see the same generic homepage
+// meta on every URL.
+//
+// This script runs after `vite build` and, for each real route, launches
+// the actual app in headless Chromium against the built output, waits for
+// it to render, and writes the fully-resolved HTML to
+// dist/public/<route>/index.html. Static hosts resolve an exact file match
+// before falling back to the SPA rewrite, so each route now serves its own
+// correct <head> (and body) instead of the generic shell. The client JS
+// bundle is unchanged and still fully re-renders on load (main.tsx uses
+// createRoot, not hydrateRoot), so this is purely an SEO/crawler fix with
+// no behavior change for real visitors.
+//
+// If Chromium can't launch in this environment (e.g. missing system
+// libraries in a minimal build container), this step logs a warning and
+// exits 0 rather than failing the build — the site still deploys with
+// today's behavior, just without this improvement.
+
+import { preview } from "vite";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, "..");
+const outDir = path.join(rootDir, "dist", "public");
+
+const SERVICE_SLUGS = [
+  "b2b-lead-generation",
+  "b2b-appointment-setting",
+  "account-based-marketing",
+  "sales-outsourcing",
+  "market-research-account-mapping",
+  "digital-visibility-authority",
+];
+
+const INDUSTRY_SLUGS = [
+  "manufacturing-industrial-machinery",
+  "precision-manufacturing-engineering",
+  "pumps-valves-compressors",
+  "energy-renewables",
+  "electronics-electricals",
+  "industrial-professional-services",
+  "b2b-technology-saas",
+  "packaging-equipment",
+  "engineering-products",
+  "machinery-capital-equipment",
+];
+
+const INSIGHTS_SLUGS = [
+  "why-referral-only-pipelines-are-a-silent-liability",
+  "the-icp-problem-in-industrial-sales",
+  "how-to-structure-a-b2b-sales-team-for-an-engineering-company",
+];
+
+const ROUTES = [
+  "/",
+  "/about",
+  "/about/our-team",
+  "/services",
+  ...SERVICE_SLUGS.map((s) => `/services/${s}`),
+  "/industries",
+  ...INDUSTRY_SLUGS.map((s) => `/industries/${s}`),
+  "/work",
+  "/resources/case-studies",
+  "/resources/model-comparison",
+  "/resources/insights",
+  "/insights",
+  ...INSIGHTS_SLUGS.map((s) => `/insights/${s}`),
+  "/contact",
+  "/terms",
+  "/privacy",
+  "/pipeline-generation-for-engineering-firms",
+  "/b2b-sales-outsourcing-india",
+  "/b2b-lead-generation-for-industrial-companies-in-india",
+  "/b2b-lead-generation-for-industrial-companies-india",
+  "/b2b-sales-strategy-for-manufacturing-companies",
+  "/industrial-b2b-pipeline-building",
+];
+
+async function main() {
+  let puppeteer;
+  try {
+    ({ default: puppeteer } = await import("puppeteer"));
+  } catch (err) {
+    console.warn(
+      `[prerender] puppeteer not available (${err.message}) — skipping prerender, static hosting will fall back to the generic index.html for every route.`,
+    );
+    return;
+  }
+
+  const server = await preview({
+    configFile: path.join(rootDir, "vite.config.ts"),
+    root: rootDir,
+  });
+  const baseUrl = server.resolvedUrls?.local?.[0]?.replace(/\/$/, "");
+  if (!baseUrl) {
+    console.warn("[prerender] could not resolve preview server URL — skipping prerender.");
+    await server.close();
+    return;
+  }
+
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      headless: true,
+      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    });
+  } catch (err) {
+    console.warn(
+      `[prerender] failed to launch headless Chromium (${err.message}) — skipping prerender.`,
+    );
+    await server.close();
+    return;
+  }
+
+  const results = [];
+  try {
+    const page = await browser.newPage();
+    for (const route of ROUTES) {
+      const url = `${baseUrl}${route}`;
+      try {
+        await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+        await page.waitForSelector("footer", { timeout: 15000 }).catch(() => {});
+        // Let react-helmet-async's effect flush and any late async
+        // rendering (e.g. framer-motion mount) settle.
+        await new Promise((r) => setTimeout(r, 400));
+        const html = await page.content();
+        results.push({ route, html });
+        console.log(`[prerender] captured ${route}`);
+      } catch (err) {
+        console.warn(`[prerender] failed to capture ${route}: ${err.message}`);
+      }
+    }
+  } finally {
+    await browser.close();
+    await server.close();
+  }
+
+  for (const { route, html } of results) {
+    if (route === "/") {
+      await writeFile(path.join(outDir, "index.html"), html, "utf8");
+      continue;
+    }
+    // Written both ways since it's unknown whether the static host resolves
+    // a bare extensionless path ("/foo") to a nested "/foo/index.html" or a
+    // flat "/foo.html" — covering both makes this work either way.
+    const nested = path.join(outDir, route.slice(1), "index.html");
+    const flat = path.join(outDir, `${route.slice(1)}.html`);
+    await mkdir(path.dirname(nested), { recursive: true });
+    await writeFile(nested, html, "utf8");
+    await writeFile(flat, html, "utf8");
+  }
+
+  console.log(`[prerender] wrote ${results.length}/${ROUTES.length} route(s) to ${outDir}`);
+}
+
+main().catch((err) => {
+  console.warn(`[prerender] unexpected error, continuing without prerender: ${err.stack || err}`);
+});
