@@ -340,8 +340,8 @@ export function ResourcesPage() {
     return (
       <>
         <SEO
-          title="B2B Sales Model Comparison — In-House vs MOTSB2B vs Agency"
-          description="Framework comparison: In-House Sales vs MOTSB2B, Lead Generation vs Appointment Setting, ABM vs Lead Gen, and Cold Calling vs Email vs LinkedIn — for B2B industrial companies."
+          title="Case Studies — B2B Sales Model Comparison: In-House vs MOTSB2B vs Agency"
+          description="Compare in-house sales, MOTSB2B, and traditional agencies across cost, control, expertise, execution, and scalability to choose the right B2B sales model."
           canonical="/resources/model-comparison"
           jsonLd={modelSchema}
         />
@@ -405,8 +405,8 @@ export function ResourcesPage() {
   return (
     <>
       <SEO
-        title="Case Studies — Real B2B Pipeline Results from MOTSB2B"
-        description="Five real client case studies: EPC pipeline development, OEM decision-maker access, enterprise ABM, international buyer identification, and MSME sales transformation — real numbers, no invention."
+        title="Case Studies — Real B2B Pipeline Results"
+        description="Explore real MOTSB2B case studies showing how businesses generate qualified B2B leads, reach decision-makers, and build stronger sales pipelines."
         canonical="/resources/case-studies"
         jsonLd={caseStudiesSchema}
       />

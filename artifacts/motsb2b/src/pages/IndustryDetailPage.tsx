@@ -206,52 +206,52 @@ type PageMeta = {
 
 const PAGES: Record<string, PageMeta> = {
   "manufacturing-industrial-machinery": {
-    seo: { title: "B2B Lead Generation Services for Manufacturing and Industrial Machinery Companies | MOTSB2B", description: "Generate qualified B2B leads for manufacturing and industrial machinery companies by connecting with key decision-makers, identifying high-value prospects, and building a stronger sales pipeline." },
+    seo: { title: "B2B Lead Generation Services for Manufacturing and Industrial Machinery", description: "MOTSB2B helps manufacturing and industrial machinery companies generate qualified B2B leads, reach decision-makers, and build a consistent sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "India's Leading B2B Lead Generation Agency for Manufacturing and Industrial Machinery Companies", h2: "Transform Your Manufacturing & Industrial Machinery Business With Data-Driven Sales Growth", intro: "Manufacturing and industrial machinery companies have strong delivery capability but often lack a structured system to reach the right buyers. We build that system — identifying decision-makers, running targeted outreach, and delivering qualified conversations that your sales team can convert.", cta: "Get More B2B Manufacturing Opportunities", imageId: "industry-machinery" },
     template: 1,
   },
   "precision-manufacturing-engineering": {
-    seo: { title: "B2B Lead Generation for Precision Manufacturing & Engineering Companies | MOTSB2B", description: "Qualified B2B lead generation, ABM and appointment setting for precision manufacturing and engineering firms — reach technical buyers and build a predictable pipeline." },
+    seo: { title: "B2B Lead Generation Services for Precision Manufacturing & Engineering", description: "MOTSB2B helps Precision Manufacturing & Engineering Companies generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "B2B Growth Solutions for Precision Manufacturing & Engineering Companies", h2: "Reach Technical Decision-Makers and Build a Predictable Pipeline", intro: "Precision manufacturers need to reach OEM buyers, Tier-1 suppliers, and MNC procurement teams — not just purchasing, but engineering and quality heads who influence sourcing. We identify those contacts, map the decision-making unit, and build a qualified pipeline.", cta: "Build Your Precision Mfg Pipeline", imageId: "industry-precision-mfg" },
     template: 2,
   },
   "pumps-valves-compressors": {
-    seo: { title: "B2B Lead Generation for Pumps, Valves & Compressors Companies | MOTSB2B", description: "Targeted B2B lead generation and appointment setting for pump, valve and compressor manufacturers — connect with plant, project and procurement decision-makers." },
+    seo: { title: "B2B Lead Generation Services for Pumps, Valves & Compressors", description: "MOTSB2B helps pumps, valves, and compressor companies generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "B2B Growth Solutions for Pumps, Valves & Compressors Companies", intro: "Pump, valve, and compressor manufacturers operate in sectors with long procurement cycles, project-specific buying, and multiple technical stakeholders. We navigate that complexity — mapping the right contacts across EPC, process, and plant environments and building pipeline that your team can work.", cta: "Build Your PVC Pipeline", imageId: "industry-belts" },
     template: 3,
   },
   "energy-renewables": {
-    seo: { title: "B2B Lead Generation for Energy & Renewables Companies | MOTSB2B", description: "Build a qualified B2B pipeline in energy and renewables — reach EPC, utility and project decision-makers with targeted outreach and account-based marketing." },
+    seo: { title: "B2B Lead Generation Services for Energy & Renewables Companies", description: "MOTSB2B helps Energy & Renewables Companies generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "B2B Growth for Energy & Renewables Companies", intro: "Energy and renewables companies need to reach project developers, EPC contractors, utilities, and procurement teams — often against a short project window. We identify, qualify, and engage the right stakeholders before opportunities close.", cta: "Build Your Energy Sector Pipeline", imageId: "industry-epc", short: true },
     template: 4,
   },
   "electronics-electricals": {
-    seo: { title: "B2B Lead Generation for Electronics & Electricals Companies | MOTSB2B", description: "Generate qualified B2B leads for electronics and electricals manufacturers — reach OEM, industrial and procurement buyers and build a stronger sales pipeline." },
+    seo: { title: "B2B Lead Generation Services for Electronics and Electricals", description: "MOTSB2B helps Electronics and Electricals companies generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "India's B2B Lead Generation Agency for Electronics & Electricals Companies", h2: "Reach OEM, Industrial and Procurement Buyers Across India", intro: "Electronics and electrical equipment suppliers face a fragmented buyer landscape — OEMs, panel builders, system integrators, EPCs, and industrial end-users each with different requirements. We segment, target, and engage the right buyer type for your product.", cta: "Get More B2B Electrical Opportunities", imageId: "industry-automation" },
     template: 1,
   },
   "industrial-professional-services": {
-    seo: { title: "B2B Lead Generation for Industrial & Professional Services Firms | MOTSB2B", description: "Qualified B2B lead generation and appointment setting for industrial and professional services firms — reach the right buyers and grow a predictable pipeline." },
+    seo: { title: "B2B Lead Generation Services for Industrial & Professional Services Firms", description: "MOTSB2B helps Industrial & Professional Services Firms generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "B2B Growth Solutions for Industrial & Professional Services Firms", h2: "Reach Decision-Makers Who Buy Testing, Inspection, and Industrial Expertise", intro: "Industrial consulting, testing, inspection, and professional services firms depend on relationships — but relationships alone cannot build a scalable pipeline. We build the systematic outreach that puts your firm in front of the right buyers at the right time.", cta: "Build Your Services Pipeline", imageId: "industry-professional-services" },
     template: 2,
   },
   "b2b-technology-saas": {
-    seo: { title: "B2B Lead Generation & ABM for B2B Technology & SaaS Companies | MOTSB2B", description: "Targeted B2B lead generation, ABM and SDR support for technology and SaaS companies — reach decision-makers and accelerate qualified pipeline." },
+    seo: { title: "B2B Lead Generation Services for B2B Technology and Saas Companies", description: "MOTSB2B helps B2B Technology and Saas Companies generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "B2B Growth Solutions for Technology & SaaS Companies", intro: "B2B technology and SaaS companies targeting industrial, manufacturing, and engineering buyers face long evaluation cycles, buying committees, and a need to educate before they can sell. We build the pipeline engine that keeps your solution visible and qualified — from first contact to sales-ready handoff.", cta: "Build Your B2B Tech Pipeline", imageId: "industry-b2b-tech" },
     template: 3,
   },
   "packaging-equipment": {
-    seo: { title: "B2B Lead Generation for Packaging Equipment Companies | MOTSB2B", description: "Build a qualified B2B pipeline for packaging equipment manufacturers — reach FMCG, pharma and industrial buyers with targeted outreach and ABM." },
+    seo: { title: "B2B Lead Generation Services for Packaging Equipment Companies", description: "MOTSB2B helps Packaging Equipment Companies generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "B2B Growth for Packaging Equipment Companies", intro: "Packaging equipment manufacturers need to reach production heads, plant managers, and procurement in FMCG, pharma, food, and industrial sectors — buyers with long approval cycles and multiple stakeholders. We identify those buyers and build qualified pipeline.", cta: "Build Your Packaging Equipment Pipeline", imageId: "industry-packaging", short: true },
     template: 4,
   },
   "engineering-products": {
-    seo: { title: "B2B Lead Generation for Engineering Products Companies | MOTSB2B", description: "Accelerate sales for your engineering products business with B2B lead generation, appointment setting, ABM, sales outsourcing and market research across India." },
+    seo: { title: "B2B Lead Generation Services for Engineering Products", description: "MOTSB2B helps Engineering Products generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "B2B Growth Solutions for Engineering Products Companies", h2: "Drive Qualified B2B Leads & Accelerate Sales for Your Engineering Products Business", intro: "Engineering products businesses — manufacturers of components, tools, fasteners, abrasives, and accessories — face a wide buyer universe with varied purchasing patterns. We segment, target, and engage the right accounts across OEM, MRO, and project-supply segments.", cta: "Build Your Engineering Products Pipeline", imageId: "industry-engineering-products" },
     template: 2,
   },
   "machinery-capital-equipment": {
-    seo: { title: "B2B Lead Generation for Machinery & Capital Equipment Companies | MOTSB2B", description: "Generate qualified B2B leads for machinery and capital equipment manufacturers — navigate long buying cycles and reach the decision-makers who control purchases." },
+    seo: { title: "B2B Lead Generation Services for Machinery & Capital Equipment Companies", description: "MOTSB2B helps Machinery & Capital Equipment Companies generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline." },
     hero: { eyebrow: "INDUSTRY", h1: "India's B2B Lead Generation Agency for Machinery & Capital Equipment Companies", h2: "Navigate Long Buying Cycles and Reach the Decision-Makers Who Control Purchases", intro: "Machinery and capital equipment buyers take time — evaluation, approval committees, budget cycles, and competitive comparisons all slow the path to a purchase order. We build and maintain a qualified pipeline across that full cycle, keeping your business visible at every stage.", cta: "Get More Capital Equipment Opportunities", imageId: "industry-machinery" },
     template: 1,
   },

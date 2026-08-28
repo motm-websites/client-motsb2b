@@ -99,8 +99,8 @@ export function Contact() {
   return (
     <div className="w-full">
       <SEO
-        title="Get Your B2B Growth Plan"
-        description="Tell us about your business, your market, and where your pipeline is stalling. MOTSB2B will be direct about whether and how we can help — no pitch, no generic proposal."
+        title="Contact MOTSB2B | Get Your B2B Growth Plan"
+        description="Talk to MOTSB2B about your B2B growth goals. Explore lead generation, sales outsourcing, appointment setting, account-based marketing, and other growth solutions."
         canonical="/contact"
         jsonLd={CONTACT_FAQ_JSONLD}
       />

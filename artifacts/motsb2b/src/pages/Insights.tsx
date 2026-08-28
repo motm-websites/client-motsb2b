@@ -153,8 +153,8 @@ export function Insights() {
   return (
     <div className="w-full">
       <SEO
-        title="B2B Sales & Pipeline Insights for Industrial Businesses"
-        description="Practical articles on B2B pipeline development, ICP targeting, referral strategy, and sales team structure for Indian engineering and manufacturing companies."
+        title="Case Studies — B2B Sales & Pipeline Insights | Strategies & Trends"
+        description="Explore B2B sales, lead generation, account targeting, and pipeline insights to help businesses improve prospecting, reach decision-makers, and drive growth."
         canonical="/insights"
         jsonLd={insightsSchema}
       />

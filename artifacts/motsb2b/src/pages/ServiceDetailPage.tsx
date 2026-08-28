@@ -106,8 +106,8 @@ type PageData = {
 const PAGES: Record<string, PageData> = {
   "b2b-lead-generation": {
     seo: {
-      title: "B2B Lead Generation Services | India | MOTSB2B",
-      description: "Get more qualified B2B leads through targeted outreach, verified prospect data, and personalized campaigns designed to grow your pipeline.",
+      title: "B2B Lead Generation Services India | Engineering & Manufacturing",
+      description: "MOTSB2B provides B2B lead generation services for Indian engineering, manufacturing, and industrial businesses, helping you find, qualify, and connect with relevant business prospects.",
     },
     hero: {
       eyebrow: "SERVICE",
@@ -121,8 +121,8 @@ const PAGES: Record<string, PageData> = {
   },
   "b2b-appointment-setting": {
     seo: {
-      title: "B2B Appointment Setting Services in India | Book Qualified Sales Meetings",
-      description: "Generate qualified meetings with B2B appointment setting services in India. We connect with decision-makers, qualify prospects, and grow your sales pipeline.",
+      title: "B2B Appointment Setting Services in India",
+      description: "MOTSB2B provides B2B appointment setting services that connect your sales team with qualified prospects and decision-makers, helping turn targeted outreach into sales opportunities.",
     },
     hero: {
       eyebrow: "SERVICE",
@@ -136,8 +136,8 @@ const PAGES: Record<string, PageData> = {
   },
   "account-based-marketing": {
     seo: {
-      title: "Account-Based Marketing Services in India | MOTSB2B",
-      description: "Grow your B2B pipeline with ABM services in India. Identify target accounts, engage decision-makers, and launch personalized campaigns that drive growth.",
+      title: "Account-Based Marketing Services India | Engineering & Manufacturing",
+      description: "MOTSB2B delivers account-based marketing services that help businesses identify high-value accounts, engage key decision-makers, and build qualified B2B opportunities.",
     },
     hero: {
       eyebrow: "SERVICE",
@@ -151,8 +151,8 @@ const PAGES: Record<string, PageData> = {
   },
   "sales-outsourcing": {
     seo: {
-      title: "B2B Sales Outsourcing Services in India | MOTSB2B",
-      description: "Scale your sales with outsourced B2B specialists managing prospecting, outreach, qualification, and pipeline — an expert team working as an extension of yours.",
+      title: "B2B Sales Outsourcing Services in India",
+      description: "MOTSB2B provides B2B sales outsourcing services to help businesses expand sales capacity, reach qualified prospects, manage outreach, and build a consistent sales pipeline.",
     },
     hero: {
       eyebrow: "SERVICE",
@@ -166,8 +166,8 @@ const PAGES: Record<string, PageData> = {
   },
   "market-research-account-mapping": {
     seo: {
-      title: "B2B Market Research & Account Mapping Services in India | MOTSB2B",
-      description: "Data-driven B2B market research and account mapping — ICP definition, TAM/account universe, decision-maker mapping and opportunity research to focus your sales.",
+      title: "Market Research & Account Mapping Services in India",
+      description: "MOTSB2B provides market research and account mapping services to identify target markets, high-value accounts, key decision-makers, and opportunities for B2B sales growth.",
     },
     hero: {
       eyebrow: "SERVICE",
@@ -181,8 +181,8 @@ const PAGES: Record<string, PageData> = {
   },
   "digital-visibility-authority": {
     seo: {
-      title: "B2B Digital Visibility & Authority Support in India | MOTSB2B",
-      description: "Strengthen your B2B brand's online presence with strategic content, search visibility, and LinkedIn authority that turns digital interest into qualified conversations.",
+      title: "B2B Digital Visibility & Authority Support in India",
+      description: "MOTSB2B helps B2B businesses strengthen digital visibility, build industry authority, and reach the right audiences through strategic content and online positioning.",
     },
     hero: {
       eyebrow: "SERVICE",
