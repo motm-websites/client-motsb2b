@@ -4,6 +4,11 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
           http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
+  <!-- PSEO pages (e.g. /b2b-sales-outsourcing-india) live exclusively in
+       the auto-generated /pseo-sitemap.xml (see scripts/generate-pseo-sitemap.mjs
+       and src/data/pseo-pages.json) — do not add them here, it would create
+       duplicate sitemap entries. -->
+
   <url>
     <loc>https://www.motsb2b.com/</loc>
     <changefreq>weekly</changefreq>
@@ -179,27 +184,6 @@
     <lastmod>2026-08-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://www.motsb2b.com/pipeline-generation-for-engineering-firms</loc>
-    <lastmod>2026-08-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.motsb2b.com/b2b-sales-outsourcing-india</loc>
-    <lastmod>2026-08-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.motsb2b.com/b2b-lead-generation-for-industrial-companies-in-india</loc>
-    <lastmod>2026-08-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 
   <url>

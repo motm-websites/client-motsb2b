@@ -14,3 +14,4 @@ User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://www.motsb2b.com/sitemap.xml
+Sitemap: https://www.motsb2b.com/pseo-sitemap.xml

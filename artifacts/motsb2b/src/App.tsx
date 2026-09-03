@@ -110,12 +110,20 @@ function Router() {
             <Route path="/privacy">
               <PageTransition locationKey="privacy"><PrivacyPage /></PageTransition>
             </Route>
+            {/* PSEO pages — auto-discovered by scripts/pseo-sitemap.mjs for
+                /pseo-sitemap.xml. A page is "published" the moment its
+                route is added here; keep each one a single self-closing
+                Route element with a path and a component prop, no
+                PageTransition wrapper — that's the exact shape the sitemap
+                generator scans for, down to the closing comment marker
+                below. No other file needs editing to publish a new one. */}
             <Route path="/pipeline-generation-for-engineering-firms" component={PipelineGenerationForEngineeringFirmsPage} />
             <Route path="/b2b-sales-outsourcing-india" component={B2bSalesOutsourcingIndiaPage} />
             <Route path="/b2b-lead-generation-for-industrial-companies-in-india" component={B2bLeadGenerationForIndustrialCompaniesInIndiaPage} />
             <Route path="/b2b-lead-generation-for-industrial-companies-india" component={B2bLeadGenerationForIndustrialCompaniesIndiaPage} />
             <Route path="/b2b-sales-strategy-for-manufacturing-companies" component={B2bSalesStrategyForManufacturingCompaniesPage} />
             <Route path="/industrial-b2b-pipeline-building" component={IndustrialB2bPipelineBuildingPage} />
+            {/* end PSEO pages */}
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

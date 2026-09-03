@@ -1,0 +1,9 @@
+{
+  "_comment": "Optional per-slug overrides for /pseo-sitemap.xml (see scripts/pseo-sitemap.mjs). Which PSEO pages exist is read directly from the <Route> table in src/App.tsx, not from this file — a slug never needs an entry here to appear in the sitemap. Add one only to override a default (changefreq: monthly, priority: 0.8, lastmod: from git history), or to set noindex/draft: true to exclude an already-routed page from the sitemap.",
+  "pipeline-generation-for-engineering-firms": { "changefreq": "monthly", "priority": 0.8 },
+  "b2b-sales-outsourcing-india": { "changefreq": "monthly", "priority": 0.8 },
+  "b2b-lead-generation-for-industrial-companies-in-india": { "changefreq": "monthly", "priority": 0.8 },
+  "b2b-lead-generation-for-industrial-companies-india": { "changefreq": "monthly", "priority": 0.8 },
+  "b2b-sales-strategy-for-manufacturing-companies": { "changefreq": "monthly", "priority": 0.8 },
+  "industrial-b2b-pipeline-building": { "changefreq": "monthly", "priority": 0.8 }
+}

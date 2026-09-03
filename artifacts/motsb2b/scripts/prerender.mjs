@@ -27,10 +27,18 @@ import { preview } from "vite";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { getPublishedPseoUrlEntries, SITE_URL } from "./pseo-sitemap.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const outDir = path.join(rootDir, "dist", "public");
+
+// Same source that drives /pseo-sitemap.xml (see scripts/pseo-sitemap.mjs)
+// — parsed straight out of src/App.tsx's PSEO route block — so this route
+// list can't drift out of sync with the sitemap or silently miss a newly
+// published page.
+const { entries: pseoUrlEntries } = await getPublishedPseoUrlEntries(rootDir);
+const PSEO_SLUGS = pseoUrlEntries.map((e) => e.loc.slice(SITE_URL.length + 1));
 
 const SERVICE_SLUGS = [
   "b2b-lead-generation",
@@ -77,12 +85,7 @@ const ROUTES = [
   "/contact",
   "/terms",
   "/privacy",
-  "/pipeline-generation-for-engineering-firms",
-  "/b2b-sales-outsourcing-india",
-  "/b2b-lead-generation-for-industrial-companies-in-india",
-  "/b2b-lead-generation-for-industrial-companies-india",
-  "/b2b-sales-strategy-for-manufacturing-companies",
-  "/industrial-b2b-pipeline-building",
+  ...PSEO_SLUGS.map((s) => `/${s}`),
 ];
 
 async function main() {
