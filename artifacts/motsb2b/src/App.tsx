@@ -33,6 +33,7 @@ import { Work } from '@/pages/Work';
 import { Insights } from '@/pages/Insights';
 import { InsightsPostPage } from '@/pages/InsightsPostPage';
 import { Contact } from '@/pages/Contact';
+import { ContactModalProvider } from '@/hooks/useContactModal';
 import PipelineGenerationForEngineeringFirmsPage from '@/pages/PipelineGenerationForEngineeringFirmsPage';
 import B2bSalesOutsourcingIndiaPage from '@/pages/B2bSalesOutsourcingIndiaPage';
 import B2bLeadGenerationForIndustrialCompaniesInIndiaPage from '@/pages/B2bLeadGenerationForIndustrialCompaniesInIndiaPage';
@@ -182,7 +183,9 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-            <Router />
+            <ContactModalProvider>
+              <Router />
+            </ContactModalProvider>
           </WouterRouter>
           <Toaster />
           <CustomCursor />

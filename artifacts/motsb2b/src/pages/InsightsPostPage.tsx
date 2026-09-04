@@ -4,6 +4,7 @@ import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { SEO } from "@/components/SEO";
 import { SITE_URL } from "@/config/site";
+import { useContactModal } from "@/hooks/useContactModal";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Full long-form article content — one entry per slug
@@ -442,6 +443,7 @@ function RenderSection({ section }: { section: Section }) {
 }
 
 export function InsightsPostPage() {
+  const { openContactModal } = useContactModal();
   const { slug } = useParams<{ slug: string }>();
   const article = articles.find((a) => a.slug === slug);
 
@@ -576,9 +578,9 @@ export function InsightsPostPage() {
           <Link href="/insights" className="text-primary text-sm font-medium hover:underline">
             ← Back to Insights
           </Link>
-          <Link href="/contact" className="btn-primary !py-2.5 !px-5 !text-sm">
+          <button type="button" onClick={() => openContactModal()} className="btn-primary !py-2.5 !px-5 !text-sm">
             Get Your B2B Growth Plan
-          </Link>
+          </button>
         </div>
       </article>
     </div>

@@ -7,6 +7,7 @@ import { MaskedHeading } from "@/components/MaskedHeading";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { useContactModal } from "@/hooks/useContactModal";
 
 // ─── Shared case study data (real numbers only) ───────────────────────────────
 
@@ -147,6 +148,7 @@ function IndustryFAQ({ items }: { items: { q: string; a: string }[] }) {
 }
 
 function IndustryFinalCTA({ cta }: { cta: string }) {
+  const { openContactModal } = useContactModal();
   return (
     <section className="py-20 px-6 border-t border-border" style={{ background: "#f7f6f4" }}>
       <div className="max-w-[720px] mx-auto text-center">
@@ -155,9 +157,9 @@ function IndustryFinalCTA({ cta }: { cta: string }) {
           <p className="text-[#3a3a3a] text-base leading-relaxed mb-8 max-w-[44ch] mx-auto">Tell us about your business and the buyers you need to reach. We will be direct about how we can help.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <MagneticWrapper>
-              <Link href="/contact" className="btn-primary">Discuss Your Growth Opportunities With Our Experts</Link>
+              <button type="button" onClick={() => openContactModal()} className="btn-primary">Discuss Your Growth Opportunities With Our Experts</button>
             </MagneticWrapper>
-            <Link href="/contact?source=strategy" className="btn-secondary">Book a Strategy Call <ArrowRight className="w-4 h-4 inline ml-1" /></Link>
+            <button type="button" onClick={() => openContactModal({ source: "strategy" })} className="btn-secondary">Book a Strategy Call <ArrowRight className="w-4 h-4 inline ml-1" /></button>
           </div>
         </motion.div>
       </div>
@@ -170,6 +172,7 @@ function IndustryFinalCTA({ cta }: { cta: string }) {
 function IndustryHero({ eyebrow, h1, h2, intro, cta, imageId, short = false }: {
   eyebrow: string; h1: string; h2?: string; intro: string; cta: string; imageId: string; short?: boolean;
 }) {
+  const { openContactModal } = useContactModal();
   return (
     <section className="relative overflow-hidden pt-28 pb-20 lg:pb-24 px-6 border-b border-border" style={{ background: "#0e0e0e" }}>
       <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
@@ -184,7 +187,7 @@ function IndustryHero({ eyebrow, h1, h2, intro, cta, imageId, short = false }: {
             {h2 && <p className="text-white/50 text-base font-medium mb-5">{h2}</p>}
             <p className={`text-white/65 text-base leading-relaxed max-w-[52ch] ${h2 ? "mb-10" : "mb-8"}`}>{intro}</p>
             <MagneticWrapper>
-              <Link href="/contact" className="btn-primary">{cta} →</Link>
+              <button type="button" onClick={() => openContactModal()} className="btn-primary">{cta} →</button>
             </MagneticWrapper>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }} className="hidden lg:block h-[380px] rounded-2xl overflow-hidden shadow-2xl">

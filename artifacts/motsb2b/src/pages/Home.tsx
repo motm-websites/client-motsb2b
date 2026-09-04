@@ -8,6 +8,7 @@ import { images } from "@/data/images";
 import { MaskedHeading } from "@/components/MaskedHeading";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { useLeadCapture } from "@/hooks/useLeadCapture";
+import { useContactModal } from "@/hooks/useContactModal";
 import { SEO } from "@/components/SEO";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
@@ -838,6 +839,7 @@ function ParallaxCardImage({ entry, aspectClass }: { entry: any; aspectClass: st
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export function Home() {
+  const { openContactModal } = useContactModal();
   const [wordIdx, setWordIdx] = useState(0);
 
   useEffect(() => {
@@ -858,120 +860,156 @@ export function Home() {
       />
 
       {/* ════════════════════════════════════════════════════
-          1. HERO — layout / copy UNCHANGED per constraint
-             ADD: ambient orbs behind + desktop telemetry panel
+          1. HERO — text/copy UNCHANGED per constraint.
+             Left content / large immersive right image. The photo is
+             a full-bleed layer (no card border/shadow) reaching the
+             section's top and right edges, with a soft white gradient
+             scrim blending its left and bottom edges into the page
+             background instead of a hard rectangular cut — content
+             and image sit in clearly separate zones with no overlap.
           ════════════════════════════════════════════════════ */}
       <section
-        className="relative w-full overflow-hidden -mt-20 min-h-screen flex flex-col"
+        className="relative w-full overflow-hidden -mt-20 lg:h-[660px] xl:h-[720px]"
       >
-        {/* Full-bleed background image */}
+        {/* Clean white → light-gray gradient surface */}
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: "url('/images/hero-poster.jpeg')" }}
+          className="absolute inset-0 bg-gradient-to-b from-white via-white to-[#f4f4f4]"
           aria-hidden="true"
         />
-        {/* Dark scrim */}
-        <div className="absolute inset-0 bg-black/58" aria-hidden="true" />
-        {/* Ambient gradient orbs — behind everything */}
+        {/* Faint technical grid — premium, engineering-grade texture */}
+        <div className="absolute inset-0 blueprint-grid opacity-70" aria-hidden="true" />
+        {/* Soft ambient brand-color glow — sits behind the text side */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
           <div
             className="absolute orb-drift-1"
             style={{
-              width: "clamp(300px,40vw,580px)",
-              height: "clamp(300px,40vw,580px)",
+              width: "clamp(340px,40vw,600px)",
+              height: "clamp(340px,40vw,600px)",
               borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(205,62,45,0.20) 0%, transparent 65%)",
-              filter: "blur(80px)",
-              top: "-10%",
-              left: "25%",
-            }}
-          />
-          <div
-            className="absolute orb-drift-2"
-            style={{
-              width: "clamp(200px,30vw,440px)",
-              height: "clamp(200px,30vw,440px)",
-              borderRadius: "50%",
-              background: "radial-gradient(circle, rgba(226,108,73,0.15) 0%, transparent 70%)",
+              background: "radial-gradient(circle, rgba(205,62,45,0.12) 0%, transparent 68%)",
               filter: "blur(100px)",
-              bottom: "5%",
-              right: "10%",
+              top: "-14%",
+              left: "-6%",
             }}
           />
         </div>
-        {/* Bottom fade */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background via-background/60 to-transparent"
-          aria-hidden="true"
-        />
 
-        {/* Content */}
-        <div className="relative z-10 flex-1 flex flex-col justify-center w-full px-6 md:px-8 pt-24 pb-16">
-          <div className="max-w-[1280px] mx-auto w-full">
-            <div className="max-w-[900px] mx-auto w-full lg:mx-0 lg:ml-5">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <div className="text-center lg:text-left">
-                  <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/60 mb-6 block">
-                    B2B GROWTH &amp; SALES EXECUTION
-                  </span>
+        {/* Immersive image — full-bleed on the right, reaching the
+            section's top/right/bottom edges. Hidden below lg; mobile
+            gets a simple contained image further down instead. */}
+        <div className="hidden lg:block absolute inset-y-0 right-0 w-[54%] xl:w-[57%]" aria-hidden="false">
+          <img
+            src="/images/hero-poster.jpeg"
+            alt="MOTSB2B team reviewing B2B pipeline data on an industrial manufacturing floor"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ objectPosition: "62% center" }}
+            loading="eager"
+          />
+          {/* Soft blend into the page background — left edge */}
+          <div
+            className="absolute inset-y-0 left-0 w-[45%]"
+            style={{ background: "linear-gradient(to right, #ffffff 0%, rgba(255,255,255,0.75) 25%, rgba(255,255,255,0) 100%)" }}
+            aria-hidden="true"
+          />
+          {/* Soft blend into the page background — bottom edge */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-[30%]"
+            style={{ background: "linear-gradient(to top, rgba(244,244,244,0.9) 0%, rgba(244,244,244,0) 100%)" }}
+            aria-hidden="true"
+          />
+          {/* Thin brand-gradient accent along the top edge */}
+          <div
+            className="absolute inset-x-0 top-0 h-[3px]"
+            style={{ background: "linear-gradient(90deg, #CD3E2D 0%, #e26c49 45%, #ff8c38 100%)" }}
+            aria-hidden="true"
+          />
+        </div>
 
-                  {/* ── Hero heading: vitiv.ai pattern ── */}
-                  <h1 className="mb-7">
-                    <span className="block text-xl md:text-2xl font-normal text-white/65 mb-2 leading-snug">
-                      We build B2B pipelines that are
-                    </span>
-                    {/* Rotating word — fixed-height container; word is absolute so nothing shifts */}
-                    <span
-                      className="block relative"
-                      style={{ height: "clamp(3.2rem, 6.9vw, 6.3rem)" }}
+        {/* Content — left-aligned, contained to roughly the hero's
+            left half so it never overlaps the immersive image */}
+        <div className="relative z-10 lg:h-full flex items-center w-full px-6 md:px-8 pt-28 pb-16 lg:py-0">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-[1280px] mx-auto lg:mx-0 lg:pl-[max(1.5rem,calc((100vw-1280px)/2+1.5rem))]"
+          >
+            <div className="max-w-[560px]">
+              <span className="text-eyebrow mb-6 block">
+                B2B GROWTH &amp; SALES EXECUTION
+              </span>
+
+              {/* ── Hero heading: vitiv.ai pattern ── */}
+              <h1 className="mb-7">
+                <span className="block text-xl md:text-2xl font-normal text-[#3a3a3a] mb-2 leading-snug">
+                  We build B2B pipelines that are
+                </span>
+                {/* Rotating word — fixed-height container; word is absolute so nothing shifts */}
+                <span
+                  className="block relative"
+                  style={{ height: "clamp(3.2rem, 6.4vw, 5.6rem)" }}
+                >
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={ROTATING_WORDS[wordIdx]}
+                      initial={{ opacity: 0, y: "0.35em" }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: "-0.2em" }}
+                      transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute inset-0 flex items-center justify-start font-bold leading-none"
+                      style={{
+                        fontSize: "clamp(2.6rem, 5.6vw, 4.6rem)",
+                        letterSpacing: "-0.02em",
+                        backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                        backgroundClip: "text",
+                        filter: "drop-shadow(0 6px 24px rgba(232,52,28,0.16))",
+                      }}
                     >
-                      <AnimatePresence mode="wait">
-                        <motion.span
-                          key={ROTATING_WORDS[wordIdx]}
-                          initial={{ opacity: 0, y: "0.35em" }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: "-0.2em" }}
-                          transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute inset-0 flex items-center lg:justify-start justify-center font-bold leading-none"
-                          style={{
-                            fontSize: "clamp(2.8rem, 6vw, 5.5rem)",
-                            backgroundImage: "linear-gradient(135deg, #e8341c 10%, #ff5e2e 55%, #ff8c38 100%)",
-                            WebkitBackgroundClip: "text",
-                            WebkitTextFillColor: "transparent",
-                            backgroundClip: "text",
-                            filter: "drop-shadow(0 0 32px rgba(232,52,28,0.35))",
-                          }}
-                        >
-                          {ROTATING_WORDS[wordIdx]}
-                        </motion.span>
-                      </AnimatePresence>
-                    </span>
-                  </h1>
+                      {ROTATING_WORDS[wordIdx]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </h1>
 
-                  <p className="text-base md:text-lg text-white/72 leading-relaxed mb-9 max-w-[540px] mx-auto lg:mx-0">
-                    Build a predictable sales pipeline with targeted B2B lead generation, appointment setting, and sales execution — designed exclusively for engineering, manufacturing, and industrial B2B companies across India.
-                  </p>
-                  <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                    <MagneticWrapper>
-                      <Link href="/contact" className="btn-primary">
-                        Get a B2B Pipeline
-                      </Link>
-                    </MagneticWrapper>
-                    <Link
-                      href="/contact?source=strategy"
-                      className="inline-flex items-center justify-center px-6 py-[13px] rounded-xl font-medium text-white/90 border border-white/30 hover:bg-white/10 hover:border-white/55 hover:-translate-y-0.5 transition-all duration-200"
-                    >
-                      Book a Strategy Call →
-                    </Link>
-                  </div>
-                </div>
-              </motion.div>
+              <p className="text-base md:text-lg text-[#3a3a3a] leading-relaxed mb-9 max-w-[500px]">
+                Build a predictable sales pipeline with targeted B2B lead generation, appointment setting, and sales execution — designed exclusively for engineering, manufacturing, and industrial B2B companies across India.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <MagneticWrapper>
+                  <button type="button" onClick={() => openContactModal()} className="btn-primary !px-8 !py-4">
+                    Get a B2B Pipeline
+                  </button>
+                </MagneticWrapper>
+                <button
+                  type="button"
+                  onClick={() => openContactModal({ source: "strategy" })}
+                  className="btn-secondary !px-8 !py-4"
+                >
+                  Book a Strategy Call →
+                </button>
+              </div>
             </div>
-          </div>
+
+            {/* Mobile/tablet — the same existing image, simply contained
+                beneath the content instead of the desktop full-bleed
+                treatment (which needs the section's fixed height). */}
+            <div className="lg:hidden mt-12 relative rounded-2xl overflow-hidden shadow-[0_20px_48px_rgba(0,0,0,0.14),0_4px_14px_rgba(0,0,0,0.06)] border border-black/5 h-[240px] sm:h-[320px]">
+              <div
+                className="absolute inset-x-0 top-0 h-[3px] z-10"
+                style={{ background: "linear-gradient(90deg, #CD3E2D 20%, #e26c49 55%, #ff8c38 100%)" }}
+                aria-hidden="true"
+              />
+              <img
+                src="/images/hero-poster.jpeg"
+                alt="MOTSB2B team reviewing B2B pipeline data on an industrial manufacturing floor"
+                className="absolute inset-0 w-full h-full object-cover"
+                style={{ objectPosition: "70% center" }}
+                loading="eager"
+              />
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -1126,9 +1164,9 @@ export function Home() {
                 <p className="text-[#3a3a3a] text-base leading-relaxed">{targetProfiles[0].desc}</p>
               </div>
               <div className="mt-auto pt-4 border-t border-border">
-                <Link href="/contact" className="text-primary text-sm font-semibold hover:underline">
+                <button type="button" onClick={() => openContactModal()} className="text-primary text-sm font-semibold hover:underline">
                   Start a conversation →
-                </Link>
+                </button>
               </div>
             </motion.div>
 
@@ -1248,7 +1286,7 @@ export function Home() {
             className="mt-14 flex justify-center"
           >
             <MagneticWrapper>
-              <Link href="/contact" className="btn-primary">Get a B2B Pipeline →</Link>
+              <button type="button" onClick={() => openContactModal()} className="btn-primary">Get a B2B Pipeline →</button>
             </MagneticWrapper>
           </motion.div>
         </div>
@@ -1680,6 +1718,7 @@ export function Home() {
 // ─── Quick Contact Form ───────────────────────────────────────────────────────
 
 function QuickContactForm() {
+  const { openContactModal } = useContactModal();
   const { isLoading, isSuccess, isError, errorMsg, submit } = useLeadCapture();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -1763,9 +1802,9 @@ function QuickContactForm() {
         >
           {isLoading ? "Sending…" : "Submit"}
         </button>
-        <Link href="/contact" className="text-primary text-xs font-medium hover:underline text-center sm:text-left">
+        <button type="button" onClick={() => openContactModal()} className="text-primary text-xs font-medium hover:underline text-center sm:text-left">
           Full enquiry form →
-        </Link>
+        </button>
       </div>
       <p className="text-xs text-muted-foreground">No pitch. Direct response within 48 hours.</p>
     </form>

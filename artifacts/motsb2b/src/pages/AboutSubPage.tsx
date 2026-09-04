@@ -1,8 +1,8 @@
-import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { MaskedHeading } from "@/components/MaskedHeading";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
+import { useContactModal } from "@/hooks/useContactModal";
 
 const TEAM_ROLES = [
   { role: "Market Research", count: "20+", desc: "Account universe building, ICP validation, importer identification, decision-maker research, and market intelligence." },
@@ -13,6 +13,7 @@ const TEAM_ROLES = [
 ];
 
 export function AboutSubPage() {
+  const { openContactModal } = useContactModal();
   return (
     <>
       <SEO
@@ -75,7 +76,7 @@ export function AboutSubPage() {
             className="mt-14 text-center"
           >
             <MagneticWrapper>
-              <Link href="/contact" className="btn-primary">Work with this team →</Link>
+              <button type="button" onClick={() => openContactModal()} className="btn-primary">Work with this team →</button>
             </MagneticWrapper>
           </motion.div>
         </div>

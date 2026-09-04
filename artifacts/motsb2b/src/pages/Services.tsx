@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { SEO } from "@/components/SEO";
+import { useContactModal } from "@/hooks/useContactModal";
 
 const services = [
   {
@@ -138,6 +138,7 @@ const services = [
 ];
 
 export function Services() {
+  const { openContactModal } = useContactModal();
   return (
     <div className="w-full">
       <SEO
@@ -403,9 +404,9 @@ export function Services() {
             <p className="body-text text-muted-foreground mb-10 max-w-[480px] mx-auto">
               Tell us where your pipeline is stalling. We will be direct about which services apply and what a realistic engagement looks like for your business.
             </p>
-            <Link href="/contact" className="btn-primary">
+            <button type="button" onClick={() => openContactModal()} className="btn-primary">
               Get Your B2B Growth Plan
-            </Link>
+            </button>
           </motion.div>
         </div>
       </section>

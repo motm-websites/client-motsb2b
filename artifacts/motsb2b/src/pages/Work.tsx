@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { SEO } from "@/components/SEO";
+import { useContactModal } from "@/hooks/useContactModal";
 
 // All case studies use anonymised client descriptions.
 // Metrics are drawn directly from verified engagement data.
@@ -257,6 +257,7 @@ const proofThemes = [
 ];
 
 export function Work() {
+  const { openContactModal } = useContactModal();
   return (
     <div className="w-full">
       <SEO
@@ -459,9 +460,9 @@ export function Work() {
             <p className="body-text text-muted-foreground mb-10 max-w-[480px] mx-auto">
               Tell us about your pipeline situation. We will be direct about whether our approach fits your business.
             </p>
-            <Link href="/contact" className="btn-primary">
+            <button type="button" onClick={() => openContactModal()} className="btn-primary">
               Get Your B2B Growth Plan
-            </Link>
+            </button>
           </motion.div>
         </div>
       </section>

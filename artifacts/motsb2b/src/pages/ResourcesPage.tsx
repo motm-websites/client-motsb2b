@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "wouter";
+import { useParams } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, CheckCircle, ArrowRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
@@ -8,6 +8,7 @@ import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { SITE_URL } from "@/config/site";
+import { useContactModal } from "@/hooks/useContactModal";
 
 // ─── CASE STUDIES ─────────────────────────────────────────────────────────────
 
@@ -314,6 +315,7 @@ function CompTableBlock({ table, idx }: { table: CompTable; idx: number }) {
 // ─── Route dispatcher ─────────────────────────────────────────────────────────
 
 export function ResourcesPage() {
+  const { openContactModal } = useContactModal();
   const { slug } = useParams<{ slug: string }>();
 
   if (slug === "insights") {
@@ -371,7 +373,7 @@ export function ResourcesPage() {
               <MaskedHeading className="heading-2 mb-4">Ready to discuss which approach fits your situation?</MaskedHeading>
               <p className="text-[#3a3a3a] text-base mb-8 max-w-[44ch] mx-auto">Tell us about your business and your pipeline situation. We will be direct about the right approach.</p>
               <MagneticWrapper>
-                <Link href="/contact" className="btn-primary">Book a strategy consultation →</Link>
+                <button type="button" onClick={() => openContactModal()} className="btn-primary">Book a strategy consultation →</button>
               </MagneticWrapper>
             </motion.div>
           </div>
@@ -458,7 +460,7 @@ export function ResourcesPage() {
             <MaskedHeading className="heading-2 mb-5">Ready to build your own case study?</MaskedHeading>
             <p className="text-[#3a3a3a] text-base leading-relaxed mb-8 max-w-[44ch] mx-auto">Tell us about your business and the buyers you need to reach. We will be direct about how we can help.</p>
             <MagneticWrapper>
-              <Link href="/contact" className="btn-primary">Discuss your growth situation →</Link>
+              <button type="button" onClick={() => openContactModal()} className="btn-primary">Discuss your growth situation →</button>
             </MagneticWrapper>
           </motion.div>
         </div>

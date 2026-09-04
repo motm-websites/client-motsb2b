@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Mail, Phone, MapPin, Linkedin, Facebook, Instagram, Twitter } from "lucide-react";
+import { useContactModal } from "@/hooks/useContactModal";
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -76,6 +77,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 // ── Footer ────────────────────────────────────────────────────────────────────
 
 export function Footer() {
+  const { openContactModal } = useContactModal();
   return (
     <footer className="w-full relative overflow-hidden" style={{ background: "#0d0d0d" }}>
 
@@ -221,15 +223,16 @@ export function Footer() {
                 </a>
               </div>
               <div className="pt-1">
-                <Link
-                  href="/contact"
+                <button
+                  type="button"
+                  onClick={() => openContactModal()}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-md border transition-colors"
                   style={{ color: "#e26c49", borderColor: "rgba(226,108,73,0.28)" }}
                   onMouseEnter={(e) => (e.currentTarget.style.borderColor = "rgba(226,108,73,0.6)")}
                   onMouseLeave={(e) => (e.currentTarget.style.borderColor = "rgba(226,108,73,0.28)")}
                 >
                   Start a conversation →
-                </Link>
+                </button>
               </div>
 
               {/* Parent entity */}

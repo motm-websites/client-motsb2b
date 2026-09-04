@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { SEO } from "@/components/SEO";
+import { useContactModal } from "@/hooks/useContactModal";
 
 const industries = [
   {
@@ -53,6 +53,7 @@ const industries = [
 ];
 
 export function Industries() {
+  const { openContactModal } = useContactModal();
   return (
     <div className="w-full">
       <SEO
@@ -225,9 +226,9 @@ export function Industries() {
             <p className="body-text text-muted-foreground mb-10 max-w-[480px] mx-auto">
               Tell us about your company, your market, and where your pipeline is underperforming. We will be direct about whether we can help.
             </p>
-            <Link href="/contact" className="btn-primary">
+            <button type="button" onClick={() => openContactModal()} className="btn-primary">
               Get Your B2B Growth Plan
-            </Link>
+            </button>
           </motion.div>
         </div>
       </section>

@@ -4,6 +4,7 @@ import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { SEO } from "@/components/SEO";
 import { SITE_URL } from "@/config/site";
+import { useContactModal } from "@/hooks/useContactModal";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Restructured to match the /insights/:slug article template
@@ -332,6 +333,7 @@ function RenderSection({ section }: { section: Section }) {
 }
 
 export default function PipelineGenerationForEngineeringFirmsPage() {
+  const { openContactModal } = useContactModal();
   const articleJsonLd = {
     "@type": "Article",
     "@id": `${SITE_URL}/pipeline-generation-for-engineering-firms`,
@@ -448,9 +450,9 @@ export default function PipelineGenerationForEngineeringFirmsPage() {
           <Link href="/insights" className="text-primary text-sm font-medium hover:underline">
             ← Back to Insights
           </Link>
-          <Link href="/contact" className="btn-primary !py-2.5 !px-5 !text-sm">
+          <button type="button" onClick={() => openContactModal()} className="btn-primary !py-2.5 !px-5 !text-sm">
             Get Your B2B Growth Plan
-          </Link>
+          </button>
         </div>
       </article>
     </div>

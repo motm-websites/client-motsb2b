@@ -6,6 +6,7 @@ import {
 import { SEO } from "@/components/SEO";
 import { MaskedHeading } from "@/components/MaskedHeading";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
+import { useContactModal } from "@/hooks/useContactModal";
 
 const INDUSTRIES = [
   { label: "Manufacturing & Industrial Machinery",     slug: "manufacturing-industrial-machinery",    icon: Factory },
@@ -21,6 +22,7 @@ const INDUSTRIES = [
 ];
 
 export function IndustriesListPage() {
+  const { openContactModal } = useContactModal();
   return (
     <>
       <SEO
@@ -96,7 +98,7 @@ export function IndustriesListPage() {
           >
             <p className="text-[#6b6b6b] text-base mb-6">Don't see your sector? We likely have relevant experience.</p>
             <MagneticWrapper>
-              <Link href="/contact" className="btn-primary">Talk to us →</Link>
+              <button type="button" onClick={() => openContactModal()} className="btn-primary">Talk to us →</button>
             </MagneticWrapper>
           </motion.div>
         </div>

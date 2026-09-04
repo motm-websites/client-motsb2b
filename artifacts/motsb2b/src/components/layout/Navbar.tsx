@@ -3,6 +3,7 @@ import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
+import { useContactModal } from "@/hooks/useContactModal";
 
 type DropdownKey = "services" | "industries" | "resources" | "about" | null;
 
@@ -189,6 +190,7 @@ const MOBILE_SUBMENUS: Record<Exclude<DropdownKey, null>, { title: string; href:
 };
 
 export function Navbar() {
+  const { openContactModal } = useContactModal();
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<DropdownKey>(null);
@@ -296,13 +298,13 @@ export function Navbar() {
 
             {/* CTA + mobile toggle */}
             <div className="flex items-center gap-2 shrink-0">
-              <Link
-                href="/contact"
-                onClick={closeNow}
+              <button
+                type="button"
+                onClick={() => { closeNow(); openContactModal(); }}
                 className="hidden md:inline-flex btn-primary !px-4 !py-2 !text-sm whitespace-nowrap"
               >
                 Get a B2B Pipeline
-              </Link>
+              </button>
               <button
                 className="md:hidden text-[#1a1a1a] p-1.5"
                 onClick={() => { closeNow(); setMobileMenuOpen(true); }}
@@ -430,13 +432,13 @@ export function Navbar() {
                 )
               )}
               <div className="mt-6">
-                <Link
-                  href="/contact"
-                  onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); }}
+                <button
+                  type="button"
+                  onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); openContactModal(); }}
                   className="btn-primary w-full text-base"
                 >
                   Get a B2B Pipeline
-                </Link>
+                </button>
               </div>
             </div>
           </motion.div>

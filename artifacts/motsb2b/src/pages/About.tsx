@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
 import { SEO } from "@/components/SEO";
+import { useContactModal } from "@/hooks/useContactModal";
 
 const differentiators = [
   "Industrial and engineering domain understanding — not a generic digital agency.",
@@ -32,6 +32,7 @@ const principles = [
 ];
 
 export function About() {
+  const { openContactModal } = useContactModal();
   const fadeInUp = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
@@ -247,9 +248,9 @@ export function About() {
             <p className="body-text text-muted-foreground text-lg md:text-xl mb-12">
               Our team brings direct experience from industrial sales leadership, channel management, business development, and B2B growth roles — not from consulting firms or marketing agencies. With 100+ team members across research, tele-sales, email marketing, LinkedIn outreach, campaign coordination, and management, we operate as a fully integrated growth function — not a one-person freelance operation.
             </p>
-            <Link href="/contact" className="btn-primary">
+            <button type="button" onClick={() => openContactModal()} className="btn-primary">
               Get Your B2B Growth Plan
-            </Link>
+            </button>
           </motion.div>
         </div>
       </section>

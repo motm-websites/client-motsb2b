@@ -7,6 +7,7 @@ import { MaskedHeading } from "@/components/MaskedHeading";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
+import { useContactModal } from "@/hooks/useContactModal";
 
 // ─── Shared types ─────────────────────────────────────────────────────────────
 
@@ -301,6 +302,7 @@ function WhyPartnerCard({ title, desc, idx }: { title: string; desc: string; idx
 }
 
 function FinalCTA({ ctaText }: { ctaText: string }) {
+  const { openContactModal } = useContactModal();
   return (
     <section className="py-20 px-6 border-t border-border" style={{ background: "#f7f6f4" }}>
       <div className="max-w-[720px] mx-auto text-center">
@@ -316,11 +318,11 @@ function FinalCTA({ ctaText }: { ctaText: string }) {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <MagneticWrapper>
-              <Link href="/contact" className="btn-primary">Book a Growth Consultation</Link>
+              <button type="button" onClick={() => openContactModal()} className="btn-primary">Book a Growth Consultation</button>
             </MagneticWrapper>
-            <Link href="/contact?source=strategy" className="btn-secondary">
+            <button type="button" onClick={() => openContactModal({ source: "strategy" })} className="btn-secondary">
               Book a Strategy Call <ArrowRight className="w-4 h-4 inline ml-1" />
-            </Link>
+            </button>
           </div>
         </motion.div>
       </div>
@@ -379,6 +381,7 @@ type Type1Data = {
 };
 
 function Type1Layout({ slug, page, data }: { slug: string; page: PageData; data: Type1Data }) {
+  const { openContactModal } = useContactModal();
   const [activeIncluded, setActiveIncluded] = useState(0);
 
   // Framework section ref for in-view
@@ -426,7 +429,7 @@ function Type1Layout({ slug, page, data }: { slug: string; page: PageData; data:
                 {page.hero.ctaHref ? (
                   <a href={page.hero.ctaHref} target="_blank" rel="noopener noreferrer" className="btn-primary">{page.hero.cta} →</a>
                 ) : (
-                  <Link href="/contact" className="btn-primary">{page.hero.cta} →</Link>
+                  <button type="button" onClick={() => openContactModal()} className="btn-primary">{page.hero.cta} →</button>
                 )}
               </MagneticWrapper>
             </motion.div>
@@ -659,6 +662,7 @@ type Type2Data = {
 };
 
 function Type2Layout({ slug, page, data }: { slug: string; page: PageData; data: Type2Data }) {
+  const { openContactModal } = useContactModal();
   const timelineRef = useRef<HTMLDivElement>(null);
   const timelineInView = useInView(timelineRef as React.RefObject<Element>, { once: true, margin: "-80px" });
 
@@ -702,7 +706,7 @@ function Type2Layout({ slug, page, data }: { slug: string; page: PageData; data:
                 {page.hero.ctaHref ? (
                   <a href={page.hero.ctaHref} target="_blank" rel="noopener noreferrer" className="btn-primary">{page.hero.cta} →</a>
                 ) : (
-                  <Link href="/contact" className="btn-primary">{page.hero.cta} →</Link>
+                  <button type="button" onClick={() => openContactModal()} className="btn-primary">{page.hero.cta} →</button>
                 )}
               </MagneticWrapper>
             </motion.div>
@@ -942,6 +946,7 @@ type Type3Data = {
 };
 
 function Type3Layout({ slug, page, data }: { slug: string; page: PageData; data: Type3Data }) {
+  const { openContactModal } = useContactModal();
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -991,7 +996,7 @@ function Type3Layout({ slug, page, data }: { slug: string; page: PageData; data:
                 {page.hero.ctaHref ? (
                   <a href={page.hero.ctaHref} target="_blank" rel="noopener noreferrer" className="btn-primary">{page.hero.cta} →</a>
                 ) : (
-                  <Link href="/contact" className="btn-primary">{page.hero.cta} →</Link>
+                  <button type="button" onClick={() => openContactModal()} className="btn-primary">{page.hero.cta} →</button>
                 )}
               </MagneticWrapper>
             </motion.div>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "wouter";
 import { ChevronRight } from "lucide-react";
+import { useContactModal } from "@/hooks/useContactModal";
 
 type Question = {
   id: string;
@@ -112,6 +112,7 @@ const results: Result[] = [
 ];
 
 export function DiagnosisEngine() {
+  const { openContactModal } = useContactModal();
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [isFinished, setIsFinished] = useState(false);
@@ -229,12 +230,13 @@ export function DiagnosisEngine() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <Link
-                    href={`/contact?source=diagnosis&issue=${result.slug}`}
+                  <button
+                    type="button"
+                    onClick={() => openContactModal({ source: "diagnosis", issue: result.slug })}
                     className="btn-primary"
                   >
                     Discuss this with us
-                  </Link>
+                  </button>
                   <button
                     onClick={() => {
                       setAnswers({});

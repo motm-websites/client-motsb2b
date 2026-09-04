@@ -29,17 +29,42 @@ export function useLeadCapture() {
     setState("loading");
     setErrorMsg(null);
     try {
-      const res = await fetch(`${API_BASE_URL}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      let res: Response;
+      try {
+        res = await fetch(`${API_BASE_URL}/api/contact`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      } catch {
+        // fetch() itself rejected — the request never reached the server
+        // (offline, DNS/network failure, or blocked by CORS).
+        throw new Error(
+          "Unable to reach the server. Please check your connection and try again, or contact us directly.",
+        );
+      }
+
+      // The API always responds with JSON ({ ok: true } or { ok: false, error }),
+      // but parse defensively in case something in front of it (a proxy/gateway)
+      // returns a non-JSON error page.
+      let data: { ok?: boolean; error?: string } | null = null;
+      try {
+        data = await res.json();
+      } catch {
+        data = null;
+      }
+
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || `Request failed (HTTP ${res.status}).`);
+      }
+
       setState("success");
-    } catch {
+    } catch (err) {
       setState("error");
       setErrorMsg(
-        "Something went wrong — please try again or contact us directly."
+        err instanceof Error && err.message
+          ? err.message
+          : "Something went wrong — please try again or contact us directly.",
       );
     } finally {
       isSubmittingRef.current = false;
