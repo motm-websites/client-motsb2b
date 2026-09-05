@@ -13,7 +13,6 @@
  *
  * The h-10 container must never change — not when the logo swaps in,
  * not on any viewport, not in any nav state.
- *
  * The `size` prop scales the typographic mark only (not the container).
  * "sm" is used in the footer where a slightly larger typographic weight
  * reads better against the dense footer layout.
