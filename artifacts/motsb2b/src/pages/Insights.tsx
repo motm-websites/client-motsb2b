@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-for-chemical-processing-equipment-companies",
+    title: "account-based marketing services for chemical processing equipment companies",
+    excerpt: "Account-based marketing services for chemical processing equipment companies targeting chemical plants, EPC firms, process engineers, procurement teams, and large industrial accounts.",
+    date: "2026-09-09",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-pipeline-development-services-for-chemical-processing-equipment-companies",
     title: "sales pipeline development services for chemical processing equipment companies",
     excerpt: "Build a measurable sales pipeline for chemical processing equipment companies. MOTSB2B helps industrial suppliers prioritize target accounts, qualify technical buyers, nurture industrial projects,…",
