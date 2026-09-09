@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "lead-generation-for-machining-companies",
+    title: "lead generation for machining companies",
+    excerpt: "Lead generation for machining companies that helps machine shops and contract manufacturers identify OEM buyers, qualify RFQ opportunities, execute outbound sales, and build an industrial sales…",
+    date: "2026-09-09",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "industrial-b2b-pipeline-building",
     // Full pSEO article lives at its own top-level route, not /insights/:slug
     href: "/industrial-b2b-pipeline-building",

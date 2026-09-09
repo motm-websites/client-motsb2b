@@ -40,6 +40,7 @@ import B2bLeadGenerationForIndustrialCompaniesInIndiaPage from '@/pages/B2bLeadG
 import B2bLeadGenerationForIndustrialCompaniesIndiaPage from '@/pages/B2bLeadGenerationForIndustrialCompaniesIndiaPage';
 import B2bSalesStrategyForManufacturingCompaniesPage from '@/pages/B2bSalesStrategyForManufacturingCompaniesPage';
 import IndustrialB2bPipelineBuildingPage from '@/pages/IndustrialB2bPipelineBuildingPage';
+import LeadGenerationForMachiningCompaniesPage from '@/pages/LeadGenerationForMachiningCompaniesPage';
 
 const queryClient = new QueryClient();
 
@@ -125,6 +126,7 @@ function Router() {
             <Route path="/b2b-sales-strategy-for-manufacturing-companies" component={B2bSalesStrategyForManufacturingCompaniesPage} />
             <Route path="/industrial-b2b-pipeline-building" component={IndustrialB2bPipelineBuildingPage} />
             {/* end PSEO pages */}
+            <Route path="/lead-generation-for-machining-companies" component={LeadGenerationForMachiningCompaniesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
