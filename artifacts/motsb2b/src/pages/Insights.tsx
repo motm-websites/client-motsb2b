@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-for-engineering-products",
+    title: "B2B appointment setting services for engineering products",
+    excerpt: "Outsourced B2B appointment setting services for engineering product manufacturers, suppliers, and technical sales teams. Reach qualified technical buyers, procurement stakeholders, and target…",
+    date: "2026-09-09",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "industrial-b2b-sales-strategy",
     title: "industrial B2B sales strategy",
     excerpt: "Learn how to build an industrial B2B sales strategy with target-account selection, buying committee mapping, pipeline stages, sales enablement, and execution metrics for sustainable growth.",
