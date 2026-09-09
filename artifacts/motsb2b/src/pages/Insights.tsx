@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-pipeline-development-services-for-chemical-processing-equipment-companies",
+    title: "sales pipeline development services for chemical processing equipment companies",
+    excerpt: "Build a measurable sales pipeline for chemical processing equipment companies. MOTSB2B helps industrial suppliers prioritize target accounts, qualify technical buyers, nurture industrial projects,…",
+    date: "2026-09-09",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-for-engineering-products",
     title: "B2B appointment setting services for engineering products",
     excerpt: "Outsourced B2B appointment setting services for engineering product manufacturers, suppliers, and technical sales teams. Reach qualified technical buyers, procurement stakeholders, and target…",
