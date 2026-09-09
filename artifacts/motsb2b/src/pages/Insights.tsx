@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-in-rajkot",
+    title: "account-based marketing services in Rajkot",
+    excerpt: "Explore account-based marketing services in Rajkot for industrial B2B companies. MOTSB2B helps identify target accounts, map buying committees, and support account-specific demand generation and…",
+    date: "2026-09-09",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-based-marketing-services-for-chemical-processing-equipment-companies",
     title: "account-based marketing services for chemical processing equipment companies",
     excerpt: "Account-based marketing services for chemical processing equipment companies targeting chemical plants, EPC firms, process engineers, procurement teams, and large industrial accounts.",
