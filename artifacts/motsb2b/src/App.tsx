@@ -46,6 +46,7 @@ import B2bAppointmentSettingServicesForEngineeringProductsPage from '@/pages/B2b
 import SalesPipelineDevelopmentServicesForChemicalProcessingEquipmentCompaniesPage from '@/pages/SalesPipelineDevelopmentServicesForChemicalProcessingEquipmentCompaniesPage';
 import AccountBasedMarketingServicesForChemicalProcessingEquipmentCompaniesPage from '@/pages/AccountBasedMarketingServicesForChemicalProcessingEquipmentCompaniesPage';
 import AccountBasedMarketingServicesInRajkotPage from '@/pages/AccountBasedMarketingServicesInRajkotPage';
+import IndustrialMarketingAndVisibilityServicesForAutomotiveComponentsCompaniesPage from '@/pages/IndustrialMarketingAndVisibilityServicesForAutomotiveComponentsCompaniesPage';
 
 const queryClient = new QueryClient();
 
@@ -137,6 +138,7 @@ function Router() {
             <Route path="/sales-pipeline-development-services-for-chemical-processing-equipment-companies" component={SalesPipelineDevelopmentServicesForChemicalProcessingEquipmentCompaniesPage} />
             <Route path="/account-based-marketing-services-for-chemical-processing-equipment-companies" component={AccountBasedMarketingServicesForChemicalProcessingEquipmentCompaniesPage} />
             <Route path="/account-based-marketing-services-in-rajkot" component={AccountBasedMarketingServicesInRajkotPage} />
+            <Route path="/industrial-marketing-and-visibility-services-for-automotive-components-companies" component={IndustrialMarketingAndVisibilityServicesForAutomotiveComponentsCompaniesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
