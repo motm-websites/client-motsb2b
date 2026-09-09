@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "industrial-b2b-sales-strategy",
+    title: "industrial B2B sales strategy",
+    excerpt: "Learn how to build an industrial B2B sales strategy with target-account selection, buying committee mapping, pipeline stages, sales enablement, and execution metrics for sustainable growth.",
+    date: "2026-09-09",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "lead-generation-for-machining-companies",
     title: "lead generation for machining companies",
     excerpt: "Lead generation for machining companies that helps machine shops and contract manufacturers identify OEM buyers, qualify RFQ opportunities, execute outbound sales, and build an industrial sales…",
