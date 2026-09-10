@@ -1,21 +1,34 @@
 // Shared core for the PSEO sitemap.
 //
-// Source of truth for *which* PSEO pages exist and are live: the flat,
-// self-closing `<Route path="/slug" component={X} />` declarations inside
-// the marked PSEO block in src/App.tsx. This is a pure static SPA with no
-// CMS/database — a page is reachable by real visitors and crawlers the
-// moment its <Route> exists there, so that route table already *is* the
-// authoritative "published" list. Scanning it directly (instead of
-// maintaining a separate manually-updated list) means the one step every
-// PSEO page already requires — wiring its <Route> — is also the only step
-// needed for it to appear in /pseo-sitemap.xml. Miss that step and the page
-// isn't live at all yet, so it correctly isn't in the sitemap either.
+// Source of truth for *which* PSEO pages exist and are live: two disjoint,
+// auto-discovered lists, merged by slug (an App.tsx route always wins over
+// a same-slug standalone HTML file, so nothing appears twice):
+//
+//   1. The flat, self-closing `<Route path="/slug" component={X} />`
+//      declarations inside the marked PSEO block in src/App.tsx. This is a
+//      pure static SPA with no CMS/database — a page is reachable by real
+//      visitors and crawlers the moment its <Route> exists there, so that
+//      route table already *is* the authoritative "published" list for
+//      React-rendered PSEO pages.
+//   2. Standalone, hand-published static HTML files sitting directly in
+//      the monorepo's top-level `pseo-pages/` folder (not React routes).
+//      Every *.html file there is discovered straight off disk — see
+//      getStandaloneHtmlPseoPages() — so dropping a new file in is the only
+//      step needed for it to appear in the sitemap.
+//
+// Scanning both directly (instead of maintaining a separate
+// manually-updated list) means the one step either kind of PSEO page
+// already requires — wiring its <Route>, or adding its .html file — is
+// also the only step needed for it to appear in /pseo-sitemap.xml. Miss
+// that step and the page isn't live at all yet, so it correctly isn't in
+// the sitemap either.
 //
 // src/data/pseo-pages.json is optional and additive only: per-slug
 // overrides (custom lastmod, changefreq, priority, or noindex/draft to
-// exclude a routed page from the sitemap without un-routing it). A slug
-// with no entry there just uses the defaults below — it is never required
-// for a page to appear.
+// exclude a page from the sitemap without un-publishing it), applying
+// equally to routed and standalone-HTML pages. A slug with no entry there
+// just uses the defaults below — it is never required for a page to
+// appear.
 //
 // Used from two places so there is exactly one implementation:
 //   - vite.config.ts: serves /pseo-sitemap.xml live (per-request, always
@@ -29,7 +42,7 @@
 // (reliable, zero manual upkeep) and omitted otherwise, per sitemap best
 // practice of not fabricating dates.
 
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 
@@ -86,6 +99,38 @@ async function getRoutedPseoPages(rootDir) {
   return pages;
 }
 
+// The monorepo's git root (two levels above this Vite project root) also
+// hosts a `pseo-pages/` folder of standalone, hand-published static HTML
+// PSEO pages that predate/sit alongside the App.tsx-routed ones — not
+// React routes, just flat .html files. They get the same automatic
+// sitemap treatment as routed pages: any *.html file dropped in there
+// appears on the next build with no other wiring required.
+const STANDALONE_PSEO_DIR_SEGMENTS = ["..", "..", "pseo-pages"];
+
+/**
+ * Discovers standalone static PSEO pages by scanning `pseo-pages/*.html`
+ * directly on disk (Node fs, no parsing/build step involved). The slug is
+ * just the filename with the .html extension stripped, so the sitemap URL
+ * never carries a .html suffix.
+ */
+async function getStandaloneHtmlPseoPages(rootDir) {
+  const dir = path.resolve(rootDir, ...STANDALONE_PSEO_DIR_SEGMENTS);
+
+  let dirents;
+  try {
+    dirents = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+
+  const pages = [];
+  for (const dirent of dirents) {
+    if (!dirent.isFile() || !dirent.name.toLowerCase().endsWith(".html")) continue;
+    pages.push({ slug: dirent.name.slice(0, -".html".length), absPath: path.join(dir, dirent.name) });
+  }
+  return pages;
+}
+
 /** Optional per-slug metadata overrides. Never required for a page to appear. */
 async function getOverrides(rootDir) {
   try {
@@ -96,8 +141,7 @@ async function getOverrides(rootDir) {
   }
 }
 
-function getLastmod(rootDir, componentFile) {
-  const relPath = path.join("src", "pages", `${componentFile}.tsx`);
+function getLastmodForPath(rootDir, relPath) {
   try {
     const iso = execFileSync("git", ["log", "-1", "--format=%cI", "--", relPath], {
       cwd: rootDir,
@@ -107,6 +151,10 @@ function getLastmod(rootDir, componentFile) {
   } catch {
     return null;
   }
+}
+
+function getLastmod(rootDir, componentFile) {
+  return getLastmodForPath(rootDir, path.join("src", "pages", `${componentFile}.tsx`));
 }
 
 function buildUrlEntry({ loc, lastmod, changefreq, priority }) {
@@ -142,14 +190,18 @@ function renderSitemapIndex(sitemapFilenames) {
 
 /** Reads the live route table + optional overrides and returns sitemap entries. */
 export async function getPublishedPseoUrlEntries(rootDir) {
-  const [routedPages, overrides] = await Promise.all([
+  const [routedPages, standaloneHtmlPages, overrides] = await Promise.all([
     getRoutedPseoPages(rootDir),
+    getStandaloneHtmlPseoPages(rootDir),
     getOverrides(rootDir),
   ]);
 
   let skipped = 0;
   const entries = [];
+  const seenSlugs = new Set();
+
   for (const page of routedPages) {
+    seenSlugs.add(page.slug);
     const override = overrides[page.slug] ?? {};
     if (override.status === "draft" || override.noindex) {
       skipped += 1;
@@ -158,6 +210,26 @@ export async function getPublishedPseoUrlEntries(rootDir) {
     entries.push({
       loc: `${SITE_URL}/${page.slug}`,
       lastmod: override.lastmod ?? getLastmod(rootDir, page.component),
+      changefreq: override.changefreq ?? "monthly",
+      priority: override.priority ?? 0.8,
+    });
+  }
+
+  // Standalone pages never override an already-routed slug — an App.tsx
+  // <Route> for the same slug always wins, so the same page never appears
+  // twice in the sitemap.
+  for (const page of standaloneHtmlPages) {
+    if (seenSlugs.has(page.slug)) continue;
+    seenSlugs.add(page.slug);
+
+    const override = overrides[page.slug] ?? {};
+    if (override.status === "draft" || override.noindex) {
+      skipped += 1;
+      continue;
+    }
+    entries.push({
+      loc: `${SITE_URL}/${page.slug}`,
+      lastmod: override.lastmod ?? getLastmodForPath(rootDir, page.absPath),
       changefreq: override.changefreq ?? "monthly",
       priority: override.priority ?? 0.8,
     });
