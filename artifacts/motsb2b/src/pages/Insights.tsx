@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-for-industrial-businesses-in-west-india",
+    title: "account based marketing services for industrial businesses in West India",
+    excerpt: "MOTSB2B provides account based marketing services for industrial businesses in West India, helping teams identify priority accounts, map buying committees, personalize outreach, and build…",
+    date: "2026-09-11",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "industrial-marketing-and-visibility-services-for-automotive-components-companies",
     title: "industrial marketing and visibility services for automotive components companies",
     excerpt: "Industrial marketing and visibility services for automotive components companies seeking stronger discovery by OEMs, Tier 1 suppliers, distributors, and procurement teams. Build technical…",
