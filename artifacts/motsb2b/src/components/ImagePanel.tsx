@@ -31,17 +31,21 @@ export function ImagePanel({
 }: ImagePanelProps) {
   const [imgError, setImgError] = useState(false);
 
+  // Defensive fallback: PSEO-generated entries can occasionally end up
+  // malformed (e.g. missing `gradient`), so avoid indexing into undefined.
+  const gradient = entry?.gradient ?? ["#0B1420", "#141C28"];
+
   return (
     <div
       className={`relative overflow-hidden ${aspectClass} ${className}`}
-      aria-label={entry.alt}
+      aria-label={entry?.alt}
       role="img"
     >
       {/* ── Layer 1: Themed gradient backdrop (always visible) ── */}
       <div
         className="absolute inset-0"
         style={{
-          background: `linear-gradient(135deg, ${entry.gradient[0]} 0%, ${entry.gradient[1]} 100%)`,
+          background: `linear-gradient(135deg, ${gradient[0]} 0%, ${gradient[1]} 100%)`,
         }}
       />
 
@@ -71,7 +75,7 @@ export function ImagePanel({
       />
 
       {/* ── Layer 4: Real image (overlays fallback when file is present) ── */}
-      {!imgError && entry.path && (
+      {!imgError && entry?.path && (
         <img
           src={entry.path}
           alt={entry.alt}
@@ -84,7 +88,7 @@ export function ImagePanel({
       )}
 
       {/* ── Layer 5: Corner label (fallback state only) ── */}
-      {(imgError || !entry.path) && entry.label && (
+      {(imgError || !entry?.path) && entry?.label && (
         <div className="absolute bottom-3 left-3 z-10">
           <span
             className="font-mono text-[10px] tracking-[0.15em] uppercase px-2.5 py-1 rounded border"
