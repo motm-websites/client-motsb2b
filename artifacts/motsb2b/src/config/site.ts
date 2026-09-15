@@ -11,4 +11,4 @@ export const SITE_NAME = "MOTSB2B";
  * test against a local api-server instead of production.
  */
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://api.motsb2b.com";
+  import.meta.env.VITE_API_BASE_URL || "";
