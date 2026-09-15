@@ -49,6 +49,7 @@ import AccountBasedMarketingServicesInRajkotPage from '@/pages/AccountBasedMarke
 import IndustrialMarketingAndVisibilityServicesForAutomotiveComponentsCompaniesPage from '@/pages/IndustrialMarketingAndVisibilityServicesForAutomotiveComponentsCompaniesPage';
 import AccountBasedMarketingServicesForIndustrialBusinessesInWestIndiaPage from '@/pages/AccountBasedMarketingServicesForIndustrialBusinessesInWestIndiaPage';
 import B2bLeadGenerationForIndustrialCompaniesPage from '@/pages/B2bLeadGenerationForIndustrialCompaniesPage';
+import B2bLeadGenerationForIndustrialBusinessesInIndiaPage from '@/pages/B2bLeadGenerationForIndustrialBusinessesInIndiaPage';
 
 const queryClient = new QueryClient();
 
@@ -143,6 +144,7 @@ function Router() {
             <Route path="/industrial-marketing-and-visibility-services-for-automotive-components-companies" component={IndustrialMarketingAndVisibilityServicesForAutomotiveComponentsCompaniesPage} />
             <Route path="/account-based-marketing-services-for-industrial-businesses-in-west-india" component={AccountBasedMarketingServicesForIndustrialBusinessesInWestIndiaPage} />
             <Route path="/b2b-lead-generation-for-industrial-companies" component={B2bLeadGenerationForIndustrialCompaniesPage} />
+            <Route path="/b2b-lead-generation-for-industrial-businesses-in-india" component={B2bLeadGenerationForIndustrialBusinessesInIndiaPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
