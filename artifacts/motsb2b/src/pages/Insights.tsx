@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-for-industrial-companies",
+    title: "B2B lead generation for industrial companies",
+    excerpt: "Learn how manufacturers, industrial suppliers, and technical service firms in India can build a repeatable B2B lead generation system, from ICP definition and outbound prospecting to lead…",
+    date: "2026-09-15",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-based-marketing-services-for-industrial-businesses-in-west-india",
     title: "account based marketing services for industrial businesses in West India",
     excerpt: "MOTSB2B provides account based marketing services for industrial businesses in West India, helping teams identify priority accounts, map buying committees, personalize outreach, and build…",
