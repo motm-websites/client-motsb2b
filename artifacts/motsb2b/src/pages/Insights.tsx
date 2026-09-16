@@ -39,8 +39,8 @@ export const posts: Post[] = [
   {
     slug: "b2b-lead-generation-for-industrial-companies",
     title: "B2B lead generation for industrial companies",
-    excerpt: "Learn how manufacturers, industrial suppliers, and technical service firms in India can build a repeatable B2B lead generation system, from ICP definition and outbound prospecting to lead…",
-    date: "2026-09-15",
+    excerpt: "Learn B2B lead generation for industrial companies in India, from ICP and account mapping to outbound outreach, qualification, sales handoff, and pipeline reviews.",
+    date: "2026-09-16",
     category: "Guide",
     readTime: "7 min",
     icon: TrendingDown,
