@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-forging-companies",
+    title: "B2B lead generation services for forging companies",
+    excerpt: "MOTSB2B provides B2B lead generation services for forging companies, helping custom forging manufacturers identify OEM buyers, qualify RFQ opportunities, and generate sales-ready meetings.",
+    date: "2026-09-17",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-for-industrial-businesses-in-india",
     title: "B2B lead generation for industrial businesses in India",
     excerpt: "Build a qualified B2B lead pipeline for your industrial business in India with account targeting, buyer research, outreach, lead qualification, and sales handoff support from MOTSB2B.",
