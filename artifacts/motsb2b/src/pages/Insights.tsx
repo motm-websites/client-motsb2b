@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-for-industrial-companies",
+    title: "B2B appointment setting for industrial companies",
+    excerpt: "Learn how B2B appointment setting for industrial companies identifies target accounts, reaches relevant decision-makers, qualifies buying intent, and hands sales-ready meetings to manufacturers…",
+    date: "2026-09-17",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "what-is-the-rule-of-7-in-b2b-sales",
     title: "what is the rule of 7 in B2B sales",
     excerpt: "Learn what the Rule of 7 in B2B sales means, why repeated buyer touchpoints matter, and how industrial sales teams can use email, LinkedIn, calls, trade events, and technical content to build…",
