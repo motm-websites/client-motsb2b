@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "what-is-the-rule-of-7-in-b2b-sales",
+    title: "what is the rule of 7 in B2B sales",
+    excerpt: "Learn what the Rule of 7 in B2B sales means, why repeated buyer touchpoints matter, and how industrial sales teams can use email, LinkedIn, calls, trade events, and technical content to build…",
+    date: "2026-09-17",
+    category: "Article",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-forging-companies",
     title: "B2B lead generation services for forging companies",
     excerpt: "MOTSB2B provides B2B lead generation services for forging companies, helping custom forging manufacturers identify OEM buyers, qualify RFQ opportunities, and generate sales-ready meetings.",
