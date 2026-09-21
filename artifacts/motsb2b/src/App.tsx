@@ -53,6 +53,7 @@ import B2bLeadGenerationForIndustrialBusinessesInIndiaPage from '@/pages/B2bLead
 import B2bLeadGenerationServicesForForgingCompaniesPage from '@/pages/B2bLeadGenerationServicesForForgingCompaniesPage';
 import WhatIsTheRuleOf7InB2bSalesPage from '@/pages/WhatIsTheRuleOf7InB2bSalesPage';
 import B2bAppointmentSettingForIndustrialCompaniesPage from '@/pages/B2bAppointmentSettingForIndustrialCompaniesPage';
+import SalesOutsourcingServicesForRecruitmentCompaniesInBengaluruPage from '@/pages/SalesOutsourcingServicesForRecruitmentCompaniesInBengaluruPage';
 
 const queryClient = new QueryClient();
 
@@ -151,6 +152,7 @@ function Router() {
             <Route path="/b2b-lead-generation-services-for-forging-companies" component={B2bLeadGenerationServicesForForgingCompaniesPage} />
             <Route path="/what-is-the-rule-of-7-in-b2b-sales" component={WhatIsTheRuleOf7InB2bSalesPage} />
             <Route path="/b2b-appointment-setting-for-industrial-companies" component={B2bAppointmentSettingForIndustrialCompaniesPage} />
+            <Route path="/sales-outsourcing-services-for-recruitment-companies-in-bengaluru" component={SalesOutsourcingServicesForRecruitmentCompaniesInBengaluruPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
