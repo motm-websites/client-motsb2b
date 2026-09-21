@@ -55,6 +55,7 @@ import WhatIsTheRuleOf7InB2bSalesPage from '@/pages/WhatIsTheRuleOf7InB2bSalesPa
 import B2bAppointmentSettingForIndustrialCompaniesPage from '@/pages/B2bAppointmentSettingForIndustrialCompaniesPage';
 import SalesOutsourcingServicesForRecruitmentCompaniesInBengaluruPage from '@/pages/SalesOutsourcingServicesForRecruitmentCompaniesInBengaluruPage';
 import B2bLeadGenerationServicesForLogisticsCompaniesInWestIndiaPage from '@/pages/B2bLeadGenerationServicesForLogisticsCompaniesInWestIndiaPage';
+import B2bAppointmentSettingServicesForCybersecurityCompaniesInHyderabadPage from '@/pages/B2bAppointmentSettingServicesForCybersecurityCompaniesInHyderabadPage';
 
 const queryClient = new QueryClient();
 
@@ -155,6 +156,7 @@ function Router() {
             <Route path="/b2b-appointment-setting-for-industrial-companies" component={B2bAppointmentSettingForIndustrialCompaniesPage} />
             <Route path="/sales-outsourcing-services-for-recruitment-companies-in-bengaluru" component={SalesOutsourcingServicesForRecruitmentCompaniesInBengaluruPage} />
             <Route path="/b2b-lead-generation-services-for-logistics-companies-in-west-india" component={B2bLeadGenerationServicesForLogisticsCompaniesInWestIndiaPage} />
+            <Route path="/b2b-appointment-setting-services-for-cybersecurity-companies-in-hyderabad" component={B2bAppointmentSettingServicesForCybersecurityCompaniesInHyderabadPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

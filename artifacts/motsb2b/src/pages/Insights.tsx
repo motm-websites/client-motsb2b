@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-for-cybersecurity-companies-in-hyderabad",
+    title: "B2B appointment setting services for cybersecurity companies in Hyderabad",
+    excerpt: "MOTSB2B provides B2B appointment setting services for cybersecurity companies in Hyderabad, helping vendors reach qualified enterprise decision-makers through ICP targeting, account research,…",
+    date: "2026-09-21",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-logistics-companies-in-west-india",
     title: "B2B lead generation services for logistics companies in West India",
     excerpt: "B2B lead generation services for logistics companies in West India. MOTSB2B helps freight, 3PL, warehousing and transport providers target qualified accounts, reach decision makers and build a…",
