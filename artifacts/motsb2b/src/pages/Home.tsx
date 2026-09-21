@@ -853,8 +853,8 @@ export function Home() {
   return (
     <div className="flex flex-col w-full">
       <SEO
-        title="MOTSB2B — B2B Growth & Sales Execution for Indian Industrial Businesses"
-        description="MOTSB2B helps Indian engineering, manufacturing, and industrial B2B businesses build qualified pipelines beyond referrals — strategy, ICP targeting, and sales execution in one engagement."
+        title="MOTSB2B | B2B Growth & Sales for Indian Industrial Businesses"
+        description="MOTSB2B helps Indian engineering, manufacturing, and industrial companies build qualified B2B sales pipelines through targeted prospecting and lead generation"
         canonical="/"
         fullTitle
       />

@@ -107,7 +107,7 @@ type PageData = {
 const PAGES: Record<string, PageData> = {
   "b2b-lead-generation": {
     seo: {
-      title: "B2B Lead Generation Services India | Engineering & Manufacturing",
+      title: "B2B Lead Generation Services India",
       description: "MOTSB2B provides B2B lead generation services for Indian engineering, manufacturing, and industrial businesses, helping you find, qualify, and connect with relevant business prospects.",
     },
     hero: {
@@ -139,8 +139,8 @@ const PAGES: Record<string, PageData> = {
   },
   "account-based-marketing": {
     seo: {
-      title: "Account-Based Marketing Services India | Engineering & Manufacturing",
-      description: "MOTSB2B delivers account-based marketing services that help businesses identify high-value accounts, engage key decision-makers, and build qualified B2B opportunities.",
+      title: "Account-Based Marketing Services India",
+      description: "MOTSB2B delivers account-based marketing services that help businesses identify high-value accounts, engage key decision-makers, and build qualified B2B opportunities",
     },
     hero: {
       eyebrow: "SERVICE",
@@ -172,7 +172,7 @@ const PAGES: Record<string, PageData> = {
   "market-research-account-mapping": {
     seo: {
       title: "Market Research & Account Mapping Services in India",
-      description: "MOTSB2B provides market research and account mapping services to identify target markets, high-value accounts, key decision-makers, and opportunities for B2B sales growth.",
+      description: "MOTSB2B provides market research and account mapping services to identify target markets, high-value accounts, key decision-makers, and opportunities for B2B sales growth",
     },
     hero: {
       eyebrow: "SERVICE",

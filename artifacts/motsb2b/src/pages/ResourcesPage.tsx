@@ -346,6 +346,7 @@ export function ResourcesPage() {
           description="Compare in-house sales, MOTSB2B, and traditional agencies across cost, control, expertise, execution, and scalability to choose the right B2B sales model."
           canonical="/resources/model-comparison"
           jsonLd={modelSchema}
+          fullTitle
         />
 
         <section className="relative pt-28 pb-16 px-6 border-b border-border overflow-hidden" style={{ background: "#0e0e0e" }}>

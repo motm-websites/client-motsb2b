@@ -54,6 +54,7 @@ export function Contact() {
         description="Talk to MOTSB2B about your B2B growth goals. Explore lead generation, sales outsourcing, appointment setting, account-based marketing, and other growth solutions."
         canonical="/contact"
         jsonLd={CONTACT_FAQ_JSONLD}
+        fullTitle
       />
 
       <section className="py-24 md:py-32 px-6">
@@ -71,6 +72,7 @@ export function Contact() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               className="heading-1 mb-8"
+              style={{ fontSize: "clamp(2.6rem, 5.5vw, 5rem)" }}
             >
               Get your B2B growth plan.
             </motion.h1>
