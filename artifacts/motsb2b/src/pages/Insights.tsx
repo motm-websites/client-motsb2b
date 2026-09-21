@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-logistics-companies-in-west-india",
+    title: "B2B lead generation services for logistics companies in West India",
+    excerpt: "MOTSB2B delivers B2B lead generation services for logistics companies in West India, helping freight forwarders, 3PLs, warehousing providers and supply-chain firms reach qualified decision-makers…",
+    date: "2026-09-21",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-for-recruitment-companies-in-bengaluru",
     title: "sales outsourcing services for recruitment companies in Bengaluru",
     excerpt: "Sales outsourcing services for recruitment companies in Bengaluru. MOTSB2B helps staffing firms targeting engineering and industrial employers build prospect lists, start conversations, qualify…",
