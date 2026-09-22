@@ -56,6 +56,7 @@ import B2bAppointmentSettingForIndustrialCompaniesPage from '@/pages/B2bAppointm
 import SalesOutsourcingServicesForRecruitmentCompaniesInBengaluruPage from '@/pages/SalesOutsourcingServicesForRecruitmentCompaniesInBengaluruPage';
 import B2bLeadGenerationServicesForLogisticsCompaniesInWestIndiaPage from '@/pages/B2bLeadGenerationServicesForLogisticsCompaniesInWestIndiaPage';
 import B2bAppointmentSettingServicesForCybersecurityCompaniesInHyderabadPage from '@/pages/B2bAppointmentSettingServicesForCybersecurityCompaniesInHyderabadPage';
+import DigitalVisibilityAndAuthorityServicesForCleantechCompaniesInNorthIndiaPage from '@/pages/DigitalVisibilityAndAuthorityServicesForCleantechCompaniesInNorthIndiaPage';
 
 const queryClient = new QueryClient();
 
@@ -157,6 +158,7 @@ function Router() {
             <Route path="/sales-outsourcing-services-for-recruitment-companies-in-bengaluru" component={SalesOutsourcingServicesForRecruitmentCompaniesInBengaluruPage} />
             <Route path="/b2b-lead-generation-services-for-logistics-companies-in-west-india" component={B2bLeadGenerationServicesForLogisticsCompaniesInWestIndiaPage} />
             <Route path="/b2b-appointment-setting-services-for-cybersecurity-companies-in-hyderabad" component={B2bAppointmentSettingServicesForCybersecurityCompaniesInHyderabadPage} />
+            <Route path="/digital-visibility-and-authority-services-for-cleantech-companies-in-north-india" component={DigitalVisibilityAndAuthorityServicesForCleantechCompaniesInNorthIndiaPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
