@@ -39,8 +39,8 @@ export const posts: Post[] = [
   {
     slug: "b2b-appointment-setting-services-for-cybersecurity-companies-in-hyderabad",
     title: "B2B appointment setting services for cybersecurity companies in Hyderabad",
-    excerpt: "MOTSB2B provides B2B appointment setting services for cybersecurity companies in Hyderabad, helping vendors reach qualified enterprise decision-makers through ICP targeting, account research,…",
-    date: "2026-09-21",
+    excerpt: "B2B appointment setting services for cybersecurity companies in Hyderabad, qualifying CISO and enterprise security buyer meetings.",
+    date: "2026-09-22",
     category: "Landing",
     readTime: "7 min",
     icon: TrendingDown,
