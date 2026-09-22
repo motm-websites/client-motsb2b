@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-staffing-companies-in-north-india",
+    title: "market research and account mapping services for staffing companies in North India",
+    excerpt: "Market research and account mapping services for staffing companies in North India, covering employer targets, hiring signals, buyers, and priorities.",
+    date: "2026-09-22",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-based-marketing-services-for-professional-services-firms-in-south-india",
     title: "account based marketing services for professional services firms in South India",
     excerpt: "Learn how account based marketing services for professional services firms in South India select accounts, map buyers, and create enterprise opportunities.",
