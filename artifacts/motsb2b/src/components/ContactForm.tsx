@@ -34,8 +34,10 @@ export function ContactForm({ source = null, issue = null }: ContactFormProps) {
   const [industry, setIndustry] = useState("");
   const [revenue, setRevenue] = useState("");
   const [challenge, setChallenge] = useState("");
+  const [phoneError, setPhoneError] = useState<string | null>(null);
 
   const firstFieldRef = useRef<HTMLInputElement>(null);
+  const phoneFieldRef = useRef<HTMLInputElement>(null);
 
   // Focus first field on error so visitor can correct and re-submit
   useEffect(() => {
@@ -44,6 +46,16 @@ export function ContactForm({ source = null, issue = null }: ContactFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Phone is mandatory — block submission and surface a clear message
+    // if it's missing (the form has noValidate, so this must be enforced here).
+    if (!phone.trim()) {
+      setPhoneError("Phone number is required.");
+      phoneFieldRef.current?.focus();
+      return;
+    }
+    setPhoneError(null);
+
     // Build message that captures the full context of the form
     const contextLines = [
       challenge,
@@ -57,7 +69,7 @@ export function ContactForm({ source = null, issue = null }: ContactFormProps) {
     await submit({
       name,
       email,
-      phone: phone || undefined,
+      phone,
       company,
       message: contextLines,
     });
@@ -148,17 +160,29 @@ export function ContactForm({ source = null, issue = null }: ContactFormProps) {
             </div>
             <div className="flex flex-col gap-2">
               <label htmlFor="phone" className="text-sm font-medium text-foreground">
-                Phone <span className="text-muted-foreground font-normal text-xs">(optional)</span>
+                Phone <span className="text-primary" aria-hidden="true">*</span>
               </label>
               <input
+                ref={phoneFieldRef}
                 type="tel"
                 id="phone"
+                required
                 autoComplete="tel"
+                aria-invalid={phoneError ? true : undefined}
+                aria-describedby={phoneError ? "phone-error" : undefined}
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (phoneError) setPhoneError(null);
+                }}
                 className="bg-background border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
                 placeholder="+91 98765 43210"
               />
+              {phoneError && (
+                <p id="phone-error" role="alert" className="text-xs text-red-600">
+                  {phoneError}
+                </p>
+              )}
             </div>
           </div>
 

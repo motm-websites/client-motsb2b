@@ -1722,12 +1722,25 @@ function QuickContactForm() {
   const { isLoading, isSuccess, isError, errorMsg, submit } = useLeadCapture();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
   const [challenge, setChallenge] = useState("");
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+  const phoneFieldRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await submit({ name, email, company, message: challenge });
+
+    // Phone is mandatory — block submission and surface a clear message
+    // if it's missing (the form doesn't rely on native validation UI).
+    if (!phone.trim()) {
+      setPhoneError("Phone number is required.");
+      phoneFieldRef.current?.focus();
+      return;
+    }
+    setPhoneError(null);
+
+    await submit({ name, email, phone, company, message: challenge });
   };
 
   if (isSuccess) {
@@ -1776,14 +1789,37 @@ function QuickContactForm() {
           />
         </div>
       </div>
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="qc-email" className="text-xs font-medium text-foreground">Work email</label>
-        <input
-          type="email" id="qc-email" required autoComplete="email"
-          value={email} onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@company.com"
-          className="bg-card border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
-        />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="qc-email" className="text-xs font-medium text-foreground">Work email</label>
+          <input
+            type="email" id="qc-email" required autoComplete="email"
+            value={email} onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@company.com"
+            className="bg-card border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="qc-phone" className="text-xs font-medium text-foreground">Phone</label>
+          <input
+            ref={phoneFieldRef}
+            type="tel" id="qc-phone" required autoComplete="tel"
+            aria-invalid={phoneError ? true : undefined}
+            aria-describedby={phoneError ? "qc-phone-error" : undefined}
+            value={phone}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (phoneError) setPhoneError(null);
+            }}
+            placeholder="+91 98765 43210"
+            className="bg-card border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
+          />
+          {phoneError && (
+            <p id="qc-phone-error" role="alert" className="text-xs text-red-600">
+              {phoneError}
+            </p>
+          )}
+        </div>
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="qc-challenge" className="text-xs font-medium text-foreground">Primary challenge</label>

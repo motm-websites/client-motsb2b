@@ -8,7 +8,7 @@ const router: IRouter = Router();
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(200),
   email: z.string().trim().email("A valid email is required").max(320),
-  phone: z.string().trim().max(50).optional(),
+  phone: z.string().trim().min(1, "Phone number is required").max(50),
   company: z.string().trim().max(200).optional(),
   message: z.string().trim().max(5000).optional(),
 });

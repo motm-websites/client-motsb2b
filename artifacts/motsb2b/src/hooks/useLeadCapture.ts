@@ -4,7 +4,7 @@ import { API_BASE_URL } from "@/config/site";
 export type LeadPayload = {
   name: string;
   email?: string;
-  phone?: string;
+  phone: string;
   company?: string;
   message?: string;
 };
