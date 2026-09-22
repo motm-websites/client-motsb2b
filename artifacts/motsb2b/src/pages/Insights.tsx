@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-for-professional-services-firms-in-south-india",
+    title: "account based marketing services for professional services firms in South India",
+    excerpt: "Learn how account based marketing services for professional services firms in South India select accounts, map buyers, and create enterprise opportunities.",
+    date: "2026-09-22",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-services-for-cleantech-companies-in-north-india",
     title: "digital visibility and authority services for cleantech companies in North India",
     excerpt: "Digital visibility and authority services for cleantech companies in North India, covering credible content, technical SEO, and buyer trust.",
