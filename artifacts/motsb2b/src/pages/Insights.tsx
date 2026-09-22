@@ -59,8 +59,8 @@ export const posts: Post[] = [
   {
     slug: "sales-outsourcing-services-for-recruitment-companies-in-bengaluru",
     title: "sales outsourcing services for recruitment companies in Bengaluru",
-    excerpt: "Sales outsourcing services for recruitment companies in Bengaluru. MOTSB2B helps staffing firms targeting engineering and industrial employers build prospect lists, start conversations, qualify…",
-    date: "2026-09-21",
+    excerpt: "Sales outsourcing services for recruitment companies in Bengaluru, built for employer targeting, qualified meetings, and predictable hiring pipelines.",
+    date: "2026-09-22",
     category: "Landing",
     readTime: "7 min",
     icon: TrendingDown,
