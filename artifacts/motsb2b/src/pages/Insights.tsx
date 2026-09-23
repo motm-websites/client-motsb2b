@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-for-managed-service-providers-in-chennai",
+    title: "B2B appointment setting services for managed service providers in Chennai",
+    excerpt: "B2B appointment setting services for managed service providers in Chennai: target accounts, decision maker mapping, qualification, and sales handoff.",
+    date: "2026-09-23",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-for-warehousing-companies-in-navi-mumbai",
     title: "sales outsourcing services for warehousing companies in Navi Mumbai",
     excerpt: "Sales outsourcing services for warehousing companies in Navi Mumbai, covering prospecting, qualification, follow-up, and enterprise outreach.",
