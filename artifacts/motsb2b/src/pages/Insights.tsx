@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-for-telecom-companies-in-kolkata",
+    title: "account-based marketing services for telecom companies in Kolkata",
+    excerpt: "account-based marketing services for telecom companies in Kolkata, with named-account plans, stakeholder outreach, sales alignment, and KPIs.",
+    date: "2026-09-23",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-staffing-companies-in-north-india",
     title: "market research and account mapping services for staffing companies in North India",
     excerpt: "Market research and account mapping services for staffing companies in North India, covering employer targets, hiring signals, buyers, and priorities.",
