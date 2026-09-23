@@ -59,7 +59,6 @@ import B2bAppointmentSettingServicesForCybersecurityCompaniesInHyderabadPage fro
 import DigitalVisibilityAndAuthorityServicesForCleantechCompaniesInNorthIndiaPage from '@/pages/DigitalVisibilityAndAuthorityServicesForCleantechCompaniesInNorthIndiaPage';
 import AccountBasedMarketingServicesForProfessionalServicesFirmsInSouthIndiaPage from '@/pages/AccountBasedMarketingServicesForProfessionalServicesFirmsInSouthIndiaPage';
 import MarketResearchAndAccountMappingServicesForStaffingCompaniesInNorthIndiaPage from '@/pages/MarketResearchAndAccountMappingServicesForStaffingCompaniesInNorthIndiaPage';
-import AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage from '@/pages/AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage';
 import B2bLeadGenerationServicesForHealthtechCompaniesInPunePage from '@/pages/B2bLeadGenerationServicesForHealthtechCompaniesInPunePage';
 import DigitalVisibilityAndAuthorityServicesForSoftwareDevelopmentCompaniesInNoidaPage from '@/pages/DigitalVisibilityAndAuthorityServicesForSoftwareDevelopmentCompaniesInNoidaPage';
 
@@ -166,7 +165,6 @@ function Router() {
             <Route path="/digital-visibility-and-authority-services-for-cleantech-companies-in-north-india" component={DigitalVisibilityAndAuthorityServicesForCleantechCompaniesInNorthIndiaPage} />
             <Route path="/account-based-marketing-services-for-professional-services-firms-in-south-india" component={AccountBasedMarketingServicesForProfessionalServicesFirmsInSouthIndiaPage} />
             <Route path="/market-research-and-account-mapping-services-for-staffing-companies-in-north-india" component={MarketResearchAndAccountMappingServicesForStaffingCompaniesInNorthIndiaPage} />
-            <Route path="/account-based-marketing-services-for-telecom-companies-in-kolkata" component={AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage} />
             <Route path="/b2b-lead-generation-services-for-healthtech-companies-in-pune" component={B2bLeadGenerationServicesForHealthtechCompaniesInPunePage} />
             <Route path="/digital-visibility-and-authority-services-for-software-development-companies-in-noida" component={DigitalVisibilityAndAuthorityServicesForSoftwareDevelopmentCompaniesInNoidaPage} />
             <Route>
