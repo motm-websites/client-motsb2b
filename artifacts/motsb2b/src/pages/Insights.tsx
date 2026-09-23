@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-for-warehousing-companies-in-navi-mumbai",
+    title: "sales outsourcing services for warehousing companies in Navi Mumbai",
+    excerpt: "Sales outsourcing services for warehousing companies in Navi Mumbai, covering prospecting, qualification, follow-up, and enterprise outreach.",
+    date: "2026-09-23",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-services-for-software-development-companies-in-noida",
     title: "digital visibility and authority services for software development companies in Noida",
     excerpt: "Digital visibility and authority services for software development companies in Noida, using proof assets, technical SEO, and executive content.",
