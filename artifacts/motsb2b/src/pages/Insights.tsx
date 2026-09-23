@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-services-for-software-development-companies-in-noida",
+    title: "digital visibility and authority services for software development companies in Noida",
+    excerpt: "Digital visibility and authority services for software development companies in Noida, using proof assets, technical SEO, and executive content.",
+    date: "2026-09-23",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-healthtech-companies-in-pune",
     title: "B2B lead generation services for healthtech companies in Pune",
     excerpt: "B2B lead generation services for healthtech companies in Pune, built to reach healthcare buying committees with qualified outreach.",
