@@ -60,6 +60,7 @@ import DigitalVisibilityAndAuthorityServicesForCleantechCompaniesInNorthIndiaPag
 import AccountBasedMarketingServicesForProfessionalServicesFirmsInSouthIndiaPage from '@/pages/AccountBasedMarketingServicesForProfessionalServicesFirmsInSouthIndiaPage';
 import MarketResearchAndAccountMappingServicesForStaffingCompaniesInNorthIndiaPage from '@/pages/MarketResearchAndAccountMappingServicesForStaffingCompaniesInNorthIndiaPage';
 import AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage from '@/pages/AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage';
+import B2bLeadGenerationServicesForHealthtechCompaniesInPunePage from '@/pages/B2bLeadGenerationServicesForHealthtechCompaniesInPunePage';
 
 const queryClient = new QueryClient();
 
@@ -165,6 +166,7 @@ function Router() {
             <Route path="/account-based-marketing-services-for-professional-services-firms-in-south-india" component={AccountBasedMarketingServicesForProfessionalServicesFirmsInSouthIndiaPage} />
             <Route path="/market-research-and-account-mapping-services-for-staffing-companies-in-north-india" component={MarketResearchAndAccountMappingServicesForStaffingCompaniesInNorthIndiaPage} />
             <Route path="/account-based-marketing-services-for-telecom-companies-in-kolkata" component={AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage} />
+            <Route path="/b2b-lead-generation-services-for-healthtech-companies-in-pune" component={B2bLeadGenerationServicesForHealthtechCompaniesInPunePage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

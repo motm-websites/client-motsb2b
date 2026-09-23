@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-healthtech-companies-in-pune",
+    title: "B2B lead generation services for healthtech companies in Pune",
+    excerpt: "B2B lead generation services for healthtech companies in Pune, built to reach healthcare buying committees with qualified outreach.",
+    date: "2026-09-23",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-based-marketing-services-for-telecom-companies-in-kolkata",
     title: "account-based marketing services for telecom companies in Kolkata",
     excerpt: "account-based marketing services for telecom companies in Kolkata, with named-account plans, stakeholder outreach, sales alignment, and KPIs.",
