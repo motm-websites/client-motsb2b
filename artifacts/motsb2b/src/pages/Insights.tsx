@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-for-cleantech-companies-in-gujarat",
+    title: "sales outsourcing services for cleantech companies in Gujarat",
+    excerpt: "Sales outsourcing services for cleantech companies in Gujarat, with practical scope, process, and B2B pipeline support from MOTSB2B.",
+    date: "2026-09-24",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-professional-services-firms-in-hyderabad",
     title: "market research and account mapping services for professional services firms in Hyderabad",
     excerpt: "Market research and account mapping services for professional services firms in Hyderabad. Map target accounts, buying committees, and sales priorities.",
