@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-for-software-development-companies-in-telangana",
+    title: "account-based marketing services for software development companies in Telangana",
+    excerpt: "Explore account-based marketing services for software development companies in Telangana: account selection, buyer mapping, outreach, and measurement.",
+    date: "2026-09-24",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-for-cleantech-companies-in-gujarat",
     title: "sales outsourcing services for cleantech companies in Gujarat",
     excerpt: "Sales outsourcing services for cleantech companies in Gujarat, with practical scope, process, and B2B pipeline support from MOTSB2B.",
