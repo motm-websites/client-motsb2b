@@ -64,6 +64,7 @@ import DigitalVisibilityAndAuthorityServicesForSoftwareDevelopmentCompaniesInNoi
 import SalesOutsourcingServicesForWarehousingCompaniesInNaviMumbaiPage from '@/pages/SalesOutsourcingServicesForWarehousingCompaniesInNaviMumbaiPage';
 import B2bAppointmentSettingServicesForManagedServiceProvidersInChennaiPage from '@/pages/B2bAppointmentSettingServicesForManagedServiceProvidersInChennaiPage';
 import AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage from '@/pages/AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage';
+import MarketResearchAndAccountMappingServicesForProfessionalServicesFirmsInHyderabadPage from '@/pages/MarketResearchAndAccountMappingServicesForProfessionalServicesFirmsInHyderabadPage';
 
 const queryClient = new QueryClient();
 
@@ -173,6 +174,7 @@ function Router() {
             <Route path="/sales-outsourcing-services-for-warehousing-companies-in-navi-mumbai" component={SalesOutsourcingServicesForWarehousingCompaniesInNaviMumbaiPage} />
             <Route path="/b2b-appointment-setting-services-for-managed-service-providers-in-chennai" component={B2bAppointmentSettingServicesForManagedServiceProvidersInChennaiPage} />
             <Route path="/account-based-marketing-services-for-telecom-companies-in-kolkata" component={AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage} />
+            <Route path="/market-research-and-account-mapping-services-for-professional-services-firms-in-hyderabad" component={MarketResearchAndAccountMappingServicesForProfessionalServicesFirmsInHyderabadPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
