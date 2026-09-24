@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { motion } from "framer-motion";
 import {
   Wrench, Settings, Gauge, Zap, Cpu, Briefcase, Monitor, Package, Factory,
+  Truck, Server, ShieldCheck, Users, HeartPulse, Landmark, RadioTower,
 } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { MaskedHeading } from "@/components/MaskedHeading";
@@ -19,6 +20,13 @@ const INDUSTRIES = [
   { label: "Packaging Equipment",                      slug: "packaging-equipment",                   icon: Package },
   { label: "Engineering Products",                     slug: "engineering-products",                  icon: Wrench },
   { label: "Machinery & Capital Equipment",            slug: "machinery-capital-equipment",           icon: Factory },
+  { label: "Logistics, 3PL, Freight & Warehousing",    slug: "logistics-3pl-freight-warehousing",     icon: Truck },
+  { label: "IT Services, Software Development & MSP",  slug: "it-services-software-development-msp",  icon: Server },
+  { label: "Cybersecurity, Cloud & AI",                slug: "cybersecurity-cloud-ai",                icon: ShieldCheck },
+  { label: "HR, Recruitment & Staffing",               slug: "hr-recruitment-staffing",               icon: Users },
+  { label: "Healthtech & Medtech",                     slug: "healthtech-medtech",                    icon: HeartPulse },
+  { label: "Fintech & B2B Finance",                    slug: "fintech-b2b-finance",                   icon: Landmark },
+  { label: "Telecom & Managed Services",               slug: "telecom-managed-services",              icon: RadioTower },
 ];
 
 export function IndustriesListPage() {

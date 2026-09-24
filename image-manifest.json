@@ -331,5 +331,75 @@
     "height": 675,
     "section": "blog",
     "path": "public/images/post-b2b-lead-generation-industrial-companies-india.png"
+  },
+  {
+    "id": "industry-logistics-3pl-freight-warehousing",
+    "prompt": "Wide elevated view across a large modern warehouse — rows of racking loaded with cartons and yellow picking bins, pallets on upper racks, industrial ceiling with ducting. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "industries",
+    "path": "public/images/industry-logistics-3pl-freight-warehousing.webp",
+    "source": "https://unsplash.com/photos/photo-1586528116311-ad8dd3c8310d (Unsplash License)"
+  },
+  {
+    "id": "industry-it-services-software-development-msp",
+    "prompt": "Dark data-centre server racks behind mesh doors, dense orange and teal network cabling, green status LEDs. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "industries",
+    "path": "public/images/industry-it-services-software-development-msp.webp",
+    "source": "https://unsplash.com/photos/photo-1558494949-ef010cbdcc31 (Unsplash License)"
+  },
+  {
+    "id": "industry-cybersecurity-cloud-ai",
+    "prompt": "Back-lit glass panel etched with a glowing white circuit schematic on a dark background, shallow depth of field. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "industries",
+    "path": "public/images/industry-cybersecurity-cloud-ai.webp",
+    "source": "https://unsplash.com/photos/photo-1550751827-4bd374c3f58b (Unsplash License)"
+  },
+  {
+    "id": "industry-hr-recruitment-staffing",
+    "prompt": "Close-up business handshake between two professionals in shirts inside a softly blurred office. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "industries",
+    "path": "public/images/industry-hr-recruitment-staffing.webp",
+    "source": "https://unsplash.com/photos/photo-1521791136064-7986c2920216 (Unsplash License)"
+  },
+  {
+    "id": "industry-healthtech-medtech",
+    "prompt": "Modern hospital operating theatre with surgical lights, ceiling-mounted equipment booms, clinical monitors and an operating table. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "industries",
+    "path": "public/images/industry-healthtech-medtech.webp",
+    "source": "https://unsplash.com/photos/photo-1516549655169-df83a0774514 (Unsplash License)"
+  },
+  {
+    "id": "industry-fintech-b2b-finance",
+    "prompt": "Hand holding a payment card beside an open laptop, warm soft light — digital payments and finance. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "industries",
+    "path": "public/images/industry-fintech-b2b-finance.webp",
+    "source": "https://unsplash.com/photos/photo-1563013544-824ae1b704d3 (Unsplash License)"
+  },
+  {
+    "id": "industry-telecom-managed-services",
+    "prompt": "Close-up of a numbered network patch panel with blue and grey Ethernet cables plugged in. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "industries",
+    "path": "public/images/industry-telecom-managed-services.webp",
+    "source": "https://unsplash.com/photos/photo-1544197150-b99a580bb7a8 (Unsplash License)"
   }
 ]

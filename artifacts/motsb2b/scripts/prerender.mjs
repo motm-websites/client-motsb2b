@@ -60,6 +60,13 @@ const INDUSTRY_SLUGS = [
   "packaging-equipment",
   "engineering-products",
   "machinery-capital-equipment",
+  "logistics-3pl-freight-warehousing",
+  "it-services-software-development-msp",
+  "cybersecurity-cloud-ai",
+  "hr-recruitment-staffing",
+  "healthtech-medtech",
+  "fintech-b2b-finance",
+  "telecom-managed-services",
 ];
 
 const INSIGHTS_SLUGS = [

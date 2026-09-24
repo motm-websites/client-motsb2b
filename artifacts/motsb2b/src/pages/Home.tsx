@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView, useMotionValue, useTransform, useScroll } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 import { Link } from "wouter";
-import { Building2, Network, User, Target as TargetIcon, Globe2, Factory, Settings, Gauge, Zap, Cpu, Briefcase, Monitor, Package, Wrench } from "lucide-react";
+import { Building2, Network, User, Target as TargetIcon, Globe2, Factory, Settings, Gauge, Zap, Cpu, Briefcase, Monitor, Package, Wrench, Truck, Server, ShieldCheck, Users, HeartPulse, Landmark, RadioTower } from "lucide-react";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
 import { MaskedHeading } from "@/components/MaskedHeading";
@@ -181,6 +181,13 @@ const industryItems = [
   { label: "B2B Technology & SaaS",                 slug: "b2b-technology-saas",                 icon: Monitor },
   { label: "Packaging Equipment",                   slug: "packaging-equipment",                 icon: Package },
   { label: "Engineering Products",                  slug: "engineering-products",                icon: Wrench },
+  { label: "Logistics, 3PL, Freight & Warehousing", slug: "logistics-3pl-freight-warehousing",   icon: Truck },
+  { label: "IT Services, Software Development & MSP", slug: "it-services-software-development-msp", icon: Server },
+  { label: "Cybersecurity, Cloud & AI",             slug: "cybersecurity-cloud-ai",              icon: ShieldCheck },
+  { label: "HR, Recruitment & Staffing",            slug: "hr-recruitment-staffing",             icon: Users },
+  { label: "Healthtech & Medtech",                  slug: "healthtech-medtech",                  icon: HeartPulse },
+  { label: "Fintech & B2B Finance",                 slug: "fintech-b2b-finance",                 icon: Landmark },
+  { label: "Telecom & Managed Services",            slug: "telecom-managed-services",            icon: RadioTower },
 ];
 
 const testimonials = [
@@ -1307,7 +1314,7 @@ export function Home() {
             <div>
               <span className="text-eyebrow mb-4 block">INDUSTRIES WE SERVE</span>
               <MaskedHeading className="heading-2 max-w-xl">
-                Nine sectors we know{" "}
+                Major sectors we know{" "}
                 <span className="text-gradient-accent">deeply.</span>
               </MaskedHeading>
             </div>

@@ -136,6 +136,48 @@
   </url>
 
   <url>
+    <loc>https://www.motsb2b.com/industries/logistics-3pl-freight-warehousing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.motsb2b.com/industries/it-services-software-development-msp</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.motsb2b.com/industries/cybersecurity-cloud-ai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.motsb2b.com/industries/hr-recruitment-staffing</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.motsb2b.com/industries/healthtech-medtech</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.motsb2b.com/industries/fintech-b2b-finance</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.motsb2b.com/industries/telecom-managed-services</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://www.motsb2b.com/work</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

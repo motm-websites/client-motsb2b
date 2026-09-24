@@ -207,6 +207,62 @@ export const images: Record<string, ImageEntry> = {
     label: "PROF. SERVICES",
   },
 
+  "industry-logistics-3pl-freight-warehousing": {
+    id: "industry-logistics-3pl-freight-warehousing",
+    path: "/images/industry-logistics-3pl-freight-warehousing.webp",
+    alt: "B2B lead generation dashboard for 3PL and freight sales — Logistics, 3PL, Freight & Warehousing — MOTSB2B",
+    gradient: ["#141210", "#1E1A16"],
+    label: "LOGISTICS",
+  },
+
+  "industry-it-services-software-development-msp": {
+    id: "industry-it-services-software-development-msp",
+    path: "/images/industry-it-services-software-development-msp.webp",
+    alt: "B2B lead generation pipeline for IT services and MSP sales — IT Services, Software Development & MSP — MOTSB2B",
+    gradient: ["#081018", "#0E1820"],
+    label: "IT SERVICES",
+  },
+
+  "industry-cybersecurity-cloud-ai": {
+    id: "industry-cybersecurity-cloud-ai",
+    path: "/images/industry-cybersecurity-cloud-ai.webp",
+    alt: "B2B lead generation dashboard for cybersecurity and cloud sales — Cybersecurity, Cloud & AI — MOTSB2B",
+    gradient: ["#0A0E14", "#10161E"],
+    label: "CYBERSECURITY",
+  },
+
+  "industry-hr-recruitment-staffing": {
+    id: "industry-hr-recruitment-staffing",
+    path: "/images/industry-hr-recruitment-staffing.webp",
+    alt: "B2B lead generation pipeline for recruitment and staffing sales — HR, Recruitment & Staffing — MOTSB2B",
+    gradient: ["#101418", "#161C22"],
+    label: "HR & STAFFING",
+  },
+
+  "industry-healthtech-medtech": {
+    id: "industry-healthtech-medtech",
+    path: "/images/industry-healthtech-medtech.webp",
+    alt: "B2B lead generation dashboard for healthtech and medtech sales — Healthtech & Medtech — MOTSB2B",
+    gradient: ["#0A1414", "#101E1E"],
+    label: "HEALTHTECH",
+  },
+
+  "industry-fintech-b2b-finance": {
+    id: "industry-fintech-b2b-finance",
+    path: "/images/industry-fintech-b2b-finance.webp",
+    alt: "B2B lead generation pipeline for fintech and finance sales — Fintech & B2B Finance — MOTSB2B",
+    gradient: ["#12100C", "#1C1812"],
+    label: "FINTECH",
+  },
+
+  "industry-telecom-managed-services": {
+    id: "industry-telecom-managed-services",
+    path: "/images/industry-telecom-managed-services.webp",
+    alt: "B2B lead generation dashboard for telecom and managed services sales — Telecom & Managed Services — MOTSB2B",
+    gradient: ["#0C1018", "#121822"],
+    label: "TELECOM",
+  },
+
   // ── Case Studies (5) ─────────────────────────────────────────────────────
 
   "case-epc": {

@@ -29,6 +29,13 @@ const INDUSTRIES = [
   { title: "Packaging Equipment",                   href: "/industries/packaging-equipment" },
   { title: "Engineering Products",                  href: "/industries/engineering-products" },
   { title: "Machinery & Capital Equipment",         href: "/industries/machinery-capital-equipment" },
+  { title: "Logistics, 3PL, Freight & Warehousing", href: "/industries/logistics-3pl-freight-warehousing" },
+  { title: "IT Services, Software Development & MSP", href: "/industries/it-services-software-development-msp" },
+  { title: "Cybersecurity, Cloud & AI",             href: "/industries/cybersecurity-cloud-ai" },
+  { title: "HR, Recruitment & Staffing",            href: "/industries/hr-recruitment-staffing" },
+  { title: "Healthtech & Medtech",                  href: "/industries/healthtech-medtech" },
+  { title: "Fintech & B2B Finance",                 href: "/industries/fintech-b2b-finance" },
+  { title: "Telecom & Managed Services",            href: "/industries/telecom-managed-services" },
 ];
 
 const RESOURCES_ITEMS = [

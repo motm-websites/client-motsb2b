@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { Fragment, useState, useRef } from "react";
 import { Link, useParams } from "wouter";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { CheckCircle, ArrowRight, ChevronDown } from "lucide-react";
@@ -257,6 +257,41 @@ const PAGES: Record<string, PageMeta> = {
     seo: { title: "B2B Lead Generation Services for Machinery & Capital Equipment Companies", description: "MOTSB2B helps Machinery & Capital Equipment Companies generate qualified B2B leads, reach industrial buyers and decision-makers, and build a stronger sales pipeline.", fullTitle: true },
     hero: { eyebrow: "INDUSTRY", h1: "India's B2B Lead Generation Agency for Machinery & Capital Equipment Companies", h2: "Navigate Long Buying Cycles and Reach the Decision-Makers Who Control Purchases", intro: "Machinery and capital equipment buyers take time — evaluation, approval committees, budget cycles, and competitive comparisons all slow the path to a purchase order. We build and maintain a qualified pipeline across that full cycle, keeping your business visible at every stage.", cta: "Get More Capital Equipment Opportunities", imageId: "industry-machinery" },
     template: 1,
+  },
+  "logistics-3pl-freight-warehousing": {
+    seo: { title: "B2B Lead Generation for Logistics, 3PL & Freight Companies | MOTSB2B", description: "Generate qualified B2B leads and sales meetings for your logistics, 3PL, freight, or warehousing company with data-driven outreach and account-based marketing.", fullTitle: true },
+    hero: { eyebrow: "INDUSTRY", h1: "B2B Lead Generation for Logistics, 3PL, Freight & Warehousing Companies", h2: "Fill Your Pipeline With Shippers Who Are Ready to Switch Providers", intro: "Long procurement cycles, multiple decision-makers, and RFP-driven buying make logistics sales slow and unpredictable. We help 3PL, freight, and warehousing providers identify in-market shippers, reach the right operations and procurement contacts, and build a steady pipeline of qualified meetings.", cta: "Accelerate My Pipeline", imageId: "industry-logistics-3pl-freight-warehousing", short: true },
+    template: 4,
+  },
+  "it-services-software-development-msp": {
+    seo: { title: "B2B Lead Generation for IT Services, Software Development & MSPs | MOTSB2B", description: "Generate qualified B2B leads and sales meetings for your IT services, software development, or managed services company with targeted outreach and ABM.", fullTitle: true },
+    hero: { eyebrow: "INDUSTRY", h1: "B2B Lead Generation for IT Services, Software Development & MSPs", h2: "Fill Your Pipeline With Businesses Ready to Outsource or Upgrade IT", intro: "Buyers of IT services and managed support rarely respond to cold, generic pitches — they want proof of expertise and relevant context. We help IT services firms, software development shops, and MSPs find businesses actively looking to outsource development, migrate infrastructure, or replace an underperforming provider, and turn them into qualified sales conversations.", cta: "Accelerate My Pipeline", imageId: "industry-it-services-software-development-msp", short: true },
+    template: 4,
+  },
+  "cybersecurity-cloud-ai": {
+    seo: { title: "B2B Lead Generation for Cybersecurity, Cloud & AI Companies | MOTSB2B", description: "Generate qualified B2B leads and sales meetings for your cybersecurity, cloud, or AI company with data-driven outreach built for technical buying committees.", fullTitle: true },
+    hero: { eyebrow: "INDUSTRY", h1: "B2B Lead Generation for Cybersecurity, Cloud & AI Companies", h2: "Fill Your Pipeline With Buyers Evaluating Security, Cloud & AI Solutions", intro: "Cybersecurity, cloud, and AI deals often involve technical evaluators, compliance stakeholders, and budget owners who all need convincing. We help these companies identify organizations with active risk, compliance, or transformation drivers, and build a pipeline of qualified meetings with the people who actually greenlight the purchase.", cta: "Accelerate My Pipeline", imageId: "industry-cybersecurity-cloud-ai", short: true },
+    template: 4,
+  },
+  "hr-recruitment-staffing": {
+    seo: { title: "B2B Lead Generation for HR, Recruitment & Staffing Firms | MOTSB2B", description: "Generate qualified B2B leads and sales meetings for your HR tech, recruitment, or staffing company with targeted outreach and account-based marketing.", fullTitle: true },
+    hero: { eyebrow: "INDUSTRY", h1: "B2B Lead Generation for HR, Recruitment & Staffing Firms", h2: "Fill Your Pipeline With Companies Ready to Hire or Switch Providers", intro: "Hiring managers and HR leaders only respond when timing and message fit their current need. We help HR tech, recruitment, and staffing firms find companies with active hiring demand or provider dissatisfaction, and turn that timing into a steady flow of qualified sales meetings.", cta: "Accelerate My Pipeline", imageId: "industry-hr-recruitment-staffing", short: true },
+    template: 4,
+  },
+  "healthtech-medtech": {
+    seo: { title: "B2B Lead Generation for Healthtech & Medtech Companies | MOTSB2B", description: "Generate qualified B2B leads and sales meetings for your healthtech or medtech company with compliant, data-driven outreach to clinical and procurement buyers.", fullTitle: true },
+    hero: { eyebrow: "INDUSTRY", h1: "B2B Lead Generation for Healthtech & Medtech Companies", h2: "Fill Your Pipeline With Healthcare Buyers Ready to Evaluate New Solutions", intro: "Selling into healthcare means navigating clinical stakeholders, procurement committees, and compliance requirements before a deal moves forward. We help healthtech and medtech companies identify providers, payers, and health systems with a genuine need, and build a pipeline of qualified meetings with the people who influence the buying decision.", cta: "Accelerate My Pipeline", imageId: "industry-healthtech-medtech", short: true },
+    template: 4,
+  },
+  "fintech-b2b-finance": {
+    seo: { title: "B2B Lead Generation for Fintech & B2B Finance Companies | MOTSB2B", description: "Generate qualified B2B leads and sales meetings for your fintech or B2B finance company with data-driven outreach built for risk-aware buyers.", fullTitle: true },
+    hero: { eyebrow: "INDUSTRY", h1: "B2B Lead Generation for Fintech & B2B Finance Companies", h2: "Fill Your Pipeline With Financial Decision-Makers Ready to Buy", intro: "Fintech and B2B finance deals hinge on trust, compliance, and timing — buyers need to believe in your security and ROI before they'll take a call. We help fintech and finance companies identify organizations with active budget, compliance, or process-automation triggers, and convert that timing into qualified sales meetings.", cta: "Accelerate My Pipeline", imageId: "industry-fintech-b2b-finance", short: true },
+    template: 4,
+  },
+  "telecom-managed-services": {
+    seo: { title: "B2B Lead Generation for Telecom & Managed Services Providers | MOTSB2B", description: "Generate qualified B2B leads and sales meetings for your telecom or managed services company with targeted outreach and account-based marketing.", fullTitle: true },
+    hero: { eyebrow: "INDUSTRY", h1: "B2B Lead Generation for Telecom & Managed Services Providers", h2: "Fill Your Pipeline With Businesses Ready to Switch or Upgrade Providers", intro: "Telecom and managed services deals are often won or lost at contract-renewal time, when buyers are actively comparing providers. We help telecom carriers and managed services providers identify businesses nearing renewal or experiencing service gaps, and turn that timing into a steady pipeline of qualified sales meetings.", cta: "Accelerate My Pipeline", imageId: "industry-telecom-managed-services", short: true },
+    template: 4,
   },
 };
 
@@ -597,14 +632,29 @@ const TYPE3_DATA: Record<string, Type3Data> = {
 
 // ─── TYPE 4 data ──────────────────────────────────────────────────────────────
 
+type Type4Section = "comparison" | "howWeHelp" | "outcomes" | "cases" | "faqs";
+
+const TYPE4_DEFAULT_ORDER: Type4Section[] = ["comparison", "howWeHelp", "outcomes", "cases", "faqs"];
+
 type Type4Data = {
   comparisonTitle: string;
+  comparisonHeaders?: { traditional: string; motsb2b: string };
   comparisonRows: { traditional: string; motsb2b: string }[];
+  howWeHelpTitle?: string;
   howWeHelp: { title: string; desc: string }[];
+  outcomesTitle?: string;
   outcomes: { label: string; desc: string }[];
+  /** Empty = section hidden (only verified case studies are ever shown). */
   cases: CaseStudy[];
   faqs: { q: string; a: string }[];
+  /** Per-page section order between hero and final CTA; defaults to TYPE4_DEFAULT_ORDER. */
+  sectionOrder?: Type4Section[];
+  finalCta?: string;
+  /** Emit FAQPage JSON-LD alongside the Service schema. */
+  faqSchema?: boolean;
 };
+
+const NEW_INDUSTRY_COMPARISON_HEADERS = { traditional: "Traditional B2B Agency", motsb2b: "MOTSB2B for This Industry" };
 
 const TYPE4_DATA: Record<string, Type4Data> = {
   "energy-renewables": {
@@ -663,6 +713,233 @@ const TYPE4_DATA: Record<string, Type4Data> = {
       { q: "Our equipment has a 12-month sales cycle. Is outreach viable over that timeline?", a: "Yes — and it is specifically designed for it. We build nurture programmes that maintain contact across the full capital approval timeline, with touchpoints calibrated to the stage of the buyer's decision process. The goal is to be visible and engaged when budget approval happens, not absent for the ten months before it." },
       { q: "Can you support export development for packaging equipment into international markets?", a: "Yes. We have capability to identify importers, distributors, and direct buyers in international markets. The approach for international export development is distinct from domestic outreach — we build the right contact universe for each target geography." },
     ],
+  },
+
+  // Pages below: copy from MOTSB2B_Industry_Pages_Reordered.pdf. Case studies stay empty
+  // (section hidden) until verified, industry-relevant ones are supplied.
+
+  "logistics-3pl-freight-warehousing": {
+    sectionOrder: ["comparison", "howWeHelp", "outcomes", "faqs", "cases"],
+    comparisonTitle: "Built for Logistics & 3PL, Not Generic Outreach",
+    comparisonHeaders: NEW_INDUSTRY_COMPARISON_HEADERS,
+    comparisonRows: [
+      { traditional: "Generic contact lists", motsb2b: "ICP built around freight mode, lane, vertical, and shipment volume" },
+      { traditional: "Spray-and-pray email blasts", motsb2b: "Multi-touch outreach across email, LinkedIn, and calls timed to RFP and contract-renewal cycles" },
+      { traditional: "Leads handed off with no context", motsb2b: "Qualified meetings booked directly with procurement/ops decision-makers, with context notes" },
+      { traditional: "Monthly volume reports", motsb2b: "Pipeline and win-rate reporting tied to your CRM/TMS" },
+    ],
+    howWeHelpTitle: "How We Help Logistics & 3PL Companies Grow",
+    howWeHelp: [
+      { title: "B2B Lead Generation", desc: "Identify shippers and manufacturers actively evaluating 3PL, freight, or warehousing partners." },
+      { title: "Appointment Setting", desc: "Book qualified discovery calls with logistics, procurement, and supply chain decision-makers." },
+      { title: "Account-Based Marketing", desc: "Target named accounts in the verticals and lanes you serve best." },
+      { title: "Sales Outsourcing", desc: "Extend your BD team's capacity without adding headcount." },
+    ],
+    outcomesTitle: "What You Get",
+    outcomes: [
+      { label: "A Predictable Pipeline", desc: "Consistent qualified meetings instead of relying on referrals and RFP luck." },
+      { label: "Shorter Sales Cycles", desc: "Better-qualified conversations with the people who actually control freight/warehousing spend." },
+      { label: "Scalable Outreach", desc: "Capacity that flexes with peak season and new lane expansion." },
+    ],
+    cases: [],
+    faqs: [
+      { q: "Do you understand the difference between asset-based and non-asset-based 3PL sales?", a: "Yes — outreach and messaging are tailored to your service model, whether you're asset-based, non-asset, freight brokerage, or warehousing/fulfillment." },
+      { q: "Can you target by freight mode or shipping lane?", a: "Yes, ICPs can be built around specific modes (LTL, FTL, intermodal, ocean, air) and lanes so outreach reaches shippers who actually match your network." },
+    ],
+    finalCta: "Talk to a Logistics Growth Specialist",
+    faqSchema: true,
+  },
+
+  "it-services-software-development-msp": {
+    sectionOrder: ["howWeHelp", "outcomes", "comparison", "cases", "faqs"],
+    comparisonTitle: "Built for IT Services & MSP, Not Generic Outreach",
+    comparisonHeaders: NEW_INDUSTRY_COMPARISON_HEADERS,
+    comparisonRows: [
+      { traditional: "Generic contact lists", motsb2b: "ICP built around company size, tech stack, and current IT/MSP setup" },
+      { traditional: "Spray-and-pray email blasts", motsb2b: "Personalized outreach referencing tech stack, pain points, and contract timing" },
+      { traditional: "Leads handed off with no context", motsb2b: "Qualified meetings booked with IT decision-makers, with context notes" },
+      { traditional: "Monthly volume reports", motsb2b: "Pipeline and conversion reporting tied to your CRM" },
+    ],
+    howWeHelpTitle: "How We Help IT Services & MSP Companies Grow",
+    howWeHelp: [
+      { title: "B2B Lead Generation", desc: "Identify companies with the tech stack, size, and signals that match your ICP." },
+      { title: "Appointment Setting", desc: "Book qualified discovery calls with IT directors, CTOs, and operations leaders." },
+      { title: "Account-Based Marketing", desc: "Run targeted campaigns against named accounts in your best-fit verticals." },
+      { title: "Sales Outsourcing", desc: "Add SDR/BDR capacity without the cost of hiring and ramping in-house." },
+    ],
+    outcomesTitle: "What You Get",
+    outcomes: [
+      { label: "A Predictable Pipeline", desc: "Consistent qualified meetings instead of relying on referrals alone." },
+      { label: "Faster Sales Cycles", desc: "Conversations that start with fit, not cold curiosity." },
+      { label: "Scalable Outreach", desc: "Capacity that grows with your service lines and target verticals." },
+    ],
+    cases: [],
+    faqs: [
+      { q: "Do you work with both project-based dev shops and recurring-revenue MSPs?", a: "Yes — outreach is tailored to your model, whether you sell fixed-scope development projects, staff augmentation, or recurring managed services contracts." },
+      { q: "Can you target companies by tech stack or current provider?", a: "Yes, ICPs can be built using firmographic and technographic signals so outreach reaches companies that fit your service offering." },
+    ],
+    finalCta: "Talk to an IT Services Growth Specialist",
+    faqSchema: true,
+  },
+
+  "cybersecurity-cloud-ai": {
+    sectionOrder: ["outcomes", "comparison", "howWeHelp", "faqs", "cases"],
+    comparisonTitle: "Built for Cybersecurity, Cloud & AI, Not Generic Outreach",
+    comparisonHeaders: NEW_INDUSTRY_COMPARISON_HEADERS,
+    comparisonRows: [
+      { traditional: "Generic contact lists", motsb2b: "ICP built around compliance requirements, infrastructure, and risk profile" },
+      { traditional: "Spray-and-pray email blasts", motsb2b: "Multi-touch outreach that speaks to technical and compliance stakeholders" },
+      { traditional: "Leads handed off with no context", motsb2b: "Qualified meetings booked with security, IT, and compliance decision-makers" },
+      { traditional: "Monthly volume reports", motsb2b: "Pipeline and conversion reporting tied to your CRM" },
+    ],
+    howWeHelpTitle: "How We Help Cybersecurity, Cloud & AI Companies Grow",
+    howWeHelp: [
+      { title: "B2B Lead Generation", desc: "Identify organizations with the compliance needs, infrastructure, or risk signals that fit your solution." },
+      { title: "Appointment Setting", desc: "Book qualified discovery calls with CISOs, IT leaders, and technical buyers." },
+      { title: "Account-Based Marketing", desc: "Target named enterprise or mid-market accounts in your priority verticals." },
+      { title: "Sales Outsourcing", desc: "Extend your SDR bench for outbound without adding fixed headcount." },
+    ],
+    outcomesTitle: "What You Get",
+    outcomes: [
+      { label: "A Predictable Pipeline", desc: "Consistent qualified meetings instead of inbound-only reliance." },
+      { label: "Shorter Sales Cycles", desc: "Conversations that start with a clear compliance or risk trigger." },
+      { label: "Scalable Outreach", desc: "Capacity that flexes as you expand into new verticals or regions." },
+    ],
+    cases: [],
+    faqs: [
+      { q: "Can you target companies by compliance framework or industry regulation?", a: "Yes — ICPs can be built around frameworks like SOC 2, HIPAA, PCI-DSS, or GDPR so outreach reaches organizations with a live compliance driver." },
+      { q: "Do you work with early-stage AI companies without established case studies yet?", a: "Yes, outreach and messaging are adapted to your current proof points, whether that's early pilot results or established enterprise deployments." },
+    ],
+    finalCta: "Talk to a Cybersecurity & Cloud Growth Specialist",
+    faqSchema: true,
+  },
+
+  "hr-recruitment-staffing": {
+    sectionOrder: ["comparison", "outcomes", "howWeHelp", "cases", "faqs"],
+    comparisonTitle: "Built for HR & Staffing, Not Generic Outreach",
+    comparisonHeaders: NEW_INDUSTRY_COMPARISON_HEADERS,
+    comparisonRows: [
+      { traditional: "Generic contact lists", motsb2b: "ICP built around headcount growth, industry, and current staffing model" },
+      { traditional: "Spray-and-pray email blasts", motsb2b: "Personalized outreach timed to hiring signals and contract cycles" },
+      { traditional: "Leads handed off with no context", motsb2b: "Qualified meetings booked with HR and talent decision-makers, with context notes" },
+      { traditional: "Monthly volume reports", motsb2b: "Pipeline and conversion reporting tied to your CRM/ATS" },
+    ],
+    howWeHelpTitle: "How We Help HR & Staffing Companies Grow",
+    howWeHelp: [
+      { title: "B2B Lead Generation", desc: "Identify companies showing active hiring or workforce-growth signals." },
+      { title: "Appointment Setting", desc: "Book qualified discovery calls with HR directors, talent leaders, and hiring managers." },
+      { title: "Account-Based Marketing", desc: "Target named accounts in the industries and roles you place best." },
+      { title: "Sales Outsourcing", desc: "Extend your BD capacity without the overhead of a full in-house team." },
+    ],
+    outcomesTitle: "What You Get",
+    outcomes: [
+      { label: "A Predictable Pipeline", desc: "Consistent qualified meetings instead of relying on referrals alone." },
+      { label: "Faster Sales Cycles", desc: "Conversations that start with a clear, current hiring need." },
+      { label: "Scalable Outreach", desc: "Capacity that flexes with seasonal hiring surges and new market entry." },
+    ],
+    cases: [],
+    faqs: [
+      { q: "Do you work with both permanent placement and temp/contract staffing firms?", a: "Yes — outreach is tailored to your placement model, whether that's permanent recruitment, temp staffing, or HR technology sales." },
+      { q: "Can you target companies by hiring signals like job postings or headcount growth?", a: "Yes, ICPs can incorporate hiring-intent data such as open roles and headcount trends so outreach reaches companies with live demand." },
+    ],
+    finalCta: "Talk to an HR & Staffing Growth Specialist",
+    faqSchema: true,
+  },
+
+  "healthtech-medtech": {
+    sectionOrder: ["howWeHelp", "comparison", "faqs", "outcomes", "cases"],
+    comparisonTitle: "Built for Healthtech & Medtech, Not Generic Outreach",
+    comparisonHeaders: NEW_INDUSTRY_COMPARISON_HEADERS,
+    comparisonRows: [
+      { traditional: "Generic contact lists", motsb2b: "ICP built around facility type, care setting, and clinical/administrative role" },
+      { traditional: "Spray-and-pray email blasts", motsb2b: "Multi-touch outreach that respects compliance and speaks to clinical priorities" },
+      { traditional: "Leads handed off with no context", motsb2b: "Qualified meetings booked with clinical and procurement decision-makers" },
+      { traditional: "Monthly volume reports", motsb2b: "Pipeline and conversion reporting tied to your CRM" },
+    ],
+    howWeHelpTitle: "How We Help Healthtech & Medtech Companies Grow",
+    howWeHelp: [
+      { title: "B2B Lead Generation", desc: "Identify health systems, providers, and payers that match your ICP and buying signals." },
+      { title: "Appointment Setting", desc: "Book qualified discovery calls with clinical, IT, and procurement stakeholders." },
+      { title: "Account-Based Marketing", desc: "Target named accounts across hospitals, clinics, and health networks." },
+      { title: "Sales Outsourcing", desc: "Extend your BD team's reach without adding fixed headcount." },
+    ],
+    outcomesTitle: "What You Get",
+    outcomes: [
+      { label: "A Predictable Pipeline", desc: "Consistent qualified meetings instead of long, unpredictable sales cycles." },
+      { label: "Shorter Sales Cycles", desc: "Conversations that reach the right mix of clinical and administrative buyers earlier." },
+      { label: "Scalable Outreach", desc: "Capacity that flexes as you expand into new care settings or regions." },
+    ],
+    cases: [],
+    faqs: [
+      { q: "Do you understand HIPAA and other healthcare compliance constraints on outreach?", a: "Yes — messaging and data handling are built to respect healthcare compliance requirements while still reaching the right buyers." },
+      { q: "Can you reach both clinical and non-clinical decision-makers?", a: "Yes, campaigns can target clinical leaders, IT/informatics teams, and procurement or administrative stakeholders depending on your sales motion." },
+    ],
+    finalCta: "Talk to a Healthtech Growth Specialist",
+    faqSchema: true,
+  },
+
+  "fintech-b2b-finance": {
+    sectionOrder: ["outcomes", "howWeHelp", "cases", "comparison", "faqs"],
+    comparisonTitle: "Built for Fintech & Finance, Not Generic Outreach",
+    comparisonHeaders: NEW_INDUSTRY_COMPARISON_HEADERS,
+    comparisonRows: [
+      { traditional: "Generic contact lists", motsb2b: "ICP built around company size, financial stack, and regulatory exposure" },
+      { traditional: "Spray-and-pray email blasts", motsb2b: "Personalized outreach that speaks to compliance, ROI, and security" },
+      { traditional: "Leads handed off with no context", motsb2b: "Qualified meetings booked with finance and procurement decision-makers" },
+      { traditional: "Monthly volume reports", motsb2b: "Pipeline and conversion reporting tied to your CRM" },
+    ],
+    howWeHelpTitle: "How We Help Fintech & Finance Companies Grow",
+    howWeHelp: [
+      { title: "B2B Lead Generation", desc: "Identify companies with the financial stack, size, and compliance signals that fit your solution." },
+      { title: "Appointment Setting", desc: "Book qualified discovery calls with CFOs, controllers, and finance operations leaders." },
+      { title: "Account-Based Marketing", desc: "Target named accounts in the industries and company sizes you serve best." },
+      { title: "Sales Outsourcing", desc: "Extend your SDR bench without the cost of hiring in-house." },
+    ],
+    outcomesTitle: "What You Get",
+    outcomes: [
+      { label: "A Predictable Pipeline", desc: "Consistent qualified meetings instead of relying on inbound alone." },
+      { label: "Shorter Sales Cycles", desc: "Conversations that start with a clear financial or compliance trigger." },
+      { label: "Scalable Outreach", desc: "Capacity that flexes as you expand into new segments or regions." },
+    ],
+    cases: [],
+    faqs: [
+      { q: "Do you work with both fintech products and traditional B2B financial services?", a: "Yes — outreach is tailored to your model, whether you sell software, embedded finance, lending, or traditional financial services." },
+      { q: "Can outreach account for regulatory and security sensitivities in the finance sector?", a: "Yes, messaging and targeting are built with compliance and trust signals in mind, since finance buyers evaluate security and credibility early." },
+    ],
+    finalCta: "Talk to a Fintech Growth Specialist",
+    faqSchema: true,
+  },
+
+  "telecom-managed-services": {
+    sectionOrder: ["comparison", "faqs", "howWeHelp", "outcomes", "cases"],
+    comparisonTitle: "Built for Telecom & Managed Services, Not Generic Outreach",
+    comparisonHeaders: NEW_INDUSTRY_COMPARISON_HEADERS,
+    comparisonRows: [
+      { traditional: "Generic contact lists", motsb2b: "ICP built around company size, current provider, and contract timing" },
+      { traditional: "Spray-and-pray email blasts", motsb2b: "Multi-touch outreach timed to renewal windows and service pain points" },
+      { traditional: "Leads handed off with no context", motsb2b: "Qualified meetings booked with IT and operations decision-makers" },
+      { traditional: "Monthly volume reports", motsb2b: "Pipeline and conversion reporting tied to your CRM" },
+    ],
+    howWeHelpTitle: "How We Help Telecom & Managed Services Companies Grow",
+    howWeHelp: [
+      { title: "B2B Lead Generation", desc: "Identify businesses with renewal timing, growth, or service-gap signals." },
+      { title: "Appointment Setting", desc: "Book qualified discovery calls with IT directors and operations leaders." },
+      { title: "Account-Based Marketing", desc: "Target named accounts in your priority verticals and geographies." },
+      { title: "Sales Outsourcing", desc: "Extend your BD capacity without adding fixed headcount." },
+    ],
+    outcomesTitle: "What You Get",
+    outcomes: [
+      { label: "A Predictable Pipeline", desc: "Consistent qualified meetings instead of relying on renewal luck." },
+      { label: "Faster Sales Cycles", desc: "Conversations that start with a clear switching or upgrade trigger." },
+      { label: "Scalable Outreach", desc: "Capacity that flexes with new market and territory expansion." },
+    ],
+    cases: [],
+    faqs: [
+      { q: "Can you time outreach around contract-renewal windows?", a: "Yes — where renewal or contract-timing data is available, outreach is sequenced to reach decision-makers when they're actively evaluating providers." },
+      { q: "Do you work with both telecom carriers and IT-focused managed services providers?", a: "Yes, messaging and ICP targeting are tailored to your specific service lines, whether that's connectivity, unified communications, or managed IT." },
+    ],
+    finalCta: "Talk to a Telecom & Managed Services Growth Specialist",
+    faqSchema: true,
   },
 };
 
@@ -1071,113 +1348,146 @@ function Type3Layout({ slug, page, data }: { slug: string; page: PageMeta; data:
 
 function Type4Layout({ slug, page, data }: { slug: string; page: PageMeta; data: Type4Data }) {
   const serviceSchema = { "@context": "https://schema.org", "@type": "Service", "name": page.hero.h1, "description": page.seo.description, "provider": { "@type": "Organization", "name": "MOTSB2B" }, "areaServed": "India" };
+  const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": data.faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })) };
+
+  const order = (data.sectionOrder ?? TYPE4_DEFAULT_ORDER).filter((s) => s !== "cases" || data.cases.length > 0);
+
+  // Light sections alternate white → grey in page order (the dark outcomes band sits outside the rhythm),
+  // which reproduces the original fixed layout exactly when the default order is used.
+  let lightIndex = 0;
+  const tones = order.map((s) => (s === "outcomes" ? "dark" : lightIndex++ % 2 === 0 ? "white" : "grey"));
+  const lightSection = (tone: string, whiteBorder = "") =>
+    tone === "grey"
+      ? { className: "py-24 px-6 border-y border-border", style: { background: "#f7f6f4" } }
+      : { className: `py-24 px-6${whiteBorder ? ` ${whiteBorder}` : ""}`, style: { background: "#ffffff" } };
+
+  const renderSection = (section: Type4Section, tone: string) => {
+    switch (section) {
+      case "comparison":
+        return (
+          /* ── Comparison table ─────────────────────────────────────────── */
+          <section {...lightSection(tone)}>
+            <div className="max-w-[1280px] mx-auto">
+              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }} className="mb-10">
+                <span className="text-eyebrow mb-4 block">THE DIFFERENCE</span>
+                <MaskedHeading className="heading-2 max-w-2xl">{data.comparisonTitle}</MaskedHeading>
+              </motion.div>
+              <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.45 }} className="rounded-2xl border border-border overflow-hidden">
+                <div className="grid grid-cols-2 bg-[#0e0e0e]">
+                  <div className="px-7 py-4 border-r border-white/10"><span className="text-white/40 text-xs font-semibold uppercase tracking-wider">{data.comparisonHeaders?.traditional ?? "Traditional Agency"}</span></div>
+                  <div className="px-7 py-4"><span className="text-[11px] font-semibold uppercase tracking-wider" style={{ background: "linear-gradient(90deg,#cd3e2d,#e26c49)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>{data.comparisonHeaders?.motsb2b ?? "MOTSB2B"}</span></div>
+                </div>
+                {data.comparisonRows.map((row, i) => (
+                  <div key={i} className={`grid grid-cols-2 border-t border-border ${i % 2 === 0 ? "bg-white" : "bg-[#f7f6f4]"}`}>
+                    <div className="px-7 py-5 border-r border-border flex items-start gap-3">
+                      <div className="w-4 h-4 rounded-full border-2 border-[#d0d0d0] shrink-0 mt-0.5" />
+                      <span className="text-[#5a5a5a] text-sm leading-relaxed">{row.traditional}</span>
+                    </div>
+                    <div className="px-7 py-5 flex items-start gap-3">
+                      <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                      <span className="text-foreground text-sm leading-relaxed font-medium">{row.motsb2b}</span>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </div>
+          </section>
+        );
+
+      case "howWeHelp":
+        return (
+          /* ── How We Help ─────────────────────────────────────────────── */
+          <section {...lightSection(tone)}>
+            <div className="max-w-[1280px] mx-auto">
+              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }} className="mb-12">
+                <span className="text-eyebrow mb-4 block">HOW WE HELP</span>
+                <MaskedHeading className="heading-2 max-w-xl">{data.howWeHelpTitle ?? "Services we deliver in this sector."}</MaskedHeading>
+              </motion.div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {data.howWeHelp.map((h, i) => (
+                  <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.45, delay: i * 0.07 }} className="rounded-2xl p-7 border border-border bg-white card-premium flex flex-col gap-3">
+                    <span className="font-mono text-[11px] text-primary uppercase tracking-wider opacity-70">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="font-semibold text-foreground text-base">{h.title}</h3>
+                    <p className="text-[#3a3a3a] text-sm leading-relaxed">{h.desc}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case "outcomes":
+        return (
+          /* ── Growth Outcomes ──────────────────────────────────────────── */
+          <section className="py-24 px-6 relative overflow-hidden" style={{ background: "#0e0e0e" }}>
+            <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
+            <div className="relative z-10 max-w-[1280px] mx-auto">
+              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }} className="mb-12">
+                <span className="text-eyebrow-white mb-4 block">GROWTH OUTCOMES</span>
+                <MaskedHeading className="font-sans font-bold text-white text-[clamp(1.8rem,3.5vw,3rem)] leading-[1.1]" style={{ letterSpacing: "-0.02em" }}>{data.outcomesTitle ?? "What working with us produces."}</MaskedHeading>
+              </motion.div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {data.outcomes.map((o, i) => (
+                  <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.45, delay: i * 0.08 }} className="rounded-2xl p-7 flex flex-col gap-3" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.09)" }}>
+                    <div className="w-8 h-[3px] rounded-full" style={{ background: "linear-gradient(90deg,#cd3e2d,#e26c49)" }} />
+                    <h3 className="font-semibold text-white text-base">{o.label}</h3>
+                    <p className="text-white/60 text-sm leading-relaxed">{o.desc}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+
+      case "cases":
+        return (
+          /* ── Case Studies ─────────────────────────────────────────────── */
+          <section {...lightSection(tone, "border-t border-border")}>
+            <div className="max-w-[1280px] mx-auto">
+              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }} className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <div>
+                  <span className="text-eyebrow mb-4 block">CLIENT RESULTS</span>
+                  <MaskedHeading className="heading-2 max-w-xl">What we have delivered.</MaskedHeading>
+                </div>
+                <Link href="/work" className="text-primary text-sm font-semibold hover:underline shrink-0">All case studies →</Link>
+              </motion.div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {data.cases.map((cs, i) => <CaseStudyCard key={i} cs={cs} delay={i * 0.07} />)}
+              </div>
+            </div>
+          </section>
+        );
+
+      case "faqs":
+        return (
+          /* ── FAQs ─────────────────────────────────────────────────────── */
+          <section {...lightSection(tone)}>
+            <div className="max-w-[1280px] mx-auto">
+              <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-16 lg:gap-24">
+                <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }}>
+                  <span className="text-eyebrow mb-4 block">FAQs</span>
+                  <MaskedHeading className="heading-2 mb-6">Questions we get from this sector.</MaskedHeading>
+                  <p className="text-[#3a3a3a] text-base leading-relaxed max-w-[38ch]">Direct answers to what businesses in this industry ask before engaging.</p>
+                </motion.div>
+                <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5, delay: 0.1 }}>
+                  <IndustryFAQ items={data.faqs} />
+                </motion.div>
+              </div>
+            </div>
+          </section>
+        );
+    }
+  };
 
   return (
     <>
-      <SEO title={page.seo.title} description={page.seo.description} canonical={`/industries/${slug}`} jsonLd={serviceSchema} fullTitle={page.seo.fullTitle} />
+      <SEO title={page.seo.title} description={page.seo.description} canonical={`/industries/${slug}`} jsonLd={data.faqSchema ? [serviceSchema, faqSchema] : serviceSchema} fullTitle={page.seo.fullTitle} />
       <IndustryHero {...page.hero} />
       <TrustBadgeStrip />
 
-      {/* ── Comparison table ─────────────────────────────────────────── */}
-      <section className="py-24 px-6" style={{ background: "#ffffff" }}>
-        <div className="max-w-[1280px] mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }} className="mb-10">
-            <span className="text-eyebrow mb-4 block">THE DIFFERENCE</span>
-            <MaskedHeading className="heading-2 max-w-2xl">{data.comparisonTitle}</MaskedHeading>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.45 }} className="rounded-2xl border border-border overflow-hidden">
-            <div className="grid grid-cols-2 bg-[#0e0e0e]">
-              <div className="px-7 py-4 border-r border-white/10"><span className="text-white/40 text-xs font-semibold uppercase tracking-wider">Traditional Agency</span></div>
-              <div className="px-7 py-4"><span className="text-[11px] font-semibold uppercase tracking-wider" style={{ background: "linear-gradient(90deg,#cd3e2d,#e26c49)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>MOTSB2B</span></div>
-            </div>
-            {data.comparisonRows.map((row, i) => (
-              <div key={i} className={`grid grid-cols-2 border-t border-border ${i % 2 === 0 ? "bg-white" : "bg-[#f7f6f4]"}`}>
-                <div className="px-7 py-5 border-r border-border flex items-start gap-3">
-                  <div className="w-4 h-4 rounded-full border-2 border-[#d0d0d0] shrink-0 mt-0.5" />
-                  <span className="text-[#5a5a5a] text-sm leading-relaxed">{row.traditional}</span>
-                </div>
-                <div className="px-7 py-5 flex items-start gap-3">
-                  <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span className="text-foreground text-sm leading-relaxed font-medium">{row.motsb2b}</span>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      {order.map((section, i) => <Fragment key={section}>{renderSection(section, tones[i])}</Fragment>)}
 
-      {/* ── How We Help ─────────────────────────────────────────────── */}
-      <section className="py-24 px-6 border-y border-border" style={{ background: "#f7f6f4" }}>
-        <div className="max-w-[1280px] mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }} className="mb-12">
-            <span className="text-eyebrow mb-4 block">HOW WE HELP</span>
-            <MaskedHeading className="heading-2 max-w-xl">Services we deliver in this sector.</MaskedHeading>
-          </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {data.howWeHelp.map((h, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.45, delay: i * 0.07 }} className="rounded-2xl p-7 border border-border bg-white card-premium flex flex-col gap-3">
-                <span className="font-mono text-[11px] text-primary uppercase tracking-wider opacity-70">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-semibold text-foreground text-base">{h.title}</h3>
-                <p className="text-[#3a3a3a] text-sm leading-relaxed">{h.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Growth Outcomes ──────────────────────────────────────────── */}
-      <section className="py-24 px-6 relative overflow-hidden" style={{ background: "#0e0e0e" }}>
-        <div className="absolute inset-0 blueprint-grid-dark" aria-hidden="true" />
-        <div className="relative z-10 max-w-[1280px] mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }} className="mb-12">
-            <span className="text-eyebrow-white mb-4 block">GROWTH OUTCOMES</span>
-            <MaskedHeading className="font-sans font-bold text-white text-[clamp(1.8rem,3.5vw,3rem)] leading-[1.1]" style={{ letterSpacing: "-0.02em" }}>What working with us produces.</MaskedHeading>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {data.outcomes.map((o, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.45, delay: i * 0.08 }} className="rounded-2xl p-7 flex flex-col gap-3" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.09)" }}>
-                <div className="w-8 h-[3px] rounded-full" style={{ background: "linear-gradient(90deg,#cd3e2d,#e26c49)" }} />
-                <h3 className="font-semibold text-white text-base">{o.label}</h3>
-                <p className="text-white/60 text-sm leading-relaxed">{o.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Case Studies ─────────────────────────────────────────────── */}
-      <section className="py-24 px-6 border-t border-border" style={{ background: "#ffffff" }}>
-        <div className="max-w-[1280px] mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }} className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div>
-              <span className="text-eyebrow mb-4 block">CLIENT RESULTS</span>
-              <MaskedHeading className="heading-2 max-w-xl">What we have delivered.</MaskedHeading>
-            </div>
-            <Link href="/work" className="text-primary text-sm font-semibold hover:underline shrink-0">All case studies →</Link>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {data.cases.map((cs, i) => <CaseStudyCard key={i} cs={cs} delay={i * 0.07} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* ── FAQs ─────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 border-y border-border" style={{ background: "#f7f6f4" }}>
-        <div className="max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-16 lg:gap-24">
-            <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }}>
-              <span className="text-eyebrow mb-4 block">FAQs</span>
-              <MaskedHeading className="heading-2 mb-6">Questions we get from this sector.</MaskedHeading>
-              <p className="text-[#3a3a3a] text-base leading-relaxed max-w-[38ch]">Direct answers to what businesses in this industry ask before engaging.</p>
-            </motion.div>
-            <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5, delay: 0.1 }}>
-              <IndustryFAQ items={data.faqs} />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      <IndustryFinalCTA cta="Ready to build a stronger pipeline in this sector?" />
+      <IndustryFinalCTA cta={data.finalCta ?? "Ready to build a stronger pipeline in this sector?"} />
     </>
   );
 }
