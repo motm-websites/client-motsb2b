@@ -178,6 +178,30 @@
   </url>
 
   <url>
+    <loc>https://www.motsb2b.com/regions/north-india</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.motsb2b.com/regions/south-india</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.motsb2b.com/regions/east-india</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.motsb2b.com/regions/west-india</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
     <loc>https://www.motsb2b.com/work</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

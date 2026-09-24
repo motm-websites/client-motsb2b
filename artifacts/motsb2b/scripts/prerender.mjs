@@ -69,6 +69,13 @@ const INDUSTRY_SLUGS = [
   "telecom-managed-services",
 ];
 
+const REGION_SLUGS = [
+  "north-india",
+  "south-india",
+  "east-india",
+  "west-india",
+];
+
 const INSIGHTS_SLUGS = [
   "why-referral-only-pipelines-are-a-silent-liability",
   "the-icp-problem-in-industrial-sales",
@@ -83,6 +90,7 @@ const ROUTES = [
   ...SERVICE_SLUGS.map((s) => `/services/${s}`),
   "/industries",
   ...INDUSTRY_SLUGS.map((s) => `/industries/${s}`),
+  ...REGION_SLUGS.map((s) => `/regions/${s}`),
   "/work",
   "/resources/case-studies",
   "/resources/model-comparison",

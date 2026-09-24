@@ -24,6 +24,7 @@ import { About } from '@/pages/About';
 import { Services } from '@/pages/Services';
 import { IndustriesListPage } from '@/pages/IndustriesListPage';
 import { IndustryDetailPage } from '@/pages/IndustryDetailPage';
+import { RegionDetailPage } from '@/pages/RegionDetailPage';
 import { ServiceDetailPage } from '@/pages/ServiceDetailPage';
 import { ResourcesPage } from '@/pages/ResourcesPage';
 import { AboutSubPage } from '@/pages/AboutSubPage';
@@ -115,6 +116,9 @@ function Router() {
             </Route>
             <Route path="/industries">
               <PageTransition locationKey="industries"><IndustriesListPage /></PageTransition>
+            </Route>
+            <Route path="/regions/:slug">
+              <PageTransition locationKey={`region-${location}`}><RegionDetailPage /></PageTransition>
             </Route>
             <Route path="/resources/:slug">
               <PageTransition locationKey={`resource-${location}`}><ResourcesPage /></PageTransition>

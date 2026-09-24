@@ -5,7 +5,7 @@ import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { useContactModal } from "@/hooks/useContactModal";
 
-type DropdownKey = "services" | "industries" | "resources" | "about" | null;
+type DropdownKey = "services" | "industries" | "regions" | "resources" | "about" | null;
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -38,6 +38,13 @@ const INDUSTRIES = [
   { title: "Telecom & Managed Services",            href: "/industries/telecom-managed-services" },
 ];
 
+const REGIONS = [
+  { title: "North India", desc: "Delhi NCR, Punjab & Haryana",               href: "/regions/north-india" },
+  { title: "South India", desc: "Bengaluru, Chennai, Hyderabad & Coimbatore", href: "/regions/south-india" },
+  { title: "East India",  desc: "Kolkata, Bhubaneswar & the Eastern Belt",    href: "/regions/east-india" },
+  { title: "West India",  desc: "Mumbai, Pune & Gujarat",                     href: "/regions/west-india" },
+];
+
 const RESOURCES_ITEMS = [
   { title: "Case Studies",      desc: "Real outcomes from real engagements",            href: "/resources/case-studies" },
   { title: "Model Comparison",  desc: "MOTSB2B vs. agency vs. in-house sales hire",    href: "/resources/model-comparison" },
@@ -46,6 +53,7 @@ const RESOURCES_ITEMS = [
 
 const ABOUT_ITEMS = [
   { title: "Our Team",  desc: "100+ specialists in B2B pipeline",       href: "/about/our-team" },
+  { title: "Contact",   desc: "Talk to our team about your pipeline",   href: "/contact" },
 ];
 
 // ── Sub-panels ─────────────────────────────────────────────────────────────────
@@ -123,6 +131,37 @@ function IndustriesPanel({ close }: { close: () => void }) {
   );
 }
 
+function RegionsPanel({ close }: { close: () => void }) {
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-0.5 mb-3">
+        {REGIONS.map((r) => (
+          <Link
+            key={r.href}
+            href={r.href}
+            onClick={close}
+            className="flex items-start gap-3 p-3.5 rounded-xl hover:bg-[rgba(205,62,45,0.055)] transition-colors group"
+          >
+            <span
+              className="mt-[5px] w-2 h-2 rounded-full shrink-0"
+              style={{ background: "linear-gradient(135deg, #cd3e2d 30%, #e26c49 70%)" }}
+            />
+            <div>
+              <div className="text-[13px] font-semibold text-[#1a1a1a] group-hover:text-[#cd3e2d] transition-colors leading-snug">
+                {r.title}
+              </div>
+              <div className="text-[12px] text-[#6b6b6b] mt-0.5 leading-snug">{r.desc}</div>
+            </div>
+          </Link>
+        ))}
+      </div>
+      <div className="border-t border-black/[0.06] pt-3">
+        <span className="text-[11px] text-[#6b6b6b]">B2B pipeline built around each region's buyer base</span>
+      </div>
+    </div>
+  );
+}
+
 function ResourcesPanel({ close }: { close: () => void }) {
   return (
     <div className="flex flex-col gap-0.5">
@@ -192,6 +231,7 @@ const panelVariants = {
 const MOBILE_SUBMENUS: Record<Exclude<DropdownKey, null>, { title: string; href: string }[]> = {
   services: SERVICES.map((s) => ({ title: s.title, href: s.href })),
   industries: INDUSTRIES.map((i) => ({ title: i.title, href: i.href })),
+  regions: REGIONS.map((r) => ({ title: r.title, href: r.href })),
   resources: RESOURCES_ITEMS.map((r) => ({ title: r.title, href: r.href })),
   about: ABOUT_ITEMS.map((a) => ({ title: a.title, href: a.href })),
 };
@@ -226,9 +266,9 @@ export function Navbar() {
     { href: "/",            label: "Home",       dropdown: null },
     { href: "/services",    label: "Services",   dropdown: "services" as DropdownKey },
     { href: "/industries",  label: "Industries", dropdown: "industries" as DropdownKey },
+    { href: "/regions",     label: "Regions",    dropdown: "regions" as DropdownKey },
     { href: "/resources",   label: "Resources",  dropdown: "resources" as DropdownKey },
     { href: "/about",       label: "About",      dropdown: "about" as DropdownKey },
-    { href: "/contact",     label: "Contact",    dropdown: null },
   ];
 
   return (
@@ -262,7 +302,7 @@ export function Navbar() {
             </div>
 
             {/* Desktop links */}
-            <div className="hidden md:flex items-center gap-0.5">
+            <div className="hidden lg:flex items-center gap-0.5">
               {NAV_LINKS.map((link) =>
                 link.dropdown ? (
                   <button
@@ -273,7 +313,7 @@ export function Navbar() {
                       if (activeDropdown === link.dropdown) closeNow();
                       else openDropdown(link.dropdown);
                     }}
-                    className={`flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors select-none
+                    className={`flex items-center gap-1 px-2.5 xl:px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors select-none
                       ${isActive(link.href) || activeDropdown === link.dropdown
                         ? "text-[#cd3e2d] bg-[rgba(205,62,45,0.07)]"
                         : "text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]"
@@ -291,7 +331,7 @@ export function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={closeNow}
-                    className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors
+                    className={`px-2.5 xl:px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors
                       ${isActive(link.href)
                         ? "text-[#cd3e2d] bg-[rgba(205,62,45,0.07)]"
                         : "text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]"
@@ -308,12 +348,12 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => { closeNow(); openContactModal(); }}
-                className="hidden md:inline-flex btn-primary !px-4 !py-2 !text-sm whitespace-nowrap"
+                className="hidden lg:inline-flex btn-primary !px-4 !py-2 !text-sm whitespace-nowrap"
               >
                 Get a B2B Pipeline
               </button>
               <button
-                className="md:hidden text-[#1a1a1a] p-1.5"
+                className="lg:hidden text-[#1a1a1a] p-1.5"
                 onClick={() => { closeNow(); setMobileMenuOpen(true); }}
                 aria-label="Open menu"
                 data-testid="button-menu-open"
@@ -341,6 +381,7 @@ export function Navbar() {
               >
                 {activeDropdown === "services"    && <ServicesPanel   close={closeNow} />}
                 {activeDropdown === "industries"  && <IndustriesPanel close={closeNow} />}
+                {activeDropdown === "regions"     && <RegionsPanel    close={closeNow} />}
                 {activeDropdown === "resources"   && <ResourcesPanel  close={closeNow} />}
                 {activeDropdown === "about"       && <AboutPanel      close={closeNow} />}
               </motion.div>
@@ -411,7 +452,7 @@ export function Navbar() {
                                 {item.title}
                               </Link>
                             ))}
-                            {link.dropdown !== "resources" && (
+                            {link.dropdown !== "resources" && link.dropdown !== "regions" && (
                               <Link
                                 href={link.href}
                                 onClick={() => { setMobileMenuOpen(false); setMobileExpanded(null); }}

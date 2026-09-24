@@ -401,5 +401,45 @@
     "section": "industries",
     "path": "public/images/industry-telecom-managed-services.webp",
     "source": "https://unsplash.com/photos/photo-1544197150-b99a580bb7a8 (Unsplash License)"
+  },
+  {
+    "id": "region-north-india",
+    "prompt": "Night view of a modern glass office tower beside a busy arterial road with light trails in Gurugram's corporate corridor. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "regions",
+    "path": "public/images/region-north-india.webp",
+    "source": "https://unsplash.com/photos/e27tbyMyCJU (Unsplash License)"
+  },
+  {
+    "id": "region-south-india",
+    "prompt": "Glass-fronted IT office towers and a busy junction in Hyderabad's HITEC City tech corridor under an overcast sky. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "regions",
+    "path": "public/images/region-south-india.webp",
+    "source": "https://unsplash.com/photos/n0O1KjoUem4 (Unsplash License)"
+  },
+  {
+    "id": "region-east-india",
+    "prompt": "The steel cantilever Howrah Bridge spanning the Hooghly River in Kolkata at dusk. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "regions",
+    "path": "public/images/region-east-india.webp",
+    "source": "https://unsplash.com/photos/0MP6cVBKZAA (Unsplash License)"
+  },
+  {
+    "id": "region-west-india",
+    "prompt": "Mumbai business-district skyline of high-rise towers in soft morning light. No text, no logos, no watermarks.",
+    "aspect": "3:2",
+    "width": 1400,
+    "height": 933,
+    "section": "regions",
+    "path": "public/images/region-west-india.webp",
+    "source": "https://unsplash.com/photos/qrj4LiT9NRQ (Unsplash License)"
   }
 ]

@@ -263,6 +263,40 @@ export const images: Record<string, ImageEntry> = {
     label: "TELECOM",
   },
 
+  // ── Regions (4) ──────────────────────────────────────────────────────────
+
+  "region-north-india": {
+    id: "region-north-india",
+    path: "/images/region-north-india.webp",
+    alt: "B2B lead generation coverage map for Delhi NCR, Punjab and Haryana — North India — MOTSB2B",
+    gradient: ["#0C1018", "#141A24"],
+    label: "NORTH INDIA",
+  },
+
+  "region-south-india": {
+    id: "region-south-india",
+    path: "/images/region-south-india.webp",
+    alt: "B2B lead generation coverage map for Bengaluru, Chennai, Hyderabad and Coimbatore — South India — MOTSB2B",
+    gradient: ["#0B1420", "#111C2A"],
+    label: "SOUTH INDIA",
+  },
+
+  "region-east-india": {
+    id: "region-east-india",
+    path: "/images/region-east-india.webp",
+    alt: "B2B lead generation coverage map for Kolkata, Bhubaneswar and the eastern industrial belt — East India — MOTSB2B",
+    gradient: ["#101218", "#181C24"],
+    label: "EAST INDIA",
+  },
+
+  "region-west-india": {
+    id: "region-west-india",
+    path: "/images/region-west-india.webp",
+    alt: "B2B lead generation coverage map for Mumbai, Pune, Ahmedabad and Surat — West India — MOTSB2B",
+    gradient: ["#141210", "#1E1A16"],
+    label: "WEST INDIA",
+  },
+
   // ── Case Studies (5) ─────────────────────────────────────────────────────
 
   "case-epc": {
