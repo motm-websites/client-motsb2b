@@ -69,6 +69,7 @@ import MarketResearchAndAccountMappingServicesForProfessionalServicesFirmsInHyde
 import SalesOutsourcingServicesForCleantechCompaniesInGujaratPage from '@/pages/SalesOutsourcingServicesForCleantechCompaniesInGujaratPage';
 import AccountBasedMarketingServicesForSoftwareDevelopmentCompaniesInTelanganaPage from '@/pages/AccountBasedMarketingServicesForSoftwareDevelopmentCompaniesInTelanganaPage';
 import B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage from '@/pages/B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage';
+import B2bAppointmentSettingServicesForMedtechCompaniesInMaharashtraPage from '@/pages/B2bAppointmentSettingServicesForMedtechCompaniesInMaharashtraPage';
 
 const queryClient = new QueryClient();
 
@@ -185,6 +186,7 @@ function Router() {
             <Route path="/sales-outsourcing-services-for-cleantech-companies-in-gujarat" component={SalesOutsourcingServicesForCleantechCompaniesInGujaratPage} />
             <Route path="/account-based-marketing-services-for-software-development-companies-in-telangana" component={AccountBasedMarketingServicesForSoftwareDevelopmentCompaniesInTelanganaPage} />
             <Route path="/b2b-lead-generation-services-for-cybersecurity-companies-in-karnataka" component={B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage} />
+            <Route path="/b2b-appointment-setting-services-for-medtech-companies-in-maharashtra" component={B2bAppointmentSettingServicesForMedtechCompaniesInMaharashtraPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

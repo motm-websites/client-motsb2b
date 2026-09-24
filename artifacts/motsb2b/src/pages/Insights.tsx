@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-for-medtech-companies-in-maharashtra",
+    title: "B2B appointment setting services for medtech companies in Maharashtra",
+    excerpt: "B2B appointment setting services for medtech companies in Maharashtra with account research, qualification, and sales-ready meeting handoffs.",
+    date: "2026-09-24",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-cybersecurity-companies-in-karnataka",
     title: "B2B lead generation services for cybersecurity companies in Karnataka",
     excerpt: "B2B lead generation services for cybersecurity companies in Karnataka: define ICPs, target security buyers, qualify prospects, and plan outbound campaigns.",
