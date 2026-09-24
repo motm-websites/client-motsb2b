@@ -64,6 +64,10 @@ import DigitalVisibilityAndAuthorityServicesForSoftwareDevelopmentCompaniesInNoi
 import SalesOutsourcingServicesForWarehousingCompaniesInNaviMumbaiPage from '@/pages/SalesOutsourcingServicesForWarehousingCompaniesInNaviMumbaiPage';
 import B2bAppointmentSettingServicesForManagedServiceProvidersInChennaiPage from '@/pages/B2bAppointmentSettingServicesForManagedServiceProvidersInChennaiPage';
 import AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage from '@/pages/AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage';
+import MarketResearchAndAccountMappingServicesForProfessionalServicesFirmsInHyderabadPage from '@/pages/MarketResearchAndAccountMappingServicesForProfessionalServicesFirmsInHyderabadPage';
+import SalesOutsourcingServicesForCleantechCompaniesInGujaratPage from '@/pages/SalesOutsourcingServicesForCleantechCompaniesInGujaratPage';
+import AccountBasedMarketingServicesForSoftwareDevelopmentCompaniesInTelanganaPage from '@/pages/AccountBasedMarketingServicesForSoftwareDevelopmentCompaniesInTelanganaPage';
+import B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage from '@/pages/B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage';
 
 const queryClient = new QueryClient();
 
@@ -173,6 +177,10 @@ function Router() {
             <Route path="/sales-outsourcing-services-for-warehousing-companies-in-navi-mumbai" component={SalesOutsourcingServicesForWarehousingCompaniesInNaviMumbaiPage} />
             <Route path="/b2b-appointment-setting-services-for-managed-service-providers-in-chennai" component={B2bAppointmentSettingServicesForManagedServiceProvidersInChennaiPage} />
             <Route path="/account-based-marketing-services-for-telecom-companies-in-kolkata" component={AccountBasedMarketingServicesForTelecomCompaniesInKolkataPage} />
+            <Route path="/market-research-and-account-mapping-services-for-professional-services-firms-in-hyderabad" component={MarketResearchAndAccountMappingServicesForProfessionalServicesFirmsInHyderabadPage} />
+            <Route path="/sales-outsourcing-services-for-cleantech-companies-in-gujarat" component={SalesOutsourcingServicesForCleantechCompaniesInGujaratPage} />
+            <Route path="/account-based-marketing-services-for-software-development-companies-in-telangana" component={AccountBasedMarketingServicesForSoftwareDevelopmentCompaniesInTelanganaPage} />
+            <Route path="/b2b-lead-generation-services-for-cybersecurity-companies-in-karnataka" component={B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
