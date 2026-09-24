@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-cybersecurity-companies-in-karnataka",
+    title: "B2B lead generation services for cybersecurity companies in Karnataka",
+    excerpt: "B2B lead generation services for cybersecurity companies in Karnataka: define ICPs, target security buyers, qualify prospects, and plan outbound campaigns.",
+    date: "2026-09-24",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-based-marketing-services-for-software-development-companies-in-telangana",
     title: "account-based marketing services for software development companies in Telangana",
     excerpt: "Explore account-based marketing services for software development companies in Telangana: account selection, buyer mapping, outreach, and measurement.",
