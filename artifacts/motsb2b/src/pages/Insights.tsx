@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-aluminum-casting-companies-in-hyderabad",
+    title: "market research and account mapping services for aluminum casting companies in Hyderabad",
+    excerpt: "Market research and account mapping services for aluminum casting companies in Hyderabad, covering sectors, target accounts, and buyer stakeholders.",
+    date: "2026-09-28",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-for-medtech-companies-in-maharashtra",
     title: "B2B appointment setting services for medtech companies in Maharashtra",
     excerpt: "B2B appointment setting services for medtech companies in Maharashtra with account research, qualification, and sales-ready meeting handoffs.",

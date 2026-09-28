@@ -70,6 +70,7 @@ import SalesOutsourcingServicesForCleantechCompaniesInGujaratPage from '@/pages/
 import AccountBasedMarketingServicesForSoftwareDevelopmentCompaniesInTelanganaPage from '@/pages/AccountBasedMarketingServicesForSoftwareDevelopmentCompaniesInTelanganaPage';
 import B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage from '@/pages/B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage';
 import B2bAppointmentSettingServicesForMedtechCompaniesInMaharashtraPage from '@/pages/B2bAppointmentSettingServicesForMedtechCompaniesInMaharashtraPage';
+import MarketResearchAndAccountMappingServicesForAluminumCastingCompaniesInHyderabadPage from '@/pages/MarketResearchAndAccountMappingServicesForAluminumCastingCompaniesInHyderabadPage';
 
 const queryClient = new QueryClient();
 
@@ -187,6 +188,7 @@ function Router() {
             <Route path="/account-based-marketing-services-for-software-development-companies-in-telangana" component={AccountBasedMarketingServicesForSoftwareDevelopmentCompaniesInTelanganaPage} />
             <Route path="/b2b-lead-generation-services-for-cybersecurity-companies-in-karnataka" component={B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage} />
             <Route path="/b2b-appointment-setting-services-for-medtech-companies-in-maharashtra" component={B2bAppointmentSettingServicesForMedtechCompaniesInMaharashtraPage} />
+            <Route path="/market-research-and-account-mapping-services-for-aluminum-casting-companies-in-hyderabad" component={MarketResearchAndAccountMappingServicesForAluminumCastingCompaniesInHyderabadPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
