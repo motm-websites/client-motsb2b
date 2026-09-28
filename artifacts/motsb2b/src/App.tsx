@@ -72,6 +72,7 @@ import B2bLeadGenerationServicesForCybersecurityCompaniesInKarnatakaPage from '@
 import B2bAppointmentSettingServicesForMedtechCompaniesInMaharashtraPage from '@/pages/B2bAppointmentSettingServicesForMedtechCompaniesInMaharashtraPage';
 import MarketResearchAndAccountMappingServicesForAluminumCastingCompaniesInHyderabadPage from '@/pages/MarketResearchAndAccountMappingServicesForAluminumCastingCompaniesInHyderabadPage';
 import DigitalVisibilityAndAuthorityServicesForMetalStampingCompaniesInMysuruPage from '@/pages/DigitalVisibilityAndAuthorityServicesForMetalStampingCompaniesInMysuruPage';
+import B2bAppointmentSettingServicesForEvComponentManufacturersInPunePage from '@/pages/B2bAppointmentSettingServicesForEvComponentManufacturersInPunePage';
 
 const queryClient = new QueryClient();
 
@@ -191,6 +192,7 @@ function Router() {
             <Route path="/b2b-appointment-setting-services-for-medtech-companies-in-maharashtra" component={B2bAppointmentSettingServicesForMedtechCompaniesInMaharashtraPage} />
             <Route path="/market-research-and-account-mapping-services-for-aluminum-casting-companies-in-hyderabad" component={MarketResearchAndAccountMappingServicesForAluminumCastingCompaniesInHyderabadPage} />
             <Route path="/digital-visibility-and-authority-services-for-metal-stamping-companies-in-mysuru" component={DigitalVisibilityAndAuthorityServicesForMetalStampingCompaniesInMysuruPage} />
+            <Route path="/b2b-appointment-setting-services-for-ev-component-manufacturers-in-pune" component={B2bAppointmentSettingServicesForEvComponentManufacturersInPunePage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

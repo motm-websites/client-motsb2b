@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-for-ev-component-manufacturers-in-pune",
+    title: "B2B appointment setting services for EV component manufacturers in Pune",
+    excerpt: "B2B appointment setting services for EV component manufacturers in Pune, with account targeting, stakeholder outreach, qualification and handoff.",
+    date: "2026-09-28",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-services-for-metal-stamping-companies-in-mysuru",
     title: "digital visibility and authority services for metal stamping companies in Mysuru",
     excerpt: "Digital visibility and authority services for metal stamping companies in Mysuru, focused on buyer research, supplier trust, content, and search presence.",
