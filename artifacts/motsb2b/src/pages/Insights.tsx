@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-precision-machining-companies-in-aurangabad",
+    title: "B2B lead generation services for precision machining companies in Aurangabad",
+    excerpt: "B2B lead generation services for precision machining companies in Aurangabad, focused on qualified OEM, Tier supplier, and industrial buyers.",
+    date: "2026-09-28",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-for-ev-component-manufacturers-in-pune",
     title: "B2B appointment setting services for EV component manufacturers in Pune",
     excerpt: "B2B appointment setting services for EV component manufacturers in Pune, with account targeting, stakeholder outreach, qualification and handoff.",
