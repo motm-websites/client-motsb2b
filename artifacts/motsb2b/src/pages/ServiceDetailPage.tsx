@@ -100,7 +100,7 @@ const ALL_TESTIMONIALS: Testimonial[] = [
 
 type PageData = {
   seo: { title: string; description: string };
-  hero: { eyebrow: string; h1: string; h2: string; intro: string; cta: string; ctaHref?: string; imageId: string };
+  hero: { eyebrow: string; h1: string; h2: string; intro: string; cta: string; imageId: string };
   template: 1 | 2 | 3;
 };
 
@@ -116,7 +116,6 @@ const PAGES: Record<string, PageData> = {
       h2: "Find the Right Sales Prospects and Improve Conversion Rates",
       intro: "Finding the right buyers shouldn't be difficult. We research, verify, and connect you with decision-makers who genuinely match your ideal customer profile, helping your team build a stronger, more predictable sales pipeline.",
       cta: "Get Qualified Leads",
-      ctaHref: "https://resources.motm.tech/tools",
       imageId: "service-b2b-lead-gen",
     },
     template: 1,
@@ -132,7 +131,6 @@ const PAGES: Record<string, PageData> = {
       h2: "Turn Qualified Prospects into Sales Meetings",
       intro: "Booking qualified meetings with the right decision-makers is the hardest part of B2B sales. We handle targeted outreach and qualification so your sales team spends time on meaningful conversations — not prospecting.",
       cta: "Book Qualified Meetings",
-      ctaHref: "https://resources.motm.tech/tools",
       imageId: "service-appointment-setting",
     },
     template: 2,
@@ -148,7 +146,6 @@ const PAGES: Record<string, PageData> = {
       h2: "Personalized ABM Strategies Built for B2B Growth",
       intro: "We help B2B businesses identify, engage, and convert high-value accounts through data-driven ABM — combining precise account selection with personalized multi-stakeholder campaigns designed for industrial buying cycles.",
       cta: "Build Your Account Strategy",
-      ctaHref: "https://resources.motm.tech/tools",
       imageId: "service-abm",
     },
     template: 3,
@@ -164,7 +161,6 @@ const PAGES: Record<string, PageData> = {
       h2: "An Embedded Outbound Sales Team, Without the Hiring Overhead",
       intro: "Experienced B2B professionals managing prospecting, lead qualification, follow-ups, and pipeline management as an extension of your team — so you gain a full outbound function without the cost and risk of building one in-house.",
       cta: "Build Your Sales Engine",
-      ctaHref: "https://resources.motm.tech/tools",
       imageId: "service-sales-outsourcing",
     },
     template: 2,
@@ -180,7 +176,6 @@ const PAGES: Record<string, PageData> = {
       h2: "Target the Right Accounts Before You Spend a Rupee on Outreach",
       intro: "We analyze industries, markets, competitors, and buying organisations to identify high-potential accounts and map decision-makers — so your outreach is built on intelligence, not guesswork.",
       cta: "Map Your Market",
-      ctaHref: "https://resources.motm.tech/tools",
       imageId: "service-market-research",
     },
     template: 1,
@@ -196,7 +191,6 @@ const PAGES: Record<string, PageData> = {
       h2: "Turn Digital Interest into Qualified Sales Conversations",
       intro: "Strengthen your online presence through strategic content, improved search visibility, and targeted digital campaigns that position your brand as a trusted industry partner — so outreach lands with credibility.",
       cta: "Strengthen Your Authority",
-      ctaHref: "https://resources.motm.tech/tools",
       imageId: "service-demand-gen",
     },
     template: 3,
@@ -426,11 +420,7 @@ function Type1Layout({ slug, page, data }: { slug: string; page: PageData; data:
               <p className="text-white/50 text-base font-medium mb-5">{page.hero.h2}</p>
               <p className="text-white/65 text-base leading-relaxed max-w-[52ch] mb-10">{page.hero.intro}</p>
               <MagneticWrapper>
-                {page.hero.ctaHref ? (
-                  <a href={page.hero.ctaHref} target="_blank" rel="noopener noreferrer" className="btn-primary">{page.hero.cta} →</a>
-                ) : (
-                  <button type="button" onClick={() => openContactModal()} className="btn-primary">{page.hero.cta} →</button>
-                )}
+                <button type="button" onClick={() => openContactModal()} className="btn-primary">{page.hero.cta} →</button>
               </MagneticWrapper>
             </motion.div>
             {/* Right — service graphic */}
@@ -703,11 +693,7 @@ function Type2Layout({ slug, page, data }: { slug: string; page: PageData; data:
               <p className="text-white/50 text-base font-medium mb-5">{page.hero.h2}</p>
               <p className="text-white/65 text-base leading-relaxed max-w-[52ch] mb-10">{page.hero.intro}</p>
               <MagneticWrapper>
-                {page.hero.ctaHref ? (
-                  <a href={page.hero.ctaHref} target="_blank" rel="noopener noreferrer" className="btn-primary">{page.hero.cta} →</a>
-                ) : (
-                  <button type="button" onClick={() => openContactModal()} className="btn-primary">{page.hero.cta} →</button>
-                )}
+                <button type="button" onClick={() => openContactModal()} className="btn-primary">{page.hero.cta} →</button>
               </MagneticWrapper>
             </motion.div>
             <motion.div
@@ -993,11 +979,7 @@ function Type3Layout({ slug, page, data }: { slug: string; page: PageData; data:
               <p className="text-white/50 text-base font-medium mb-5">{page.hero.h2}</p>
               <p className="text-white/65 text-base leading-relaxed max-w-[52ch] mb-10">{page.hero.intro}</p>
               <MagneticWrapper>
-                {page.hero.ctaHref ? (
-                  <a href={page.hero.ctaHref} target="_blank" rel="noopener noreferrer" className="btn-primary">{page.hero.cta} →</a>
-                ) : (
-                  <button type="button" onClick={() => openContactModal()} className="btn-primary">{page.hero.cta} →</button>
-                )}
+                <button type="button" onClick={() => openContactModal()} className="btn-primary">{page.hero.cta} →</button>
               </MagneticWrapper>
             </motion.div>
             <motion.div
