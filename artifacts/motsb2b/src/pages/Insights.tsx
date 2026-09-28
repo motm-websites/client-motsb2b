@@ -27,6 +27,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-services-for-metal-stamping-companies-in-mysuru",
+    title: "digital visibility and authority services for metal stamping companies in Mysuru",
+    excerpt: "Digital visibility and authority services for metal stamping companies in Mysuru, focused on buyer research, supplier trust, content, and search presence.",
+    date: "2026-09-28",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-aluminum-casting-companies-in-hyderabad",
     title: "market research and account mapping services for aluminum casting companies in Hyderabad",
     excerpt: "Market research and account mapping services for aluminum casting companies in Hyderabad, covering sectors, target accounts, and buyer stakeholders.",
