@@ -250,7 +250,7 @@ export const posts: Post[] = [
     slug: "what-is-the-rule-of-7-in-b2b-sales",
     title: "what is the rule of 7 in B2B sales",
     excerpt: "Learn what the Rule of 7 in B2B sales means, why repeated buyer touchpoints matter, and how industrial sales teams can use email, LinkedIn, calls, trade events, and technical content to build…",
-    date: "2026-09-17",
+    date: "2026-09-29",
     category: "Article",
     readTime: "7 min",
     icon: TrendingDown,
