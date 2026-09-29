@@ -30,6 +30,7 @@ import { ResourcesPage } from '@/pages/ResourcesPage';
 import { AboutSubPage } from '@/pages/AboutSubPage';
 import { TermsPage } from '@/pages/TermsPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
+import { ThankYouPage } from '@/pages/ThankYouPage';
 import { Work } from '@/pages/Work';
 import { Insights } from '@/pages/Insights';
 import { InsightsPostPage } from '@/pages/InsightsPostPage';
@@ -148,6 +149,9 @@ function Router() {
             </Route>
             <Route path="/privacy">
               <PageTransition locationKey="privacy"><PrivacyPage /></PageTransition>
+            </Route>
+            <Route path="/thank-you">
+              <PageTransition locationKey="thank-you"><ThankYouPage /></PageTransition>
             </Route>
             {/* PSEO pages — auto-discovered by scripts/pseo-sitemap.mjs for
                 /pseo-sitemap.xml. A page is "published" the moment its

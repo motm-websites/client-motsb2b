@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, useInView, useMotionValue, useTransform, useScroll } from "framer-motion";
 import type { MotionValue } from "framer-motion";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Building2, Network, User, Target as TargetIcon, Globe2, Factory, Settings, Gauge, Zap, Cpu, Briefcase, Monitor, Package, Wrench, Truck, Server, ShieldCheck, Users, HeartPulse, Landmark, RadioTower } from "lucide-react";
 import { ImagePanel } from "@/components/ImagePanel";
 import { images } from "@/data/images";
@@ -1731,9 +1731,17 @@ function QuickContactForm() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
+  const [companyType, setCompanyType] = useState("");
+  const [need, setNeed] = useState("");
   const [challenge, setChallenge] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const phoneFieldRef = useRef<HTMLInputElement>(null);
+  const [, navigate] = useLocation();
+
+  // Only redirect once the API has confirmed the lead (genuine 2xx).
+  useEffect(() => {
+    if (isSuccess) navigate("/thank-you");
+  }, [isSuccess, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1747,7 +1755,15 @@ function QuickContactForm() {
     }
     setPhoneError(null);
 
-    await submit({ name, email, phone, company, message: challenge });
+    const message = [
+      challenge,
+      companyType ? `Company type: ${companyType}` : "",
+      need ? `Need: ${need}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    await submit({ name, email, phone, company, message });
   };
 
   if (isSuccess) {
@@ -1826,6 +1842,42 @@ function QuickContactForm() {
               {phoneError}
             </p>
           )}
+        </div>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="qc-company-type" className="text-xs font-medium text-foreground">Company type</label>
+          <select
+            id="qc-company-type" required
+            value={companyType} onChange={(e) => setCompanyType(e.target.value)}
+            className="bg-card border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
+          >
+            <option value="" disabled>Select company type…</option>
+            <option value="Manufacturing">Manufacturing</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Industrial Equipment">Industrial Equipment</option>
+            <option value="Automation">Automation</option>
+            <option value="EPC">EPC</option>
+            <option value="Industrial Services">Industrial Services</option>
+            <option value="Technology">Technology</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor="qc-need" className="text-xs font-medium text-foreground">What do you need?</label>
+          <select
+            id="qc-need" required
+            value={need} onChange={(e) => setNeed(e.target.value)}
+            className="bg-card border border-input rounded-md px-4 py-3 text-sm focus:outline-none focus:ring-1 focus:ring-ring transition-all"
+          >
+            <option value="" disabled>Select a service…</option>
+            <option value="Lead Generation">Lead Generation</option>
+            <option value="Appointment Setting">Appointment Setting</option>
+            <option value="Sales Outsourcing">Sales Outsourcing</option>
+            <option value="Market Research">Market Research</option>
+            <option value="ABM">ABM</option>
+            <option value="Other">Other</option>
+          </select>
         </div>
       </div>
       <div className="flex flex-col gap-1.5">
