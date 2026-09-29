@@ -76,6 +76,7 @@ import DigitalVisibilityAndAuthorityServicesForMetalStampingCompaniesInMysuruPag
 import B2bAppointmentSettingServicesForEvComponentManufacturersInPunePage from '@/pages/B2bAppointmentSettingServicesForEvComponentManufacturersInPunePage';
 import B2bLeadGenerationServicesForPrecisionMachiningCompaniesInAurangabadPage from '@/pages/B2bLeadGenerationServicesForPrecisionMachiningCompaniesInAurangabadPage';
 import SalesOutsourcingServicesForPackagingIndustryCompaniesInChennaiPage from '@/pages/SalesOutsourcingServicesForPackagingIndustryCompaniesInChennaiPage';
+import B2bLeadGenerationServicesForBatteryManufacturersInGujaratPage from '@/pages/B2bLeadGenerationServicesForBatteryManufacturersInGujaratPage';
 
 const queryClient = new QueryClient();
 
@@ -201,6 +202,7 @@ function Router() {
             <Route path="/b2b-appointment-setting-services-for-ev-component-manufacturers-in-pune" component={B2bAppointmentSettingServicesForEvComponentManufacturersInPunePage} />
             <Route path="/b2b-lead-generation-services-for-precision-machining-companies-in-aurangabad" component={B2bLeadGenerationServicesForPrecisionMachiningCompaniesInAurangabadPage} />
             <Route path="/sales-outsourcing-services-for-packaging-industry-companies-in-chennai" component={SalesOutsourcingServicesForPackagingIndustryCompaniesInChennaiPage} />
+            <Route path="/b2b-lead-generation-services-for-battery-manufacturers-in-gujarat" component={B2bLeadGenerationServicesForBatteryManufacturersInGujaratPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
