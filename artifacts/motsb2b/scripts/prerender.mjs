@@ -160,12 +160,14 @@ async function main() {
         // Let react-helmet-async's effect flush and any late async
         // rendering (e.g. framer-motion mount) settle.
         await new Promise((r) => setTimeout(r, 400));
-        // The inline pixel snippet inserts its loader <script> at runtime;
-        // strip it so the snapshot doesn't ship a second copy alongside the
-        // snippet.
+        // The inline GTM and pixel snippets insert their loader <script>s at
+        // runtime; strip them so the snapshot doesn't ship a second copy
+        // alongside the snippets.
         await page.evaluate(() => {
           document
-            .querySelectorAll('script[src^="https://bzrcdn.openai.com/sdk/oaiq.min.js"]')
+            .querySelectorAll(
+              'script[src^="https://www.googletagmanager.com/gtm.js"], script[src^="https://bzrcdn.openai.com/sdk/oaiq.min.js"]',
+            )
             .forEach((el) => el.remove());
         });
         const html = await page.content();
