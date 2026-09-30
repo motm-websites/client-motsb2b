@@ -142,6 +142,16 @@ async function main() {
   const results = [];
   try {
     const page = await browser.newPage();
+    // Block analytics/tag requests so the build doesn't send fake pageviews
+    // and GTM can't inject its tags into the captured DOM.
+    await page.setRequestInterception(true);
+    page.on("request", (req) => {
+      if (/googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net/.test(req.url())) {
+        req.abort();
+      } else {
+        req.continue();
+      }
+    });
     for (const route of ROUTES) {
       const url = `${baseUrl}${route}`;
       try {
@@ -150,6 +160,13 @@ async function main() {
         // Let react-helmet-async's effect flush and any late async
         // rendering (e.g. framer-motion mount) settle.
         await new Promise((r) => setTimeout(r, 400));
+        // The inline GTM snippet inserts a gtm.js <script> at runtime; strip it
+        // so the snapshot doesn't ship a second copy alongside the snippet.
+        await page.evaluate(() => {
+          document
+            .querySelectorAll('script[src^="https://www.googletagmanager.com/gtm.js"]')
+            .forEach((el) => el.remove());
+        });
         const html = await page.content();
         results.push({ route, html });
         console.log(`[prerender] captured ${route}`);
