@@ -442,6 +442,9 @@ function RenderSection({ section }: { section: Section }) {
   }
 }
 
+/** Slugs with a full article at /insights/:slug — the genuine Insights articles. */
+export const insightsArticleSlugs = new Set(articles.map((a) => a.slug));
+
 export function InsightsPostPage() {
   const { openContactModal } = useContactModal();
   const { slug } = useParams<{ slug: string }>();

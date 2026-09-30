@@ -167,7 +167,6 @@ function Router() {
             <Route path="/b2b-lead-generation-for-industrial-companies-india" component={B2bLeadGenerationForIndustrialCompaniesIndiaPage} />
             <Route path="/b2b-sales-strategy-for-manufacturing-companies" component={B2bSalesStrategyForManufacturingCompaniesPage} />
             <Route path="/industrial-b2b-pipeline-building" component={IndustrialB2bPipelineBuildingPage} />
-            {/* end PSEO pages */}
             <Route path="/lead-generation-for-machining-companies" component={LeadGenerationForMachiningCompaniesPage} />
             <Route path="/industrial-b2b-sales-strategy" component={IndustrialB2bSalesStrategyPage} />
             <Route path="/b2b-appointment-setting-services-for-engineering-products" component={B2bAppointmentSettingServicesForEngineeringProductsPage} />
@@ -206,6 +205,7 @@ function Router() {
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
+            {/* end PSEO pages */}
           </Switch>
         </AnimatePresence>
       </RoutedErrorBoundary>
