@@ -146,7 +146,7 @@ async function main() {
     // and GTM can't inject its tags into the captured DOM.
     await page.setRequestInterception(true);
     page.on("request", (req) => {
-      if (/googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net/.test(req.url())) {
+      if (/googletagmanager\.com|google-analytics\.com|analytics\.google\.com|doubleclick\.net|bzrcdn\.openai\.com/.test(req.url())) {
         req.abort();
       } else {
         req.continue();
@@ -160,11 +160,14 @@ async function main() {
         // Let react-helmet-async's effect flush and any late async
         // rendering (e.g. framer-motion mount) settle.
         await new Promise((r) => setTimeout(r, 400));
-        // The inline GTM snippet inserts a gtm.js <script> at runtime; strip it
-        // so the snapshot doesn't ship a second copy alongside the snippet.
+        // The inline GTM and pixel snippets insert their loader <script>s at
+        // runtime; strip them so the snapshot doesn't ship a second copy
+        // alongside the snippets.
         await page.evaluate(() => {
           document
-            .querySelectorAll('script[src^="https://www.googletagmanager.com/gtm.js"]')
+            .querySelectorAll(
+              'script[src^="https://www.googletagmanager.com/gtm.js"], script[src^="https://bzrcdn.openai.com/sdk/oaiq.min.js"]',
+            )
             .forEach((el) => el.remove());
         });
         const html = await page.content();
