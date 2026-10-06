@@ -46,6 +46,7 @@ export function ContactForm({ source = null, issue = null }: ContactFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const honeypot = (e.currentTarget as HTMLFormElement).elements.namedItem("_gotcha") as HTMLInputElement | null;
 
     // Phone is mandatory — block submission and surface a clear message
     // if it's missing (the form has noValidate, so this must be enforced here).
@@ -72,6 +73,7 @@ export function ContactForm({ source = null, issue = null }: ContactFormProps) {
       phone,
       company,
       message: contextLines,
+      ...(honeypot?.value ? { _gotcha: honeypot.value } : {}),
     });
   };
 
@@ -247,6 +249,10 @@ export function ContactForm({ source = null, issue = null }: ContactFormProps) {
           </div>
 
           <input type="hidden" name="source" value={source || ""} />
+          {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
+          <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+            <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" defaultValue="" />
+          </div>
           <input type="hidden" name="issue" value={issue || ""} />
 
           <div className="mt-4">

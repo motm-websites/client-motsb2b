@@ -1745,6 +1745,7 @@ function QuickContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const honeypot = (e.currentTarget as HTMLFormElement).elements.namedItem("_gotcha") as HTMLInputElement | null;
 
     // Phone is mandatory — block submission and surface a clear message
     // if it's missing (the form doesn't rely on native validation UI).
@@ -1763,7 +1764,10 @@ function QuickContactForm() {
       .filter(Boolean)
       .join("\n");
 
-    await submit({ name, email, phone, company, message });
+    await submit({
+      name, email, phone, company, message,
+      ...(honeypot?.value ? { _gotcha: honeypot.value } : {}),
+    });
   };
 
   if (isSuccess) {
@@ -1902,6 +1906,10 @@ function QuickContactForm() {
         </button>
       </div>
       <p className="text-xs text-muted-foreground">No pitch. Direct response within 48 hours.</p>
+      {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
     </form>
   );
 }

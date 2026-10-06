@@ -7,6 +7,8 @@ export type LeadPayload = {
   phone: string;
   company?: string;
   message?: string;
+  /** Honeypot — only ever set when a bot fills the hidden field. */
+  _gotcha?: string;
 };
 
 type State = "idle" | "loading" | "success" | "error";
