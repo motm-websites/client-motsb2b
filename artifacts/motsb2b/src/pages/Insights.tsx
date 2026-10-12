@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-services-for-laser-cutting-companies",
+    title: "digital visibility and authority services for laser cutting companies",
+    excerpt: "Digital visibility and authority services for laser cutting companies, built around capabilities, RFQ paths, technical proof, and buyer trust.",
+    date: "2026-10-12",
+    category: "Industry Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-based-marketing-services-in-amritsar",
     title: "account-based marketing services in Amritsar",
     excerpt: "Account-based marketing services in Amritsar for industrial B2B firms needing target account plans, buying group outreach, and sales alignment.",
