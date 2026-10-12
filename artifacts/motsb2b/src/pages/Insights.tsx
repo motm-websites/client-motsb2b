@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-in-howrah",
+    title: "B2B appointment setting services in Howrah",
+    excerpt: "B2B appointment setting services in Howrah for industrial companies, from account targeting and outreach to qualification and sales handoff.",
+    date: "2026-10-12",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-for-machine-builders",
     title: "sales outsourcing services for machine builders",
     excerpt: "Sales outsourcing services for machine builders, from target-account research and project qualification to technical outreach and pipeline support.",
