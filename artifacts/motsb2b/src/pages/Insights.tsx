@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-in-amritsar",
+    title: "account-based marketing services in Amritsar",
+    excerpt: "Account-based marketing services in Amritsar for industrial B2B firms needing target account plans, buying group outreach, and sales alignment.",
+    date: "2026-10-12",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-howrah",
     title: "B2B appointment setting services in Howrah",
     excerpt: "B2B appointment setting services in Howrah for industrial companies, from account targeting and outreach to qualification and sales handoff.",
