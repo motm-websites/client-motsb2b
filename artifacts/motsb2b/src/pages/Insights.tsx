@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-in-vijayawada",
+    title: "B2B lead generation services in Vijayawada",
+    excerpt: "Explore B2B lead generation services in Vijayawada for industrial firms, from ICP and research to outreach, qualification, reporting, and handoff.",
+    date: "2026-10-12",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "why-referral-only-pipelines-are-a-silent-liability",
     title: "Why Referral-Only Pipelines Are a Silent Liability",
     excerpt:
