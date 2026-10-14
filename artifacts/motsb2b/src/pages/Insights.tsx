@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-in-nagpur",
+    title: "digital visibility and authority support in Nagpur",
+    excerpt: "Digital visibility and authority support in Nagpur for B2B firms seeking stronger search presence, expertise signals, and buyer trust.",
+    date: "2026-10-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "abm-services-for-waste-management-equipment-companies",
     title: "ABM services for waste management equipment companies",
     excerpt: "ABM services for waste management equipment companies, from named-account selection and mapping to campaigns and account-level measurement.",
