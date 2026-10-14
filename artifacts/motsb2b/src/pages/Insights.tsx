@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "abm-services-for-waste-management-equipment-companies",
+    title: "ABM services for waste management equipment companies",
+    excerpt: "ABM services for waste management equipment companies, from named-account selection and mapping to campaigns and account-level measurement.",
+    date: "2026-10-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-lubrication-system-manufacturers",
     title: "B2B lead generation services for lubrication system manufacturers",
     excerpt: "Explore B2B lead generation services for lubrication system manufacturers, including buyer targeting, qualification, channels, and sales handoff.",

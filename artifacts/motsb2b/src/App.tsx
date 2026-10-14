@@ -83,6 +83,7 @@ import B2bAppointmentSettingServicesInHowrahPage from '@/pages/B2bAppointmentSet
 import AccountBasedMarketingServicesInAmritsarPage from '@/pages/AccountBasedMarketingServicesInAmritsarPage';
 import DigitalVisibilityAndAuthorityServicesForLaserCuttingCompaniesPage from '@/pages/DigitalVisibilityAndAuthorityServicesForLaserCuttingCompaniesPage';
 import B2bLeadGenerationServicesForLubricationSystemManufacturersPage from '@/pages/B2bLeadGenerationServicesForLubricationSystemManufacturersPage';
+import AbmServicesForWasteManagementEquipmentCompaniesPage from '@/pages/AbmServicesForWasteManagementEquipmentCompaniesPage';
 
 const queryClient = new QueryClient();
 
@@ -214,6 +215,7 @@ function Router() {
             <Route path="/account-based-marketing-services-in-amritsar" component={AccountBasedMarketingServicesInAmritsarPage} />
             <Route path="/digital-visibility-and-authority-services-for-laser-cutting-companies" component={DigitalVisibilityAndAuthorityServicesForLaserCuttingCompaniesPage} />
             <Route path="/b2b-lead-generation-services-for-lubrication-system-manufacturers" component={B2bLeadGenerationServicesForLubricationSystemManufacturersPage} />
+            <Route path="/abm-services-for-waste-management-equipment-companies" component={AbmServicesForWasteManagementEquipmentCompaniesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
