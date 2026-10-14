@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-lubrication-system-manufacturers",
+    title: "B2B lead generation services for lubrication system manufacturers",
+    excerpt: "Explore B2B lead generation services for lubrication system manufacturers, including buyer targeting, qualification, channels, and sales handoff.",
+    date: "2026-10-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-services-for-laser-cutting-companies",
     title: "digital visibility and authority services for laser cutting companies",
     excerpt: "Digital visibility and authority services for laser cutting companies, built around capabilities, RFQ paths, technical proof, and buyer trust.",
