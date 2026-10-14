@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-for-recycling-equipment-companies",
+    title: "B2B appointment setting for recycling equipment companies",
+    excerpt: "B2B appointment setting for recycling equipment companies, with qualification criteria, buyer roles, outreach workflows, and sales handoff steps.",
+    date: "2026-10-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-nagpur",
     title: "digital visibility and authority support in Nagpur",
     excerpt: "Digital visibility and authority support in Nagpur for B2B firms seeking stronger search presence, expertise signals, and buyer trust.",
