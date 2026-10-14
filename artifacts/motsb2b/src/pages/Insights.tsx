@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-in-surat",
+    title: "market research and account mapping services in Surat",
+    excerpt: "Market research and account mapping services in Surat for B2B teams targeting priority accounts, buyer roles, competitors, and whitespace.",
+    date: "2026-10-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-for-recycling-equipment-companies",
     title: "B2B appointment setting for recycling equipment companies",
     excerpt: "B2B appointment setting for recycling equipment companies, with qualification criteria, buyer roles, outreach workflows, and sales handoff steps.",
