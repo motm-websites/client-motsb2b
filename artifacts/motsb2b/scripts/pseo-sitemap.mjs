@@ -39,8 +39,10 @@
 //     middleware.
 //
 // lastmod is derived from each page's last git commit date when available
-// (reliable, zero manual upkeep) and omitted otherwise, per sitemap best
-// practice of not fabricating dates.
+// and omitted otherwise, per sitemap best practice of not fabricating dates.
+// The production build runs on a shallow clone (history cut at 2026-10-08),
+// where git reports the cut-off commit for every older file, so existing
+// pages pin their real date via `lastmod` in pseo-pages.json.
 
 import { readFile, readdir } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
