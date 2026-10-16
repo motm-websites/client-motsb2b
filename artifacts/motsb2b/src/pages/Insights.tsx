@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-nagpur",
+    title: "sales outsourcing services in Nagpur",
+    excerpt: "Explore sales outsourcing services in Nagpur for industrial firms, including scope, handoffs, pipeline support, reporting, and fit.",
+    date: "2026-10-16",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "abm-services-for-heavy-equipment-manufacturers",
     title: "ABM services for heavy equipment manufacturers",
     excerpt: "ABM services for heavy equipment manufacturers, covering account selection, buying groups, dealer networks, engagement signals, and sales follow-up.",
