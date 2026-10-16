@@ -87,6 +87,7 @@ import AbmServicesForWasteManagementEquipmentCompaniesPage from '@/pages/AbmServ
 import DigitalVisibilityAndAuthoritySupportInNagpurPage from '@/pages/DigitalVisibilityAndAuthoritySupportInNagpurPage';
 import B2bAppointmentSettingForRecyclingEquipmentCompaniesPage from '@/pages/B2bAppointmentSettingForRecyclingEquipmentCompaniesPage';
 import MarketResearchAndAccountMappingServicesInSuratPage from '@/pages/MarketResearchAndAccountMappingServicesInSuratPage';
+import B2bAppointmentSettingServicesInMadhyaPradeshPage from '@/pages/B2bAppointmentSettingServicesInMadhyaPradeshPage';
 
 const queryClient = new QueryClient();
 
@@ -222,6 +223,7 @@ function Router() {
             <Route path="/digital-visibility-and-authority-support-in-nagpur" component={DigitalVisibilityAndAuthoritySupportInNagpurPage} />
             <Route path="/b2b-appointment-setting-for-recycling-equipment-companies" component={B2bAppointmentSettingForRecyclingEquipmentCompaniesPage} />
             <Route path="/market-research-and-account-mapping-services-in-surat" component={MarketResearchAndAccountMappingServicesInSuratPage} />
+            <Route path="/b2b-appointment-setting-services-in-madhya-pradesh" component={B2bAppointmentSettingServicesInMadhyaPradeshPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
