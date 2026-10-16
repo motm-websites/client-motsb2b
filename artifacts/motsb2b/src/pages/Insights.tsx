@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-for-tool-and-die-manufacturers-in-pune",
+    title: "digital visibility and authority support for tool and die manufacturers in Pune",
+    excerpt: "A practical framework for digital visibility and authority support for tool and die manufacturers in Pune, covering capability pages, proof and buyer research.",
+    date: "2026-10-16",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-nagpur",
     title: "sales outsourcing services in Nagpur",
     excerpt: "Explore sales outsourcing services in Nagpur for industrial firms, including scope, handoffs, pipeline support, reporting, and fit.",
