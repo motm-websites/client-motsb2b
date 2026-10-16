@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-aerosol-manufacturers",
+    title: "B2B lead generation services for aerosol manufacturers",
+    excerpt: "B2B lead generation services for aerosol manufacturers seeking OEM, private label, distributor, and procurement opportunities.",
+    date: "2026-10-16",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-for-tool-and-die-manufacturers-in-pune",
     title: "digital visibility and authority support for tool and die manufacturers in Pune",
     excerpt: "A practical framework for digital visibility and authority support for tool and die manufacturers in Pune, covering capability pages, proof and buyer research.",
