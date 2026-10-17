@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-services-for-bpo-companies-in-pune",
+    title: "digital visibility services for BPO companies in Pune",
+    excerpt: "Digital visibility services for BPO companies in Pune, covering search presence, authority content, trust signals, and enterprise buyer discovery.",
+    date: "2026-10-17",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-andhra-pradesh",
     title: "B2B appointment setting services in Andhra Pradesh",
     excerpt: "MOTSB2B delivers B2B appointment setting services in Andhra Pradesh, from buyer research and outreach to qualified sales meetings.",
