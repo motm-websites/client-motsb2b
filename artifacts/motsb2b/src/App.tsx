@@ -94,6 +94,7 @@ import DigitalVisibilityAndAuthoritySupportForToolAndDieManufacturersInPunePage 
 import B2bLeadGenerationServicesForAerosolManufacturersPage from '@/pages/B2bLeadGenerationServicesForAerosolManufacturersPage';
 import B2bAppointmentSettingServicesInAndhraPradeshPage from '@/pages/B2bAppointmentSettingServicesInAndhraPradeshPage';
 import DigitalVisibilityServicesForBpoCompaniesInPunePage from '@/pages/DigitalVisibilityServicesForBpoCompaniesInPunePage';
+import B2bLeadGenerationServicesForOilAndGasCompaniesPage from '@/pages/B2bLeadGenerationServicesForOilAndGasCompaniesPage';
 
 const queryClient = new QueryClient();
 
@@ -236,6 +237,7 @@ function Router() {
             <Route path="/b2b-lead-generation-services-for-aerosol-manufacturers" component={B2bLeadGenerationServicesForAerosolManufacturersPage} />
             <Route path="/b2b-appointment-setting-services-in-andhra-pradesh" component={B2bAppointmentSettingServicesInAndhraPradeshPage} />
             <Route path="/digital-visibility-services-for-bpo-companies-in-pune" component={DigitalVisibilityServicesForBpoCompaniesInPunePage} />
+            <Route path="/b2b-lead-generation-services-for-oil-and-gas-companies" component={B2bLeadGenerationServicesForOilAndGasCompaniesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

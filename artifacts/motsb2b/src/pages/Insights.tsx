@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-oil-and-gas-companies",
+    title: "B2B lead generation services for oil and gas companies",
+    excerpt: "B2B lead generation services for oil and gas companies, built around target accounts, technical buyer teams, qualification, and outreach.",
+    date: "2026-10-17",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-services-for-bpo-companies-in-pune",
     title: "digital visibility services for BPO companies in Pune",
     excerpt: "Digital visibility services for BPO companies in Pune, covering search presence, authority content, trust signals, and enterprise buyer discovery.",
