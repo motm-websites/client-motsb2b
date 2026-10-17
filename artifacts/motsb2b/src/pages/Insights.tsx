@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-vidarbha",
+    title: "sales outsourcing services in Vidarbha",
+    excerpt: "Explore sales outsourcing services in Vidarbha for industrial B2B prospecting, follow-up, pipeline support, reporting, and meeting readiness.",
+    date: "2026-10-17",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "abm-services-for-transportation-companies",
     title: "ABM services for transportation companies",
     excerpt: "ABM services for transportation companies, with account selection, buyer mapping, personalized outreach, and engagement measurement.",
