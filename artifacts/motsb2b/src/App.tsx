@@ -100,6 +100,7 @@ import SalesOutsourcingServicesInVidarbhaPage from '@/pages/SalesOutsourcingServ
 import MarketResearchAndAccountMappingServicesForFurnitureManufacturersPage from '@/pages/MarketResearchAndAccountMappingServicesForFurnitureManufacturersPage';
 import B2bLeadGenerationServicesForApparelManufacturersPage from '@/pages/B2bLeadGenerationServicesForApparelManufacturersPage';
 import DigitalVisibilityAndAuthoritySupportForElectricalUtilitiesInPunePage from '@/pages/DigitalVisibilityAndAuthoritySupportForElectricalUtilitiesInPunePage';
+import SalesOutsourcingServicesInTamilNaduPage from '@/pages/SalesOutsourcingServicesInTamilNaduPage';
 
 const queryClient = new QueryClient();
 
@@ -248,6 +249,7 @@ function Router() {
             <Route path="/market-research-and-account-mapping-services-for-furniture-manufacturers" component={MarketResearchAndAccountMappingServicesForFurnitureManufacturersPage} />
             <Route path="/b2b-lead-generation-services-for-apparel-manufacturers" component={B2bLeadGenerationServicesForApparelManufacturersPage} />
             <Route path="/digital-visibility-and-authority-support-for-electrical-utilities-in-pune" component={DigitalVisibilityAndAuthoritySupportForElectricalUtilitiesInPunePage} />
+            <Route path="/sales-outsourcing-services-in-tamil-nadu" component={SalesOutsourcingServicesInTamilNaduPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
