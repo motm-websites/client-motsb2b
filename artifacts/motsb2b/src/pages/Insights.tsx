@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-furniture-manufacturers",
+    title: "market research and account mapping services for furniture manufacturers",
+    excerpt: "Market research and account mapping services for furniture manufacturers to prioritize buyers, channels, decision makers, and sales opportunities.",
+    date: "2026-10-19",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-vidarbha",
     title: "sales outsourcing services in Vidarbha",
     excerpt: "Explore sales outsourcing services in Vidarbha for industrial B2B prospecting, follow-up, pipeline support, reporting, and meeting readiness.",
