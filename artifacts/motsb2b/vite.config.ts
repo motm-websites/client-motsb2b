@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -69,6 +70,38 @@ function pseoSitemapDevPlugin(): Plugin {
   };
 }
 
+// Serves the standalone pages in the monorepo's top-level pseo-pages/ folder
+// at their clean URLs under `vite dev`. Production gets them from
+// scripts/copy-pseo-pages.mjs (copied into dist/public); without this, dev
+// falls through to the SPA shell and renders the React 404 instead.
+function pseoStandalonePagesDevPlugin(): Plugin {
+  const pagesDir = path.resolve(import.meta.dirname, '..', '..', 'pseo-pages');
+  const prefix = basePath!.endsWith('/') ? basePath! : `${basePath}/`;
+
+  return {
+    name: 'pseo-standalone-pages-dev-middleware',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const urlPath = (req.url ?? '').split('?')[0];
+        if (!urlPath.startsWith(prefix)) return next();
+        // Slug charset only — blocks path traversal out of pagesDir.
+        const slug = urlPath.slice(prefix.length).replace(/\.html$/, '');
+        if (!/^[a-z0-9-]+$/.test(slug)) return next();
+        const file = path.join(pagesDir, `${slug}.html`);
+        if (!fs.existsSync(file)) return next();
+        // pseo-site.css only exists in a build (copy-pseo-pages.mjs); in dev,
+        // point the page at the dev server's compiled stylesheet instead.
+        const html = fs.readFileSync(file, 'utf8').replace(
+          'https://motsb2b.com/pseo-site.css',
+          `http://${req.headers.host}${prefix}src/index.css?direct`,
+        );
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end(html);
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: basePath,
   plugins: [
@@ -76,6 +109,7 @@ export default defineConfig({
     tailwindcss(),
     runtimeErrorOverlay(),
     pseoSitemapDevPlugin(),
+    pseoStandalonePagesDevPlugin(),
     ...(process.env.NODE_ENV !== 'production' &&
     process.env.REPL_ID !== undefined
       ? [
