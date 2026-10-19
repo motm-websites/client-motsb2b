@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-apparel-manufacturers",
+    title: "B2B lead generation services for apparel manufacturers",
+    excerpt: "B2B lead generation services for apparel manufacturers, built to target buyers, retail partners, distributors, and institutional accounts.",
+    date: "2026-10-19",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-furniture-manufacturers",
     title: "market research and account mapping services for furniture manufacturers",
     excerpt: "Market research and account mapping services for furniture manufacturers to prioritize buyers, channels, decision makers, and sales opportunities.",
