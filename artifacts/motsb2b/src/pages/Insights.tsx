@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-mapping-services-for-cybersecurity-companies-in-noida",
+    title: "account mapping services for cybersecurity companies in Noida",
+    excerpt: "Account mapping services for cybersecurity companies in Noida, covering target accounts, buying groups, influence paths, and ABM outreach.",
+    date: "2026-10-21",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-for-finance-companies-in-mumbai",
     title: "sales outsourcing services for finance companies in Mumbai",
     excerpt: "Explore sales outsourcing services for finance companies in Mumbai, including outreach, qualification, reporting, and B2B sales handoff.",
