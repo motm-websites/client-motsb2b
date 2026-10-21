@@ -102,6 +102,11 @@ import B2bLeadGenerationServicesForApparelManufacturersPage from '@/pages/B2bLea
 import DigitalVisibilityAndAuthoritySupportForElectricalUtilitiesInPunePage from '@/pages/DigitalVisibilityAndAuthoritySupportForElectricalUtilitiesInPunePage';
 import SalesOutsourcingServicesInTamilNaduPage from '@/pages/SalesOutsourcingServicesInTamilNaduPage';
 import B2bAppointmentSettingServicesInGujaratPage from '@/pages/B2bAppointmentSettingServicesInGujaratPage';
+import B2bAppointmentSettingServicesForEdtechCompaniesInHyderabadPage from '@/pages/B2bAppointmentSettingServicesForEdtechCompaniesInHyderabadPage';
+import SalesOutsourcingServicesForFinanceCompaniesInMumbaiPage from '@/pages/SalesOutsourcingServicesForFinanceCompaniesInMumbaiPage';
+import AccountMappingServicesForCybersecurityCompaniesInNoidaPage from '@/pages/AccountMappingServicesForCybersecurityCompaniesInNoidaPage';
+import B2bLeadGenerationServicesForBrickManufacturersInPunePage from '@/pages/B2bLeadGenerationServicesForBrickManufacturersInPunePage';
+import AccountBasedMarketingServicesForCapitalEquipmentCompaniesInChennaiPage from '@/pages/AccountBasedMarketingServicesForCapitalEquipmentCompaniesInChennaiPage';
 
 const queryClient = new QueryClient();
 
@@ -252,6 +257,11 @@ function Router() {
             <Route path="/digital-visibility-and-authority-support-for-electrical-utilities-in-pune" component={DigitalVisibilityAndAuthoritySupportForElectricalUtilitiesInPunePage} />
             <Route path="/sales-outsourcing-services-in-tamil-nadu" component={SalesOutsourcingServicesInTamilNaduPage} />
             <Route path="/b2b-appointment-setting-services-in-gujarat" component={B2bAppointmentSettingServicesInGujaratPage} />
+            <Route path="/b2b-appointment-setting-services-for-edtech-companies-in-hyderabad" component={B2bAppointmentSettingServicesForEdtechCompaniesInHyderabadPage} />
+            <Route path="/sales-outsourcing-services-for-finance-companies-in-mumbai" component={SalesOutsourcingServicesForFinanceCompaniesInMumbaiPage} />
+            <Route path="/account-mapping-services-for-cybersecurity-companies-in-noida" component={AccountMappingServicesForCybersecurityCompaniesInNoidaPage} />
+            <Route path="/b2b-lead-generation-services-for-brick-manufacturers-in-pune" component={B2bLeadGenerationServicesForBrickManufacturersInPunePage} />
+            <Route path="/account-based-marketing-services-for-capital-equipment-companies-in-chennai" component={AccountBasedMarketingServicesForCapitalEquipmentCompaniesInChennaiPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
