@@ -1,72 +1,116 @@
 <!doctype html>
 <html lang="en">
 <head>
+<base href="https://motsb2b.com/" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>How Do You Build a Repeatable Industrial Sales Process?</title>
 <meta name="description" content="Learn how to build and manage an industrial sales process with defined stages, role ownership, measurable exit criteria, pipeline metrics, and follow-up." />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Do You Build a Repeatable Industrial Sales Process?","description":"Learn how to build and manage an industrial sales process with defined stages, role ownership, measurable exit criteria, pipeline metrics, and follow-up.","datePublished":"2026-09-12T14:26:31.680Z","author":{"@type":"Organization","name":"MOTSB2B — B2B Growth & Sales Execution for Industrial Businesses"},"publisher":{"@type":"Organization","name":"MOTSB2B — B2B Growth & Sales Execution for Industrial Businesses"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does an industrial sales cycle usually take?","acceptedAnswer":{"@type":"Answer","text":"Industrial sales cycles vary widely based on product complexity, order value, customization, technical validation, procurement requirements, capital approval, and the number of stakeholders involved. Instead of relying on a universal average, track the median cycle and time spent in each stage for comparable deals, and use external benchmarks only when they match your sector and deal type."}},{"@type":"Question","name":"What information should be recorded in a CRM for industrial sales?","acceptedAnswer":{"@type":"Answer","text":"Record the minimum information needed to manage deal progression: account fit, application, business problem, technical requirements, stakeholders, decision criteria, approval process, estimated value, target timing, stage evidence, risks, next action, action owner, and follow-up date. Prioritize accurate, consistently updated data over excessive fields that add administrative work without improving sales execution."}},{"@type":"Question","name":"How often should an industrial sales pipeline be reviewed?","acceptedAnswer":{"@type":"Answer","text":"Review an industrial sales pipeline weekly, adjusting the cadence for opportunity volume and sales cycle length, then conduct a broader monthly analysis of conversion rates, deal aging, losses, and forecast accuracy. Deal reviews should close evidence gaps, test next steps, and assign clear actions rather than simply collect status updates."}},{"@type":"Question","name":"When should sales engineers join an industrial sales opportunity?","acceptedAnswer":{"@type":"Answer","text":"Sales engineers should join when feasibility, integration, application risk, compliance, or buyer engineering requirements become material to the opportunity. Define qualification triggers for their involvement so they can establish technical credibility early without consuming specialist resources before the opportunity is sufficiently qualified."}}]}</script>
+<link rel="stylesheet" href="https://motsb2b.com/pseo-site.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" />
 <style>
-  :root { color-scheme: light; }
-  /* Body copy size — previously unset, inheriting the ~16px browser
-     default, which read small next to the deliberately large heading sizes
-     below. Headings all already set their own explicit font-size (h1/h2/h3
-     rules further down), so raising the shared body base size here only
-     affects paragraphs/lists/FAQ answers/CTA copy — heading sizes are
-     completely unaffected by this cascade. */
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1e293b; background: #ffffff; font-size: 1.125rem; line-height: 1.75; }
-  /* This fallback template (no captured site chrome to clear, so no extra
-     top padding is needed the way the chrome-wrapped template above needs
-     — see its own comment) never had a top-padding overlap problem; the
-     issue here was paragraph/list spacing, fixed below. */
-  .pseo-page { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
-  /* FIX: this rule was missing entirely — paragraphs had no explicit margin
-     at all and relied purely on the browser's UA-default <p> spacing, which
-     read as visibly cramped next to this page's deliberately large
-     font-size/line-height. Confirmed as a real gap: the chrome-wrapped
-     template above already had this exact rule, this one never did. */
-  .pseo-page p { margin: 0 0 1.25rem; }
-  .pseo-page ul,
-  .pseo-page ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
-  .pseo-page ul { list-style: disc; }
-  .pseo-page ol { list-style: decimal; }
-  .pseo-page li { margin-bottom: 0.5rem; }
-  /* FIX (root cause of "generated pages are always blue"): this was a
-     hardcoded indigo literal used unconditionally on EVERY page that falls
-     back to this fully self-contained template (no site branding to match
-     at all, by definition — see usableExternalChrome() above) — not a
-     detected brand color, just a hardcoded default masquerading as one.
-     Changed to a true neutral (zinc-800) so a page with no known site
-     branding looks deliberately neutral/professional rather than
-     accidentally shipping with an indigo/blue theme no one configured. */
-  .pseo-hero { border-left: 3px solid #27272a; padding-left: 1rem; margin-bottom: 2.5rem; }
-  .pseo-hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 0 0 1rem; }
-  .pseo-section { margin: 2.5rem 0; }
-  .pseo-section h2 { font-size: 1.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
-  .pseo-section h3 { font-size: 1.2rem; }
-  .pseo-faq { margin-top: 3rem; }
-  .faq-item { border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.9rem 1.1rem; margin-bottom: 0.75rem; }
-  .faq-item summary { cursor: pointer; font-weight: 600; }
-  .faq-answer { margin-top: 0.6rem; color: #334155; }
-  .pseo-cta { margin-top: 3rem; padding: 2rem; border-radius: 1rem; background: #f4f4f5; text-align: center; }
-  .pseo-cta-button { display: inline-block; margin-top: 1rem; padding: 0.7rem 1.6rem; border-radius: 999px; background: #27272a; color: #fff; text-decoration: none; font-weight: 600; cursor: pointer; transition: opacity 0.2s ease; }
-  .pseo-cta-button:hover { opacity: 0.9; }
-  .pseo-resource-cta { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; color: #64748b; }
-  .pseo-resource-cta p { margin: 0; }
-  .pseo-resource-cta-button { display: inline-block; padding: 0.3rem 0.85rem; margin: 0 0.15rem; border-radius: 999px; border: 1.5px solid #27272a; color: #27272a; font-weight: 600; font-size: 0.9em; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; }
-  .pseo-resource-cta-button:hover { background-color: #27272a; color: #fff; }
-  .pseo-meta { color: #64748b; font-size: 0.85rem; margin-bottom: 0.5rem; }
+  /* Mirrors the reference PSEO layout (MarketResearchAndAccountMappingServicesForFurnitureManufacturersPage.tsx).
+     Theme tokens are scoped to the content area (not :root) so the captured header/footer keep the site's own styles. */
+  .pseo-generated-content {
+    --color-background: hsl(0 0% 96%); --color-foreground: hsl(0 0% 0%); --color-border: hsl(0 0% 86%);
+    --color-card: hsl(0 0% 100%); --color-primary: hsl(6 64% 49%); --color-primary-foreground: hsl(0 0% 100%);
+    --color-muted-foreground: hsl(0 0% 30%); --font-body: 'Inter', sans-serif;
+    --radius-md: 12px; --radius-lg: 14px; --radius-xl: 18px;
+    max-width: 72ch; margin: 0 auto; padding: 7rem 1rem 2rem; line-height: 1.6; font-size: 1.125rem;
+    color: var(--color-foreground); background-color: var(--color-background); font-family: var(--font-body);
+  }
+  .pseo-generated-content:has(.pseo-layout) { max-width: 1200px; }
+  .pseo-generated-content h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; line-height: 1.15; margin: 0 0 1rem; color: var(--color-foreground); }
+  .pseo-generated-content .pseo-hero { margin-bottom: 2.5rem; }
+  .pseo-generated-content .pseo-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .pseo-generated-content .pseo-category-pill { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.3rem 0.9rem; border-radius: 9999px; background-color: var(--color-card); border: 1px solid var(--color-border); color: var(--color-primary); }
+  .pseo-generated-content .pseo-hero-metaitem { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-muted-foreground); }
+  .pseo-generated-content h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 700; line-height: 1.25; margin: 3rem 0 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--color-border); color: var(--color-foreground); }
+  .pseo-generated-content h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 600; line-height: 1.35; margin: 2.25rem 0 0.75rem; color: var(--color-foreground); }
+  .pseo-generated-content p { margin: 0 0 1.25rem; color: var(--color-foreground); }
+  .pseo-generated-content ul, .pseo-generated-content ol { margin: 0 0 1.25rem; padding-left: 1.5rem; }
+  .pseo-generated-content ul { list-style: disc; }
+  .pseo-generated-content ol { list-style: decimal; }
+  .pseo-generated-content li { margin-bottom: 0.5rem; color: var(--color-foreground); }
+  .pseo-generated-content li::marker { color: var(--color-primary); }
+  .pseo-generated-content a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+  .pseo-generated-content a:hover { opacity: 0.85; }
+  .pseo-generated-content .pseo-faq { margin-bottom: 1rem; }
+  .pseo-generated-content .pseo-faq-item { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background-color: var(--color-card); margin-bottom: 1rem; overflow: hidden; transition: border-color 0.15s ease; }
+  .pseo-generated-content .pseo-faq-item:hover { border-color: var(--color-primary); }
+  .pseo-generated-content .pseo-faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.25rem; font-size: 1.0625rem; font-weight: 600; color: var(--color-foreground); cursor: pointer; list-style: none; }
+  .pseo-generated-content .pseo-faq-item summary::-webkit-details-marker { display: none; }
+  .pseo-generated-content .pseo-faq-item summary::after { content: "+"; flex-shrink: 0; font-size: 1.25rem; font-weight: 400; line-height: 1; color: var(--color-primary); }
+  .pseo-generated-content .pseo-faq-item[open] summary::after { content: "\2212"; }
+  .pseo-generated-content .pseo-faq-item .pseo-faq-answer { padding: 0 1.25rem 1.25rem; color: var(--color-muted-foreground); }
+  .pseo-generated-content .pseo-faq-item .pseo-faq-answer p { color: var(--color-muted-foreground); }
+  .pseo-generated-content .pseo-faq-item .pseo-faq-answer p:last-child { margin-bottom: 0; }
+  .pseo-generated-content .pseo-cta { margin-top: 3rem; padding: 2.75rem 2rem; text-align: center; border: 1px solid var(--color-border); border-radius: var(--radius-xl); background-color: var(--color-card); }
+  .pseo-generated-content .pseo-cta h2 { margin-top: 0; padding-bottom: 0; border-bottom: none; }
+  .pseo-generated-content a.pseo-cta-button { display: inline-block; margin-top: 1rem; padding: 0.9rem 2.25rem; border-radius: var(--radius-md); font-weight: 700; font-size: 0.9375rem; text-decoration: none; background-color: var(--color-primary); color: var(--color-primary-foreground); cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease; }
+  .pseo-generated-content a.pseo-cta-button:hover { transform: scale(1.03); opacity: 0.95; }
+  .pseo-generated-content table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+  .pseo-generated-content th, .pseo-generated-content td { border: 1px solid var(--color-border); padding: 0.65rem 0.9rem; text-align: left; vertical-align: top; }
+  .pseo-generated-content thead th { background: var(--color-card); font-weight: 700; }
+  .pseo-generated-content .pseo-layout-shell { container-type: inline-size; width: 100%; }
+  .pseo-generated-content .pseo-layout { display: grid; gap: 2.5rem; align-items: start; max-width: 1180px; margin: 0 auto; }
+  .pseo-generated-content .pseo-layout--left { grid-template-columns: 240px minmax(0, 1fr); }
+  .pseo-generated-content .pseo-main { min-width: 0; }
+  .pseo-generated-content .pseo-aside { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 1rem; max-height: calc(100vh - 7.5rem); overflow: auto; }
+  .pseo-generated-content .pseo-toc-nav { flex: 0 1 auto; min-height: 0; overflow: auto; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem 1.1rem; background: #fff; }
+  .pseo-generated-content .pseo-toc-title { margin: 0 0 .6rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b7280; }
+  .pseo-generated-content .pseo-toc-nav ol { margin: 0; padding-left: 1.1rem; list-style: decimal; }
+  .pseo-generated-content .pseo-toc-nav li { margin: .35rem 0; font-size: .9rem; line-height: 1.4; }
+  .pseo-generated-content .pseo-toc-nav.pseo-toc-nav a { color: inherit; text-decoration: none; }
+  .pseo-generated-content .pseo-toc-nav.pseo-toc-nav a:hover { color: var(--color-primary); text-decoration: underline; }
+  .pseo-generated-content .pseo-aside-cta { flex: none; }
+  .pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button { display: block; padding: .85rem 1rem; border-radius: 10px; background: var(--color-primary); color: #fff; font-weight: 700; font-size: .95rem; line-height: 1.35; text-align: center; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  .pseo-generated-content a.pseo-aside-cta-button.pseo-aside-cta-button:hover { filter: brightness(1.08); text-decoration: none; }
+  .pseo-generated-content h2[id], .pseo-generated-content h3[id] { scroll-margin-top: 6rem; }
+  @container (max-width: 860px) { .pseo-generated-content .pseo-layout, .pseo-generated-content .pseo-layout--left { grid-template-columns: minmax(0, 1fr); } .pseo-generated-content .pseo-aside { position: static; max-height: none; } .pseo-generated-content .pseo-aside-cta { display: none; } .pseo-generated-content .pseo-toc-nav { overflow: visible; } }
+  @media (max-width: 640px) { .pseo-generated-content table { display: block; overflow-x: auto; } }
+  /* Phones: logo + "Get a B2B Pipeline" + menu icon overflow the header pill at 390px and overlap;
+     trim only the pill's side padding so all three fit without changing the button itself. */
+  @media (width < 48rem) {
+    nav.fixed { padding-left: 0.5rem; padding-right: 0.5rem; }
+    nav.fixed > div > div { padding-left: 0.75rem; padding-right: 0.75rem; gap: 0.5rem; }
+  }
+  /* Narrower phones (e.g. 360px): shrink only the logo so the button keeps its size. */
+  @media (width < 24rem) {
+    nav.fixed img[alt="MOTSB2B"] { height: 1.5rem; }
+    nav.fixed .text-xl { font-size: 1rem; }
+  }
+  .pseo-generated-content dl { margin: 0 0 1.25rem; }
+  .pseo-generated-content dt { font-weight: 600; margin-top: 1rem; color: var(--color-foreground); }
+  .pseo-generated-content dd { margin: 0.25rem 0 0; color: var(--color-muted-foreground); }
 </style>
 </head>
 <body>
-<main class="pseo-page">
-  <div class="pseo-meta">Published 2026-09-12 &middot; MOTSB2B — B2B Growth &amp; Sales Execution for Industrial Businesses</div>
-  <div class="pseo-hero">
+<nav class="fixed top-4 left-0 right-0 z-50 px-4 md:px-8 pointer-events-none"><div class="max-w-[1280px] mx-auto relative"><div class="pointer-events-auto flex items-center justify-between px-4 md:px-5 h-[58px]
+              bg-white/88 backdrop-blur-[14px] rounded-full
+              border border-black/[0.07] shadow-[0_4px_24px_rgba(0,0,0,0.10)]"><div class="flex items-center gap-3 shrink-0 min-w-0"><a aria-label="MOTSB2B — Home" href="/" class="shrink-0"><div class="h-10 flex items-center gap-2 shrink-0 " aria-label="MOTSB2B — B2B Growth &amp; Sales Execution"><img alt="MOTSB2B" class="h-8 w-auto object-contain" src="/logo-mark.png"><span class="font-sans font-bold text-xl tracking-tight leading-none select-none" aria-hidden="true"><span class="text-primary">MOTS</span><span class="text-foreground/60 font-light">B2B</span></span></div></a><span class="hidden xl:flex items-center pl-3 border-l border-black/10 text-[11px] text-[#8a8a8a] whitespace-nowrap">A brand under <a href="https://motm.tech" target="_blank" rel="noopener noreferrer" class="ml-1 font-semibold text-[#5a5a5a] hover:text-[#cd3e2d] transition-colors">MOTM Technologies</a></span></div><div class="hidden md:flex items-center gap-0.5"><a href="/" class="px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors
+                      text-[#cd3e2d] bg-[rgba(205,62,45,0.07)]">Home</a><button class="flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors select-none
+                      text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]">Services<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-3 h-3 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><button class="flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors select-none
+                      text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]">Industries<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-3 h-3 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><button class="flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors select-none
+                      text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]">Resources<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-3 h-3 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><button class="flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors select-none
+                      text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]">About<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down w-3 h-3 transition-transform duration-200" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><a href="/contact" class="px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors
+                      text-[#1a1a1a] hover:text-[#cd3e2d] hover:bg-[rgba(205,62,45,0.05)]">Contact</a></div><div class="flex items-center gap-2 shrink-0"><button type="button" class="hidden md:inline-flex btn-primary !px-4 !py-2 !text-sm whitespace-nowrap">Get a B2B Pipeline</button><button class="md:hidden text-[#1a1a1a] p-1.5" aria-label="Open menu" data-testid="button-menu-open"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu w-5 h-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></div></div></nav>
+<main class="pseo-generated-content prose">
+  <header class="pseo-hero">
+    <div class="pseo-hero-meta">
+      <span class="pseo-category-pill">Landing</span>
+      <span class="pseo-hero-metaitem">7 min read</span>
+      <span class="pseo-hero-metaitem">September 12, 2026</span>
+    </div>
     <h1>Industrial Sales Process</h1>
-  </div>
+  </header>
+  <div class="pseo-layout-shell"><div class="pseo-layout pseo-layout--left">
+  <aside class="pseo-aside"><nav class="pseo-toc-nav" aria-label="On this page"><p class="pseo-toc-title">On this page</p><ol><li><a href="/industrial-sales-process#what-is-an-industrial-sales-process">What Is an Industrial Sales Process?</a></li><li><a href="/industrial-sales-process#which-stages-should-an-industrial-sales-team-track">Which Stages Should an Industrial Sales Team Track?</a></li><li><a href="/industrial-sales-process#how-should-each-stage-be-executed">How Should Each Stage Be Executed?</a></li><li><a href="/industrial-sales-process#who-owns-each-part-of-the-process">Who Owns Each Part of the Process?</a></li><li><a href="/industrial-sales-process#how-should-pipeline-health-and-forecast-accuracy-be-measured">How Should Pipeline Health and Forecast Accuracy Be Measured?</a></li><li><a href="/industrial-sales-process#where-do-industrial-sales-processes-commonly-break-down">Where Do Industrial Sales Processes Commonly Break Down?</a></li></ol></nav><div class="pseo-aside-cta"><a class="pseo-aside-cta-button" href="/contact">Build a More Repeatable Industrial Sales Engine</a></div></aside>
+  <div class="pseo-main">
   <section class="pseo-section">
-<h2>What Is an Industrial Sales Process?</h2>
+<h2 id="what-is-an-industrial-sales-process">What Is an Industrial Sales Process?</h2>
 <p>An <strong>industrial sales process</strong> is a repeatable sequence for moving a target account from prospecting through qualification, technical and commercial evaluation, purchase, implementation, and post-sale development. It creates a shared operating model for complex, multi-stakeholder buying journeys.</p>
 <p>Unlike a simple list of sales activities, the industrial B2B sales process coordinates buyer actions, seller responsibilities, required evidence, and decision gates at each stage:</p>
 <ol>
@@ -81,7 +125,7 @@
 </ol>
 </section>
 <section class="pseo-section">
-<h2>Which Stages Should an Industrial Sales Team Track?</h2>
+<h2 id="which-stages-should-an-industrial-sales-team-track">Which Stages Should an Industrial Sales Team Track?</h2>
 <p>Use observable buyer evidence to govern sales pipeline management. Opportunities advance only when the exit criterion is satisfied, not simply because the seller completed an activity.</p>
 
 <table>
@@ -167,7 +211,7 @@
 <p>A sent proposal records seller activity. Buyer confirmation of evaluation, stakeholders, approvals, and next steps demonstrates genuine progress through the industrial sales cycle.</p>
 </section>
 <section class="pseo-section">
-<h2>How Should Each Stage Be Executed?</h2>
+<h2 id="how-should-each-stage-be-executed">How Should Each Stage Be Executed?</h2>
 <p>Adapt execution to deal complexity, buying roles, technical risk, and procurement requirements, but keep each industrial sales process stage and its exit criteria consistent.</p>
 <ul>
  <li><strong>Target and qualify:</strong> Select fitting accounts, identify likely stakeholders, confirm need, authority, timing, and commercial potential before advancing.</li>
@@ -199,7 +243,7 @@
 <p>Account development begins only after delivery demonstrates value. In each review, assess relevant needs across other sites, applications, products, services, and stakeholders, rather than assuming a cross-sell. For example, successful equipment acceptance might reveal the same maintenance bottleneck at another plant, creating a qualified next conversation.</p>
 </section>
 <section class="pseo-section">
-<h2>Who Owns Each Part of the Process?</h2>
+<h2 id="who-owns-each-part-of-the-process">Who Owns Each Part of the Process?</h2>
 <p>Titles vary, but every stage in the industrial sales process needs one accountable owner and named contributors.</p>
 
 <table>
@@ -225,7 +269,7 @@
 <p>At each handoff, record meeting notes, CRM updates, technical documents, commitments, risks, and next actions. For complex opportunities, use a responsible, accountable, consulted, and informed model.</p>
 </section>
 <section class="pseo-section">
-<h2>How Should Pipeline Health and Forecast Accuracy Be Measured?</h2>
+<h2 id="how-should-pipeline-health-and-forecast-accuracy-be-measured">How Should Pipeline Health and Forecast Accuracy Be Measured?</h2>
 <p>For sound sales pipeline management, track opportunity count and value by stage, conversion rate, average days in stage, total industrial sales cycle length, win rate, loss reasons, next-step coverage, and pipeline created by source.</p>
 
 <p><strong>Stage conversion rate</strong> equals opportunities entering the next stage divided by opportunities eligible to advance from the prior stage during the reporting period. For example, if 8 of 20 eligible opportunities advance, conversion is 40%.</p>
@@ -235,7 +279,7 @@
 <p>Define cycle length consistently, such as qualified opportunity creation to closed won, and report both endpoints. Base sales forecasting on verified stage evidence, buyer-confirmed dates, risks, and historical conversions, not seller confidence alone. When volumes permit, segment results by product, market, deal size, account type, and sales motion.</p>
 </section>
 <section class="pseo-section">
-<h2>Where Do Industrial Sales Processes Commonly Break Down?</h2>
+<h2 id="where-do-industrial-sales-processes-commonly-break-down">Where Do Industrial Sales Processes Commonly Break Down?</h2>
 <table>
  <thead>
  <tr><th>Bottleneck</th><th>Warning sign</th><th>Likely cause</th><th>Correction</th><th>Control metric</th></tr>
@@ -251,27 +295,27 @@
 <p>Review stalled opportunities by evidence gap, not seller update. Coach from recorded loss reasons and test one stage change at a time. <strong>Diagnostic example:</strong> repeated proposal revisions indicate incomplete discovery or procurement mapping. Stricter lead qualification may shrink pipeline volume while improving quality, so evaluate both volume and conversion.</p>
 </section>
   
-    <section class="pseo-faq">
+    <section class="pseo-faq" aria-label="Frequently Asked Questions">
       <h2>Frequently Asked Questions</h2>
       
-      <details class="faq-item">
+      <details class="pseo-faq-item">
         <summary><strong>How long does an industrial sales cycle usually take?</strong></summary>
-        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 1.25rem !important;">Industrial sales cycles vary widely based on product complexity, order value, customization, technical validation, procurement requirements, capital approval, and the number of stakeholders involved. Instead of relying on a universal average, track the median cycle and time spent in each stage for comparable deals, and use external benchmarks only when they match your sector and deal type.</p></div>
+        <div class="pseo-faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 1.25rem !important;">Industrial sales cycles vary widely based on product complexity, order value, customization, technical validation, procurement requirements, capital approval, and the number of stakeholders involved. Instead of relying on a universal average, track the median cycle and time spent in each stage for comparable deals, and use external benchmarks only when they match your sector and deal type.</p></div>
       </details>
 
-      <details class="faq-item">
+      <details class="pseo-faq-item">
         <summary><strong>What information should be recorded in a CRM for industrial sales?</strong></summary>
-        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 1.25rem !important;">Record the minimum information needed to manage deal progression: account fit, application, business problem, technical requirements, stakeholders, decision criteria, approval process, estimated value, target timing, stage evidence, risks, next action, action owner, and follow-up date. Prioritize accurate, consistently updated data over excessive fields that add administrative work without improving sales execution.</p></div>
+        <div class="pseo-faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 1.25rem !important;">Record the minimum information needed to manage deal progression: account fit, application, business problem, technical requirements, stakeholders, decision criteria, approval process, estimated value, target timing, stage evidence, risks, next action, action owner, and follow-up date. Prioritize accurate, consistently updated data over excessive fields that add administrative work without improving sales execution.</p></div>
       </details>
 
-      <details class="faq-item">
+      <details class="pseo-faq-item">
         <summary><strong>How often should an industrial sales pipeline be reviewed?</strong></summary>
-        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 1.25rem !important;">Review an industrial sales pipeline weekly, adjusting the cadence for opportunity volume and sales cycle length, then conduct a broader monthly analysis of conversion rates, deal aging, losses, and forecast accuracy. Deal reviews should close evidence gaps, test next steps, and assign clear actions rather than simply collect status updates.</p></div>
+        <div class="pseo-faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 1.25rem !important;">Review an industrial sales pipeline weekly, adjusting the cadence for opportunity volume and sales cycle length, then conduct a broader monthly analysis of conversion rates, deal aging, losses, and forecast accuracy. Deal reviews should close evidence gaps, test next steps, and assign clear actions rather than simply collect status updates.</p></div>
       </details>
 
-      <details class="faq-item">
+      <details class="pseo-faq-item">
         <summary><strong>When should sales engineers join an industrial sales opportunity?</strong></summary>
-        <div class="faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 1.25rem !important;">Sales engineers should join when feasibility, integration, application risk, compliance, or buyer engineering requirements become material to the opportunity. Define qualification triggers for their involvement so they can establish technical credibility early without consuming specialist resources before the opportunity is sufficiently qualified.</p></div>
+        <div class="pseo-faq-answer"><p style="font-size:1.125rem !important;line-height:1.75 !important;margin:0 0 1.25rem !important;">Sales engineers should join when feasibility, integration, application risk, compliance, or buyer engineering requirements become material to the opportunity. Define qualification triggers for their involvement so they can establish technical credibility early without consuming specialist resources before the opportunity is sufficiently qualified.</p></div>
       </details>
     </section>
   
@@ -286,6 +330,8 @@
       <p>MOTSB2B provides B2B growth and sales execution services for industrial businesses. Talk with the team about improving prospecting, qualification, opportunity progression, and consistent sales follow-up.</p>
       <a class="pseo-cta-button" href="/">Learn more</a>
     </section>
+  </div></div></div>
 </main>
+<footer class="w-full relative overflow-hidden" style="background: rgb(13, 13, 13);"><div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(70% 60% at 0% 100%, rgba(205, 62, 45, 0.07) 0%, transparent 70%), radial-gradient(40% 40% at 100% 0%, rgba(226, 108, 73, 0.04) 0%, transparent 60%);"></div><div class="w-full h-[3px]" aria-hidden="true" style="background: linear-gradient(90deg, rgb(205, 62, 45) 0%, rgb(226, 108, 73) 50%, rgb(205, 62, 45) 100%);"></div><div class="relative max-w-7xl mx-auto px-6 pt-16 pb-10"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] gap-10 lg:gap-8 mb-14"><div class="flex flex-col gap-6"><a aria-label="MOTSB2B — Home" href="/" class="w-fit"><span class="font-sans font-bold text-2xl tracking-tight leading-none select-none"><span style="background-image: linear-gradient(135deg, rgb(205, 62, 45) 30%, rgb(226, 108, 73) 70%); background-clip: text; -webkit-text-fill-color: transparent;">MOTS</span><span class="text-white/45 font-light">B2B</span></span></a><p class="text-sm text-white/55 leading-relaxed max-w-[260px]">B2B Lead Generation, Appointment Setting &amp; Sales Execution for Indian engineering and industrial businesses.</p><div class="border-t border-white/8 pt-5"><div class="flex items-start gap-2.5 mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin w-3.5 h-3.5 text-white/30 shrink-0 mt-0.5" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><address class="not-italic text-xs text-white/40 leading-relaxed">Beside Mahindra Showroom, First Floor<br>Reality Warehousing Pvt Ltd<br>Gat No.-1337/1, Pune-Nagar Road<br>Wagholi, Pune – 412207</address></div><div class="rounded-lg overflow-hidden border border-white/8 mt-3"></div></div><div class="flex items-center gap-2"><a href="https://in.linkedin.com/company/mot-marketings" target="_blank" rel="noopener noreferrer" aria-label="MOTSB2B on LinkedIn" class="w-8 h-8 rounded-full border border-white/12 flex items-center justify-center text-white/40 hover:text-white hover:border-white/35 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin w-3.5 h-3.5" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a><a href="https://www.instagram.com/we_are_motm?igsh=MXR1ZTl4eXptbmN5aQ==&amp;igsi=MXR1ZTl4eXptbmN5aQ==" target="_blank" rel="noopener noreferrer" aria-label="MOTSB2B on Instagram" class="w-8 h-8 rounded-full border border-white/12 flex items-center justify-center text-white/40 hover:text-white hover:border-white/35 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram w-3.5 h-3.5" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a><a href="https://www.facebook.com/motmtechnologies?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" aria-label="MOTSB2B on Facebook" class="w-8 h-8 rounded-full border border-white/12 flex items-center justify-center text-white/40 hover:text-white hover:border-white/35 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-facebook w-3.5 h-3.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a><a href="https://x.com/motsb2b" target="_blank" rel="noopener noreferrer" aria-label="MOTSB2B on X" class="w-8 h-8 rounded-full border border-white/12 flex items-center justify-center text-white/40 hover:text-white hover:border-white/35 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-twitter w-3.5 h-3.5" aria-hidden="true"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></a></div></div><div><div class="flex items-center gap-2 mb-5"><span class="w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true" style="background: linear-gradient(135deg, rgb(205, 62, 45) 30%, rgb(226, 108, 73) 70%);"></span><h3 class="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/40">Services</h3></div><nav aria-label="Services navigation"><ul class="flex flex-col gap-2.5"><li><a href="/services/b2b-lead-generation" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>B2B Lead Generation</a></li><li><a href="/services/b2b-appointment-setting" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>B2B Appointment Setting</a></li><li><a href="/services/account-based-marketing" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Account-Based Marketing</a></li><li><a href="/services/sales-outsourcing" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Sales Outsourcing</a></li><li><a href="/services/market-research-account-mapping" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Market Research</a></li><li><a href="/services/digital-visibility-authority" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Digital Visibility</a></li></ul></nav></div><div><div class="flex items-center gap-2 mb-5"><span class="w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true" style="background: linear-gradient(135deg, rgb(205, 62, 45) 30%, rgb(226, 108, 73) 70%);"></span><h3 class="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/40">Company</h3></div><nav aria-label="Company navigation"><ul class="flex flex-col gap-2.5"><li><a href="/industries" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Industries</a></li><li><a href="/resources/case-studies" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Case Studies</a></li><li><a href="/resources/model-comparison" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Model Comparison</a></li><li><a href="/resources/insights" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Insights</a></li><li><a href="/about/our-team" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Our Team</a></li><li><a href="/contact" class="group flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors w-fit"><span class="w-1 h-px bg-white/20 group-hover:w-3 group-hover:bg-[#e26c49] transition-all duration-200" aria-hidden="true"></span>Contact</a></li></ul></nav></div><div><div class="flex items-center gap-2 mb-5"><span class="w-1.5 h-1.5 rounded-full shrink-0" aria-hidden="true" style="background: linear-gradient(135deg, rgb(205, 62, 45) 30%, rgb(226, 108, 73) 70%);"></span><h3 class="text-[10px] font-semibold tracking-[0.18em] uppercase text-white/40">Get in Touch</h3></div><div class="flex flex-col gap-5"><div><p class="text-[10px] text-white/30 uppercase tracking-wider mb-2">Email</p><a href="mailto:hello@motm.tech" class="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors group"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail w-3.5 h-3.5 text-white/30 group-hover:text-[#e26c49] transition-colors shrink-0" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>hello@motm.tech</a></div><div><p class="text-[10px] text-white/30 uppercase tracking-wider mb-2">Phone</p><a href="tel:+918885831688" class="flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors group"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone w-3.5 h-3.5 text-white/30 group-hover:text-[#e26c49] transition-colors shrink-0" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>+91 88858 31688</a></div><div class="pt-1"><button type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-md border transition-colors" style="color: rgb(226, 108, 73); border-color: rgba(226, 108, 73, 0.28);">Start a conversation →</button></div><div class="pt-2 border-t border-white/8"><p class="text-[11px] text-white/28">A brand under <a href="https://motm.tech" target="_blank" rel="noopener noreferrer" class="text-white/45 hover:text-white/75 transition-colors underline-offset-2 hover:underline">MOTM Technologies</a></p></div></div></div></div><div class="border-t border-white/[0.07] pt-7 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[11px] text-white/25"><p>© 2026 MOTSB2B · MOTM Technologies Pvt Ltd. All rights reserved.</p><div class="flex items-center gap-4"><a href="/terms" class="hover:text-white/55 transition-colors">Terms of Use</a><a href="/privacy" class="hover:text-white/55 transition-colors">Privacy Policy</a><p class="font-mono tracking-wide">Wagholi, Pune — India</p></div></div></div></footer>
 </body>
 </html>
