@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-for-capital-equipment-companies-in-chennai",
+    title: "account-based marketing services for capital equipment companies in Chennai",
+    excerpt: "Account-based marketing services for capital equipment companies in Chennai, focused on named accounts, buying committees, outreach, and sales coordination.",
+    date: "2026-10-21",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-brick-manufacturers-in-pune",
     title: "B2B lead generation services for brick manufacturers in Pune",
     excerpt: "B2B lead generation services for brick manufacturers in Pune, focused on contractors, dealers, infrastructure buyers, qualification, and handoff.",
