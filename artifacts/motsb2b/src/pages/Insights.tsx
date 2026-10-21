@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-for-edtech-companies-in-hyderabad",
+    title: "B2B appointment setting services for edtech companies in Hyderabad",
+    excerpt: "B2B appointment setting services for edtech companies in Hyderabad, with account mapping, buyer qualification, demo booking, and confirmation.",
+    date: "2026-10-21",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-gujarat",
     title: "B2B appointment setting services in Gujarat",
     excerpt: "B2B appointment setting services in Gujarat for industrial teams seeking qualified meetings, clear sales handoffs, and target account outreach.",
