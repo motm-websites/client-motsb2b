@@ -109,6 +109,7 @@ import B2bLeadGenerationServicesForBrickManufacturersInPunePage from '@/pages/B2
 import AccountBasedMarketingServicesForCapitalEquipmentCompaniesInChennaiPage from '@/pages/AccountBasedMarketingServicesForCapitalEquipmentCompaniesInChennaiPage';
 import B2bLeadGenerationServicesForSteelCompaniesInHyderabadPage from '@/pages/B2bLeadGenerationServicesForSteelCompaniesInHyderabadPage';
 import DigitalVisibilityAndAuthoritySupportFor3plCompaniesInMumbaiPage from '@/pages/DigitalVisibilityAndAuthoritySupportFor3plCompaniesInMumbaiPage';
+import AccountBasedMarketingServicesForGeofencingCompaniesInCoimbatorePage from '@/pages/AccountBasedMarketingServicesForGeofencingCompaniesInCoimbatorePage';
 
 const queryClient = new QueryClient();
 
@@ -266,6 +267,7 @@ function Router() {
             <Route path="/account-based-marketing-services-for-capital-equipment-companies-in-chennai" component={AccountBasedMarketingServicesForCapitalEquipmentCompaniesInChennaiPage} />
             <Route path="/b2b-lead-generation-services-for-steel-companies-in-hyderabad" component={B2bLeadGenerationServicesForSteelCompaniesInHyderabadPage} />
             <Route path="/digital-visibility-and-authority-support-for-3pl-companies-in-mumbai" component={DigitalVisibilityAndAuthoritySupportFor3plCompaniesInMumbaiPage} />
+            <Route path="/account-based-marketing-services-for-geofencing-companies-in-coimbatore" component={AccountBasedMarketingServicesForGeofencingCompaniesInCoimbatorePage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
