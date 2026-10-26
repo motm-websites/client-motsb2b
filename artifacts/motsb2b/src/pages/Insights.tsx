@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-for-3pl-companies-in-mumbai",
+    title: "digital visibility and authority support for 3PL companies in Mumbai",
+    excerpt: "Digital visibility and authority support for 3PL companies in Mumbai, with a practical framework for reaching logistics decision-makers and earning trust.",
+    date: "2026-10-26",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-steel-companies-in-hyderabad",
     title: "B2B lead generation services for steel companies in Hyderabad",
     excerpt: "MOTSB2B provides B2B lead generation services for steel companies in Hyderabad, from account mapping and outreach to qualified sales conversations.",
