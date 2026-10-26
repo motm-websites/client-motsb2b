@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-mapping-services-for-transportation-companies-in-visakhapatnam",
+    title: "account mapping services for transportation companies in Visakhapatnam",
+    excerpt: "MOTSB2B provides account mapping services for transportation companies in Visakhapatnam, mapping buyers, committees, and relationship paths.",
+    date: "2026-10-26",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-based-marketing-services-for-geofencing-companies-in-coimbatore",
     title: "account-based marketing services for geofencing companies in Coimbatore",
     excerpt: "Account-based marketing services for geofencing companies in Coimbatore, focused on target accounts, buying committees, and qualified B2B meetings.",
