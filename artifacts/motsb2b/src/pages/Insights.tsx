@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-for-water-treatment-companies-in-kolkata",
+    title: "sales outsourcing services for water treatment companies in Kolkata",
+    excerpt: "Sales outsourcing services for water treatment companies in Kolkata, with targeted prospecting, account outreach, and pipeline support.",
+    date: "2026-10-26",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-mapping-services-for-transportation-companies-in-visakhapatnam",
     title: "account mapping services for transportation companies in Visakhapatnam",
     excerpt: "MOTSB2B provides account mapping services for transportation companies in Visakhapatnam, mapping buyers, committees, and relationship paths.",
