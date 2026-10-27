@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-for-logistics-companies-in-uae",
+    title: "account-based marketing services for logistics companies in UAE",
+    excerpt: "Explore account-based marketing services for logistics companies in UAE, covering account selection, outreach stages, sales alignment, and measurement.",
+    date: "2026-10-27",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-mapping-services-for-healthcare-companies-in-switzerland",
     title: "account mapping services for healthcare companies in Switzerland",
     excerpt: "Account mapping services for healthcare companies in Switzerland, covering buying committees, stakeholder relationships, target accounts, and priorities.",
