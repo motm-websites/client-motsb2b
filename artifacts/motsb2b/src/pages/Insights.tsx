@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-mapping-services-for-healthcare-companies-in-switzerland",
+    title: "account mapping services for healthcare companies in Switzerland",
+    excerpt: "Account mapping services for healthcare companies in Switzerland, covering buying committees, stakeholder relationships, target accounts, and priorities.",
+    date: "2026-10-27",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-for-water-treatment-companies-in-kolkata",
     title: "sales outsourcing services for water treatment companies in Kolkata",
     excerpt: "Sales outsourcing services for water treatment companies in Kolkata, with targeted prospecting, account outreach, and pipeline support.",

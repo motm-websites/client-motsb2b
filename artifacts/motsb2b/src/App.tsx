@@ -112,6 +112,7 @@ import DigitalVisibilityAndAuthoritySupportFor3plCompaniesInMumbaiPage from '@/p
 import AccountBasedMarketingServicesForGeofencingCompaniesInCoimbatorePage from '@/pages/AccountBasedMarketingServicesForGeofencingCompaniesInCoimbatorePage';
 import AccountMappingServicesForTransportationCompaniesInVisakhapatnamPage from '@/pages/AccountMappingServicesForTransportationCompaniesInVisakhapatnamPage';
 import SalesOutsourcingServicesForWaterTreatmentCompaniesInKolkataPage from '@/pages/SalesOutsourcingServicesForWaterTreatmentCompaniesInKolkataPage';
+import AccountMappingServicesForHealthcareCompaniesInSwitzerlandPage from '@/pages/AccountMappingServicesForHealthcareCompaniesInSwitzerlandPage';
 
 const queryClient = new QueryClient();
 
@@ -272,6 +273,7 @@ function Router() {
             <Route path="/account-based-marketing-services-for-geofencing-companies-in-coimbatore" component={AccountBasedMarketingServicesForGeofencingCompaniesInCoimbatorePage} />
             <Route path="/account-mapping-services-for-transportation-companies-in-visakhapatnam" component={AccountMappingServicesForTransportationCompaniesInVisakhapatnamPage} />
             <Route path="/sales-outsourcing-services-for-water-treatment-companies-in-kolkata" component={SalesOutsourcingServicesForWaterTreatmentCompaniesInKolkataPage} />
+            <Route path="/account-mapping-services-for-healthcare-companies-in-switzerland" component={AccountMappingServicesForHealthcareCompaniesInSwitzerlandPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
