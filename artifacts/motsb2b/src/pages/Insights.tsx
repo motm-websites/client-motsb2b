@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-in-saudi-arabia",
+    title: "B2B lead generation services in Saudi Arabia",
+    excerpt: "B2B lead generation services in Saudi Arabia for industrial teams, including account research, bilingual outreach, qualification and reporting.",
+    date: "2026-10-27",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-based-marketing-services-for-logistics-companies-in-uae",
     title: "account-based marketing services for logistics companies in UAE",
     excerpt: "Explore account-based marketing services for logistics companies in UAE, covering account selection, outreach stages, sales alignment, and measurement.",
