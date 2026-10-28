@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-medtech-companies-in-europe",
+    title: "market research and account mapping services for medtech companies in Europe",
+    excerpt: "Market research and account mapping services for medtech companies in Europe, including segmentation, buyer mapping, account prioritization, and commercial intelligence.",
+    date: "2026-10-28",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-for-3pl-companies-in-uae",
     title: "B2B appointment setting services for 3PL companies in UAE",
     excerpt: "B2B appointment setting services for 3PL companies in UAE, covering target accounts, qualification, outreach and sales-ready meetings.",
