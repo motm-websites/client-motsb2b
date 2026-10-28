@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-telecom-companies-in-canada",
+    title: "B2B lead generation services for telecom companies in Canada",
+    excerpt: "B2B lead generation services for telecom companies in Canada, covering account selection, qualification, outreach, and buyer considerations.",
+    date: "2026-10-28",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-mapping-services-in-gujarat",
     title: "account mapping services in Gujarat",
     excerpt: "Account mapping services in Gujarat for industrial B2B teams needing target accounts, buying committee research, prioritization, and sales planning.",
