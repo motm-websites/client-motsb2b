@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-for-3pl-companies-in-uae",
+    title: "B2B appointment setting services for 3PL companies in UAE",
+    excerpt: "B2B appointment setting services for 3PL companies in UAE, covering target accounts, qualification, outreach and sales-ready meetings.",
+    date: "2026-10-28",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-karnataka",
     title: "sales outsourcing services in Karnataka",
     excerpt: "Explore sales outsourcing services in Karnataka for B2B prospecting, pipeline development, sales handoff, and flexible outbound execution.",
