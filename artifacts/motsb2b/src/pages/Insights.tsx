@@ -40,7 +40,7 @@ export const posts: Post[] = [
   {
     slug: "account-mapping-services-in-gujarat",
     title: "account mapping services in Gujarat",
-    excerpt: "Account mapping services in Gujarat for industrial B2B teams needing target accounts, buying committee research, prioritization, and sales planning.",
+    excerpt: "Account mapping services in Gujarat for industrial B2B teams: identify target firms, map buying committees, prioritize accounts, and plan outreach.",
     date: "2026-10-28",
     category: "Landing",
     readTime: "6 min",
