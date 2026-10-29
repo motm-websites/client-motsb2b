@@ -126,6 +126,7 @@ import B2bLeadGenerationServicesForAutomotiveCompaniesInGermanyPage from '@/page
 import B2bAppointmentSettingServicesInTelanganaPage from '@/pages/B2bAppointmentSettingServicesInTelanganaPage';
 import AccountMappingServicesInAndhraPradeshPage from '@/pages/AccountMappingServicesInAndhraPradeshPage';
 import SalesOutsourcingServicesForTextileCompaniesInPunePage from '@/pages/SalesOutsourcingServicesForTextileCompaniesInPunePage';
+import MarketResearchAndAccountMappingServicesForTelecomCompaniesInCanadaPage from '@/pages/MarketResearchAndAccountMappingServicesForTelecomCompaniesInCanadaPage';
 
 const queryClient = new QueryClient();
 
@@ -300,6 +301,7 @@ function Router() {
             <Route path="/b2b-appointment-setting-services-in-telangana" component={B2bAppointmentSettingServicesInTelanganaPage} />
             <Route path="/account-mapping-services-in-andhra-pradesh" component={AccountMappingServicesInAndhraPradeshPage} />
             <Route path="/sales-outsourcing-services-for-textile-companies-in-pune" component={SalesOutsourcingServicesForTextileCompaniesInPunePage} />
+            <Route path="/market-research-and-account-mapping-services-for-telecom-companies-in-canada" component={MarketResearchAndAccountMappingServicesForTelecomCompaniesInCanadaPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

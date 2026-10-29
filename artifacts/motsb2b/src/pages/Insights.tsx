@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-telecom-companies-in-canada",
+    title: "market research and account mapping services for telecom companies in Canada",
+    excerpt: "Market research and account mapping services for telecom companies in Canada, built to prioritize accounts, buying groups, and B2B growth opportunities.",
+    date: "2026-10-29",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-for-textile-companies-in-pune",
     title: "sales outsourcing services for textile companies in Pune",
     excerpt: "Sales outsourcing services for textile companies in Pune, covering buyer targeting, lead qualification, distributor development, and B2B sales execution.",
