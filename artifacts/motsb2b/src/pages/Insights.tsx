@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-mapping-services-in-andhra-pradesh",
+    title: "account mapping services in Andhra Pradesh",
+    excerpt: "Account mapping services in Andhra Pradesh for industrial B2B teams, covering target accounts, buyer mapping, research, and sales planning.",
+    date: "2026-10-29",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-telangana",
     title: "B2B appointment setting services in Telangana",
     excerpt: "B2B appointment setting services in Telangana for engineering and industrial firms. Learn how MOTSB2B qualifies, schedules, and hands off sales meetings.",
