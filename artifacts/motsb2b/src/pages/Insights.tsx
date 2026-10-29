@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-in-telangana",
+    title: "B2B appointment setting services in Telangana",
+    excerpt: "B2B appointment setting services in Telangana for engineering and industrial firms. Learn how MOTSB2B qualifies, schedules, and hands off sales meetings.",
+    date: "2026-10-29",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-automotive-companies-in-germany",
     title: "B2B lead generation services for automotive companies in Germany",
     excerpt: "B2B lead generation services for automotive companies in Germany: target accounts, qualified outreach, and sales-ready meetings for complex buyers.",
