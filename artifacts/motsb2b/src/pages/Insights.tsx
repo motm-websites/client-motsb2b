@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-for-textile-companies-in-pune",
+    title: "sales outsourcing services for textile companies in Pune",
+    excerpt: "Sales outsourcing services for textile companies in Pune, covering buyer targeting, lead qualification, distributor development, and B2B sales execution.",
+    date: "2026-10-29",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-mapping-services-in-andhra-pradesh",
     title: "account mapping services in Andhra Pradesh",
     excerpt: "Account mapping services in Andhra Pradesh for industrial B2B teams, covering target accounts, buyer mapping, research, and sales planning.",
