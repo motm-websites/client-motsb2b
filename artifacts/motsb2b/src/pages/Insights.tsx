@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-textile-companies-in-turkey",
+    title: "B2B lead generation services for textile companies in Turkey",
+    excerpt: "MOTSB2B provides B2B lead generation services for textile companies in Turkey, using buyer segmentation, account mapping, and qualification.",
+    date: "2026-10-30",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-for-packaging-companies-in-australia",
     title: "digital visibility and authority support for packaging companies in Australia",
     excerpt: "Digital visibility and authority support for packaging companies in Australia, built around technical expertise, buyer trust, and B2B search visibility.",
