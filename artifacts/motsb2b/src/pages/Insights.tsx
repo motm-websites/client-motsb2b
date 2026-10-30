@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-mapping-services-in-kerala",
+    title: "account mapping services in Kerala",
+    excerpt: "Account mapping services in Kerala for industrial B2B teams seeking target accounts, buying groups, decision-makers, and outreach paths.",
+    date: "2026-10-30",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-haryana",
     title: "B2B appointment setting services in Haryana",
     excerpt: "B2B appointment setting services in Haryana for industrial teams, covering qualification, outreach, scheduling, and sales handoff.",
