@@ -129,6 +129,7 @@ import SalesOutsourcingServicesForTextileCompaniesInPunePage from '@/pages/Sales
 import MarketResearchAndAccountMappingServicesForTelecomCompaniesInCanadaPage from '@/pages/MarketResearchAndAccountMappingServicesForTelecomCompaniesInCanadaPage';
 import DigitalVisibilityAndAuthoritySupportForPackagingCompaniesInAustraliaPage from '@/pages/DigitalVisibilityAndAuthoritySupportForPackagingCompaniesInAustraliaPage';
 import B2bLeadGenerationServicesForTextileCompaniesInTurkeyPage from '@/pages/B2bLeadGenerationServicesForTextileCompaniesInTurkeyPage';
+import SalesOutsourcingServicesForIndustrialCompaniesInNewZealandPage from '@/pages/SalesOutsourcingServicesForIndustrialCompaniesInNewZealandPage';
 
 const queryClient = new QueryClient();
 
@@ -306,6 +307,7 @@ function Router() {
             <Route path="/market-research-and-account-mapping-services-for-telecom-companies-in-canada" component={MarketResearchAndAccountMappingServicesForTelecomCompaniesInCanadaPage} />
             <Route path="/digital-visibility-and-authority-support-for-packaging-companies-in-australia" component={DigitalVisibilityAndAuthoritySupportForPackagingCompaniesInAustraliaPage} />
             <Route path="/b2b-lead-generation-services-for-textile-companies-in-turkey" component={B2bLeadGenerationServicesForTextileCompaniesInTurkeyPage} />
+            <Route path="/sales-outsourcing-services-for-industrial-companies-in-new-zealand" component={SalesOutsourcingServicesForIndustrialCompaniesInNewZealandPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

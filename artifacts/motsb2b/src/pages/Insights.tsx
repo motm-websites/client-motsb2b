@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-for-industrial-companies-in-new-zealand",
+    title: "sales outsourcing services for industrial companies in New Zealand",
+    excerpt: "Explore sales outsourcing services for industrial companies in New Zealand, including prospecting, pipeline development, outreach, and sales execution.",
+    date: "2026-10-30",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-textile-companies-in-turkey",
     title: "B2B lead generation services for textile companies in Turkey",
     excerpt: "MOTSB2B provides B2B lead generation services for textile companies in Turkey, using buyer segmentation, account mapping, and qualification.",
