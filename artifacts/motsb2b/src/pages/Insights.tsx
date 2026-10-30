@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-for-packaging-companies-in-australia",
+    title: "digital visibility and authority support for packaging companies in Australia",
+    excerpt: "Digital visibility and authority support for packaging companies in Australia, built around technical expertise, buyer trust, and B2B search visibility.",
+    date: "2026-10-30",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-telecom-companies-in-canada",
     title: "market research and account mapping services for telecom companies in Canada",
     excerpt: "Market research and account mapping services for telecom companies in Canada, built to prioritize accounts, buying groups, and B2B growth opportunities.",
