@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-market-research-services-in-hyderabad",
+    title: "B2B market research services in Hyderabad",
+    excerpt: "B2B market research services in Hyderabad for industrial firms: map markets, assess competitors, define ICPs, and prioritize sales accounts.",
+    date: "2026-11-02",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-mapping-services-in-kerala",
     title: "account mapping services in Kerala",
     excerpt: "Account mapping services in Kerala for industrial B2B teams seeking target accounts, buying groups, decision-makers, and outreach paths.",
