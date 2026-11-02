@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-in-tamil-nadu",
+    title: "B2B lead generation services in Tamil Nadu",
+    excerpt: "B2B lead generation services in Tamil Nadu for industrial firms, from account research and outreach to qualified lead delivery.",
+    date: "2026-11-02",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-gurugram",
     title: "B2B appointment setting services in Gurugram",
     excerpt: "B2B appointment setting services in Gurugram for industrial sales teams seeking qualified decision-makers, validated interest, and booked meetings.",
