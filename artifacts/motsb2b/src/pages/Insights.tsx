@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-in-gurugram",
+    title: "B2B appointment setting services in Gurugram",
+    excerpt: "B2B appointment setting services in Gurugram for industrial sales teams seeking qualified decision-makers, validated interest, and booked meetings.",
+    date: "2026-11-02",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-market-research-services-in-hyderabad",
     title: "B2B market research services in Hyderabad",
     excerpt: "B2B market research services in Hyderabad for industrial firms: map markets, assess competitors, define ICPs, and prioritize sales accounts.",
