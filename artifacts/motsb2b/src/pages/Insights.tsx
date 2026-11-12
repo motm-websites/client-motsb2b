@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-services-in-madhya-pradesh",
+    title: "market research services in Madhya Pradesh",
+    excerpt: "Explore market research services in Madhya Pradesh for B2B firms, including market sizing, buyer research, competitor analysis and account mapping.",
+    date: "2026-11-12",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-kerala",
     title: "sales outsourcing services in Kerala",
     excerpt: "Explore sales outsourcing services in Kerala for industrial B2B teams, including prospecting, follow-up, pipeline development, and sales support.",

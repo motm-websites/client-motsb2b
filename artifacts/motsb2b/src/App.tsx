@@ -140,6 +140,7 @@ import B2bSalesOutsourcingServicesInWestBengalPage from '@/pages/B2bSalesOutsour
 import B2bAppointmentSettingServicesInGangtokPage from '@/pages/B2bAppointmentSettingServicesInGangtokPage';
 import B2bLeadGenerationServicesInAndhraPradeshPage from '@/pages/B2bLeadGenerationServicesInAndhraPradeshPage';
 import SalesOutsourcingServicesInKeralaPage from '@/pages/SalesOutsourcingServicesInKeralaPage';
+import MarketResearchServicesInMadhyaPradeshPage from '@/pages/MarketResearchServicesInMadhyaPradeshPage';
 
 const queryClient = new QueryClient();
 
@@ -328,6 +329,7 @@ function Router() {
             <Route path="/b2b-appointment-setting-services-in-gangtok" component={B2bAppointmentSettingServicesInGangtokPage} />
             <Route path="/b2b-lead-generation-services-in-andhra-pradesh" component={B2bLeadGenerationServicesInAndhraPradeshPage} />
             <Route path="/sales-outsourcing-services-in-kerala" component={SalesOutsourcingServicesInKeralaPage} />
+            <Route path="/market-research-services-in-madhya-pradesh" component={MarketResearchServicesInMadhyaPradeshPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
