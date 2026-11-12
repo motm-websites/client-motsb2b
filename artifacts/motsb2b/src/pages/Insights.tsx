@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-in-andhra-pradesh",
+    title: "B2B lead generation services in Andhra Pradesh",
+    excerpt: "B2B lead generation services in Andhra Pradesh for industrial firms, with ICP mapping, outreach, qualification, and sales-ready opportunities.",
+    date: "2026-11-12",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-gangtok",
     title: "B2B appointment setting services in Gangtok",
     excerpt: "B2B appointment setting services in Gangtok for industrial sales teams. See how MOTSB2B qualifies decision-makers and coordinates sales-ready meetings.",
