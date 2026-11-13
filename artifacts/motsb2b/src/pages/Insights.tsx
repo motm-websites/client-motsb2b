@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-automobile-companies",
+    title: "B2B lead generation services for automobile companies",
+    excerpt: "B2B lead generation services for automobile companies help manufacturers, suppliers, dealers, and automotive tech firms qualify buyers and partners.",
+    date: "2026-11-13",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-for-polymer-industries",
     title: "B2B appointment setting services for polymer industries",
     excerpt: "B2B appointment setting services for polymer industries, built to connect polymer suppliers and processors with qualified enterprise buyers.",
