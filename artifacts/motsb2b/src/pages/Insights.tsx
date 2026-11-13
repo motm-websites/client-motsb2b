@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-mapping-services-in-navi-mumbai",
+    title: "account mapping services in Navi Mumbai",
+    excerpt: "Account mapping services in Navi Mumbai for industrial B2B teams, covering target accounts, buying committees, stakeholder maps, and prioritization.",
+    date: "2026-11-13",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-thane",
     title: "sales outsourcing services in Thane",
     excerpt: "Explore sales outsourcing services in Thane for industrial B2B prospecting, qualification, meetings, follow-up, reporting, and team handoffs.",
