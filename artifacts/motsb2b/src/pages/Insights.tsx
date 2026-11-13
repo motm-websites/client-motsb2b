@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-thane",
+    title: "sales outsourcing services in Thane",
+    excerpt: "Explore sales outsourcing services in Thane for industrial B2B prospecting, qualification, meetings, follow-up, reporting, and team handoffs.",
+    date: "2026-11-13",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-automobile-companies",
     title: "B2B lead generation services for automobile companies",
     excerpt: "B2B lead generation services for automobile companies help manufacturers, suppliers, dealers, and automotive tech firms qualify buyers and partners.",
