@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-for-polymer-industries",
+    title: "B2B appointment setting services for polymer industries",
+    excerpt: "B2B appointment setting services for polymer industries, built to connect polymer suppliers and processors with qualified enterprise buyers.",
+    date: "2026-11-13",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-services-for-agrochemical-industries",
     title: "market research services for agrochemical industries",
     excerpt: "Market research services for agrochemical industries: define segments, size demand, assess rivals and channels, then prioritize commercial opportunities.",
