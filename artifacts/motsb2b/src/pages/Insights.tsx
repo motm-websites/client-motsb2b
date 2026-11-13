@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-services-for-agrochemical-industries",
+    title: "market research services for agrochemical industries",
+    excerpt: "Market research services for agrochemical industries: define segments, size demand, assess rivals and channels, then prioritize commercial opportunities.",
+    date: "2026-11-13",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-digital-visibility-services-in-nellore",
     title: "B2B digital visibility services in Nellore",
     excerpt: "B2B digital visibility services in Nellore for industrial firms seeking stronger search presence, authority content, positioning, and buyer trust.",
