@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-in-cuddalore",
+    title: "B2B appointment setting services in Cuddalore",
+    excerpt: "B2B appointment setting services in Cuddalore for industrial firms seeking qualified decision-maker meetings and structured sales handoffs.",
+    date: "2026-11-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-mapping-services-for-refinery-industries",
     title: "account mapping services for refinery industries",
     excerpt: "Account mapping services for refinery industries help sellers map buying committees, site structures, stakeholder roles, and account-entry opportunities.",
