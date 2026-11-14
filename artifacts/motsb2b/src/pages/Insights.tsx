@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-metallurgy-companies",
+    title: "B2B lead generation services for metallurgy companies",
+    excerpt: "B2B lead generation services for metallurgy companies, built to reach OEMs, EPCs and procurement teams with qualified industrial opportunities.",
+    date: "2026-11-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-jalna",
     title: "sales outsourcing services in Jalna",
     excerpt: "Explore sales outsourcing services in Jalna for industrial B2B firms, including scope, reporting, service comparisons, and provider evaluation.",
