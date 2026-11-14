@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-mapping-services-for-refinery-industries",
+    title: "account mapping services for refinery industries",
+    excerpt: "Account mapping services for refinery industries help sellers map buying committees, site structures, stakeholder roles, and account-entry opportunities.",
+    date: "2026-11-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-metallurgy-companies",
     title: "B2B lead generation services for metallurgy companies",
     excerpt: "B2B lead generation services for metallurgy companies, built to reach OEMs, EPCs and procurement teams with qualified industrial opportunities.",
