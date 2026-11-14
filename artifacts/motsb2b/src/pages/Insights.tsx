@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-jalna",
+    title: "sales outsourcing services in Jalna",
+    excerpt: "Explore sales outsourcing services in Jalna for industrial B2B firms, including scope, reporting, service comparisons, and provider evaluation.",
+    date: "2026-11-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-mapping-services-in-navi-mumbai",
     title: "account mapping services in Navi Mumbai",
     excerpt: "Account mapping services in Navi Mumbai for industrial B2B teams, covering target accounts, buying committees, stakeholder maps, and prioritization.",
