@@ -40,7 +40,7 @@ export const posts: Post[] = [
   {
     slug: "digital-visibility-and-authority-support-in-surat",
     title: "digital visibility and authority support in Surat",
-    excerpt: "Digital visibility and authority support in Surat for industrial B2B firms, covering expertise signals, search content, and pipeline readiness.",
+    excerpt: "Digital visibility and authority support in Surat for industrial B2B firms, covering search presence, expert content, trust signals, and measurement.",
     date: "2026-11-16",
     category: "Landing",
     readTime: "6 min",
