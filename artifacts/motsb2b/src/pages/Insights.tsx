@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-andhra-pradesh",
+    title: "sales outsourcing services in Andhra Pradesh",
+    excerpt: "Explore sales outsourcing services in Andhra Pradesh for B2B prospecting, qualification, outreach, pipeline management, and meeting generation.",
+    date: "2026-11-16",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-surat",
     title: "digital visibility and authority support in Surat",
     excerpt: "Digital visibility and authority support in Surat for industrial B2B firms, covering expertise signals, search content, and pipeline readiness.",
