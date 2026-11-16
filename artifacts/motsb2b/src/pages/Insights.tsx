@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-iron-ore-companies",
+    title: "B2B lead generation services for iron ore companies",
+    excerpt: "B2B lead generation services for iron ore companies, with ICP targeting, buyer mapping, outreach and sales-ready qualification.",
+    date: "2026-11-16",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-kharagpur",
     title: "digital visibility and authority support in Kharagpur",
     excerpt: "Digital visibility and authority support in Kharagpur for B2B firms: improve service-page clarity, technical discovery, content, and trust signals.",
