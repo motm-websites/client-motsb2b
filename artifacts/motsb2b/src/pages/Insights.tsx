@@ -50,7 +50,7 @@ export const posts: Post[] = [
   {
     slug: "b2b-appointment-setting-services-in-amritsar",
     title: "B2B appointment setting services in Amritsar",
-    excerpt: "Explore B2B appointment setting services in Amritsar, including prospect qualification, outreach, meeting handoff and pipeline visibility.",
+    excerpt: "B2B appointment setting services in Amritsar for industrial companies, with target account qualification, outreach workflows, meeting criteria, and handoff.",
     date: "2026-11-16",
     category: "Landing",
     readTime: "6 min",
