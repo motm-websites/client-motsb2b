@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-hvac-companies",
+    title: "market research and account mapping services for HVAC companies",
+    excerpt: "Market research and account mapping services for HVAC companies to identify priority markets, target accounts, buying groups, and routes to market.",
+    date: "2026-11-16",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-iron-ore-companies",
     title: "B2B lead generation services for iron ore companies",
     excerpt: "B2B lead generation services for iron ore companies, with ICP targeting, buyer mapping, outreach and sales-ready qualification.",

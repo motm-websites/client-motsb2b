@@ -153,6 +153,7 @@ import AccountMappingServicesForRefineryIndustriesPage from '@/pages/AccountMapp
 import B2bAppointmentSettingServicesInCuddalorePage from '@/pages/B2bAppointmentSettingServicesInCuddalorePage';
 import DigitalVisibilityAndAuthoritySupportInKharagpurPage from '@/pages/DigitalVisibilityAndAuthoritySupportInKharagpurPage';
 import B2bLeadGenerationServicesForIronOreCompaniesPage from '@/pages/B2bLeadGenerationServicesForIronOreCompaniesPage';
+import MarketResearchAndAccountMappingServicesForHvacCompaniesPage from '@/pages/MarketResearchAndAccountMappingServicesForHvacCompaniesPage';
 
 const queryClient = new QueryClient();
 
@@ -354,6 +355,7 @@ function Router() {
             <Route path="/b2b-appointment-setting-services-in-cuddalore" component={B2bAppointmentSettingServicesInCuddalorePage} />
             <Route path="/digital-visibility-and-authority-support-in-kharagpur" component={DigitalVisibilityAndAuthoritySupportInKharagpurPage} />
             <Route path="/b2b-lead-generation-services-for-iron-ore-companies" component={B2bLeadGenerationServicesForIronOreCompaniesPage} />
+            <Route path="/market-research-and-account-mapping-services-for-hvac-companies" component={MarketResearchAndAccountMappingServicesForHvacCompaniesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
