@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-in-surat",
+    title: "digital visibility and authority support in Surat",
+    excerpt: "Digital visibility and authority support in Surat for industrial B2B firms, covering expertise signals, search content, and pipeline readiness.",
+    date: "2026-11-16",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-amritsar",
     title: "B2B appointment setting services in Amritsar",
     excerpt: "Explore B2B appointment setting services in Amritsar, including prospect qualification, outreach, meeting handoff and pipeline visibility.",
