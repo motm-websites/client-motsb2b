@@ -70,7 +70,7 @@ export const posts: Post[] = [
   {
     slug: "b2b-lead-generation-services-for-iron-ore-companies",
     title: "B2B lead generation services for iron ore companies",
-    excerpt: "B2B lead generation services for iron ore companies, with ICP targeting, buyer mapping, outreach and sales-ready qualification.",
+    excerpt: "B2B lead generation services for iron ore companies, with account mapping, buyer targeting, qualification, outreach, handoff, and reporting.",
     date: "2026-11-16",
     category: "Landing",
     readTime: "6 min",
