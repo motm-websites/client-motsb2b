@@ -30,10 +30,10 @@ export const posts: Post[] = [
   {
     slug: "sales-outsourcing-services-in-andhra-pradesh",
     title: "sales outsourcing services in Andhra Pradesh",
-    excerpt: "Explore sales outsourcing services in Andhra Pradesh for B2B prospecting, qualification, outreach, pipeline management, and meeting generation.",
+    excerpt: "Explore sales outsourcing services in Andhra Pradesh for industrial B2B firms, including scope, fit, execution structure, and pipeline oversight.",
     date: "2026-11-16",
     category: "Landing",
-    readTime: "7 min",
+    readTime: "6 min",
     icon: TrendingDown,
     image: images,
   },
