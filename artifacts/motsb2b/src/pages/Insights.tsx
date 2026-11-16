@@ -60,10 +60,10 @@ export const posts: Post[] = [
   {
     slug: "market-research-and-account-mapping-services-for-hvac-companies",
     title: "market research and account mapping services for HVAC companies",
-    excerpt: "Market research and account mapping services for HVAC companies to identify priority markets, target accounts, buying groups, and routes to market.",
+    excerpt: "Market research and account mapping services for HVAC companies, with segmentation, account scoring, buying center maps, and sales intelligence.",
     date: "2026-11-16",
     category: "Landing",
-    readTime: "7 min",
+    readTime: "6 min",
     icon: TrendingDown,
     image: images,
   },
