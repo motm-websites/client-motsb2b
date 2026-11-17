@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-indore",
+    title: "sales outsourcing services in Indore",
+    excerpt: "Sales outsourcing services in Indore for industrial B2B teams. Explore scope, fit, process, deliverables, and engagement evaluation.",
+    date: "2026-11-17",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-gcc",
     title: "digital visibility and authority support in GCC",
     excerpt: "Digital visibility and authority support in GCC for industrial B2B teams, covering trusted company information, expertise, search presence, and next steps.",
