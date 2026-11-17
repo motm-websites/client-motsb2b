@@ -40,10 +40,10 @@ export const posts: Post[] = [
   {
     slug: "b2b-lead-generation-services-for-petrochemical-companies-in-saudi-arabia",
     title: "B2B lead generation services for petrochemical companies in Saudi Arabia",
-    excerpt: "B2B lead generation services for petrochemical companies in Saudi Arabia, with target accounts, buyer qualification, outreach, and handoff.",
+    excerpt: "B2B lead generation services for petrochemical companies in Saudi Arabia, covering account targeting, outreach, qualification, and sales meetings.",
     date: "2026-11-17",
     category: "Landing",
-    readTime: "7 min",
+    readTime: "6 min",
     icon: TrendingDown,
     image: images,
   },
