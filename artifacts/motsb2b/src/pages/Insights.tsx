@@ -40,7 +40,7 @@ export const posts: Post[] = [
   {
     slug: "b2b-appointment-setting-services-in-rajasthan",
     title: "B2B appointment setting services in Rajasthan",
-    excerpt: "B2B appointment setting services in Rajasthan for industrial firms seeking qualified decision-maker meetings, better follow-up, and sales-ready conversations.",
+    excerpt: "Explore B2B appointment setting services in Rajasthan, from account targeting and qualification to clear meeting handoffs for industrial teams.",
     date: "2026-11-17",
     category: "Landing",
     readTime: "6 min",
