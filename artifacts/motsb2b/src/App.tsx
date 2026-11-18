@@ -163,6 +163,7 @@ import MarketResearchAndAccountMappingServicesForChemicalSuppliersPage from '@/p
 import DigitalVisibilityAndAuthoritySupportInGccPage from '@/pages/DigitalVisibilityAndAuthoritySupportInGccPage';
 import SalesOutsourcingServicesInIndorePage from '@/pages/SalesOutsourcingServicesInIndorePage';
 import SalesOutsourcingServicesInRohtakPage from '@/pages/SalesOutsourcingServicesInRohtakPage';
+import B2bAppointmentSettingServicesInKeralaPage from '@/pages/B2bAppointmentSettingServicesInKeralaPage';
 
 const queryClient = new QueryClient();
 
@@ -374,6 +375,7 @@ function Router() {
             <Route path="/digital-visibility-and-authority-support-in-gcc" component={DigitalVisibilityAndAuthoritySupportInGccPage} />
             <Route path="/sales-outsourcing-services-in-indore" component={SalesOutsourcingServicesInIndorePage} />
             <Route path="/sales-outsourcing-services-in-rohtak" component={SalesOutsourcingServicesInRohtakPage} />
+            <Route path="/b2b-appointment-setting-services-in-kerala" component={B2bAppointmentSettingServicesInKeralaPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
