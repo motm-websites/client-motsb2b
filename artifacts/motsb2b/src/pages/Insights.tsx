@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-rohtak",
+    title: "sales outsourcing services in Rohtak",
+    excerpt: "Explore sales outsourcing services in Rohtak for industrial businesses, including prospecting, follow-up, pipeline management, reporting, and onboarding.",
+    date: "2026-11-18",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-indore",
     title: "sales outsourcing services in Indore",
     excerpt: "Sales outsourcing services in Indore for industrial B2B teams. Explore scope, fit, process, deliverables, and engagement evaluation.",
