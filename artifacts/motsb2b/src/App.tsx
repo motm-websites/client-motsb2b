@@ -167,6 +167,7 @@ import B2bAppointmentSettingServicesInKeralaPage from '@/pages/B2bAppointmentSet
 import MarketResearchAndAccountMappingServicesForElectricalEquipmentManufacturersPage from '@/pages/MarketResearchAndAccountMappingServicesForElectricalEquipmentManufacturersPage';
 import DigitalVisibilityAndAuthoritySupportInSingaporePage from '@/pages/DigitalVisibilityAndAuthoritySupportInSingaporePage';
 import B2bLeadGenerationServicesForBallManufacturersInUsaPage from '@/pages/B2bLeadGenerationServicesForBallManufacturersInUsaPage';
+import B2bLeadGenerationServicesForItCompaniesInCanadaPage from '@/pages/B2bLeadGenerationServicesForItCompaniesInCanadaPage';
 
 const queryClient = new QueryClient();
 
@@ -382,6 +383,7 @@ function Router() {
             <Route path="/market-research-and-account-mapping-services-for-electrical-equipment-manufacturers" component={MarketResearchAndAccountMappingServicesForElectricalEquipmentManufacturersPage} />
             <Route path="/digital-visibility-and-authority-support-in-singapore" component={DigitalVisibilityAndAuthoritySupportInSingaporePage} />
             <Route path="/b2b-lead-generation-services-for-ball-manufacturers-in-usa" component={B2bLeadGenerationServicesForBallManufacturersInUsaPage} />
+            <Route path="/b2b-lead-generation-services-for-it-companies-in-canada" component={B2bLeadGenerationServicesForItCompaniesInCanadaPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
