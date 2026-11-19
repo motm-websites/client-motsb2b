@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-kochi",
+    title: "sales outsourcing services in Kochi",
+    excerpt: "Explore sales outsourcing services in Kochi for B2B prospecting, qualification, outreach, reporting, and pipeline support.",
+    date: "2026-11-19",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-it-companies-in-canada",
     title: "B2B lead generation services for IT companies in Canada",
     excerpt: "Explore B2B lead generation services for IT companies in Canada, including account research, qualification, outreach, and sales-ready meetings.",
