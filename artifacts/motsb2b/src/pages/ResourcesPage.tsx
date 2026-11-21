@@ -104,6 +104,51 @@ const CASE_STUDIES: CaseStudy[] = [
     outcome: "70+ new customers; ~30% revenue growth",
     outcomeFull: "70+ new customers acquired through the structured outbound programme. Approximately 30% revenue growth attributed to new customer additions from the engagement. The client moved from pure referral and walk-in dependency to a repeatable outbound function — with a defined account list, a qualification process, and a follow-up cadence that the team could maintain and extend independently.",
   },
+  {
+    id: "solar-epc",
+    sector: "Solar EPC (C&I)",
+    imageId: "case-solar-epc",
+    headline: "From referrals and tenders to a predictable C&I solar pipeline",
+    metric: "10+ MW",
+    metricLabel: "Qualified C&I pipeline; 3–4 orders won in nine months",
+    context: "An established Indian solar EPC company with 8+ years of design, installation and commissioning experience, delivering rooftop, ground-mounted and captive solar for factories, warehouses and commercial buildings. Installation quality was strong, but new projects arrived unevenly through referrals and public tender portals. Reach to the CFOs, plant heads and promoters who approve energy spend was limited, savings and payback were rarely discussed early enough, site surveys and proposals lacked structured follow-through, and engineering teams were selling alongside delivery. Order flow swung widely, making planning and hiring difficult. Leadership wanted a predictable stream of qualified C&I opportunities without building a large in-house sales team.",
+    icp: "CFOs and finance heads, plant heads and promoters at high-consumption factories, warehouses and commercial facilities in the target regions — prioritised by energy use, roof or land availability, and fit for rooftop, ground-mounted or captive solar. Decision cycles typically run 3 to 12 months.",
+    channels: "Calling, email and messaging sequences led by savings — opening with payback, tariff impact and sustainability goals. 6–7 touchpoints per account, coordinated from a CRM with visibility of opportunity stage and expected capacity.",
+    activity: "MOTSB2B researched 300+ high-consumption facilities across target regions and mapped 110+ finance, plant and promoter decision-makers. ROI-led outreach sequences were run across each account, and every survey request, proposal and revision was tracked to closure. Weekly reviews refined segments and talking points. MOTSB2B operated as an ongoing outbound partner alongside the client's engineering and project teams.",
+    qualification: "Facilities qualified on energy consumption, roof or land availability and project fit. Conversations were progressed only with decision-makers who control energy budgets, and carried from first call through site survey and proposal, so the pipeline was measured on qualified conversations, proposals and orders rather than raw enquiries.",
+    outcome: "10+ MW qualified pipeline; 3–4 orders won",
+    outcomeFull: "60+ qualified conversations with decision-makers at factories and commercial facilities. 40+ site surveys requested and 12–15 live proposals under evaluation. 3–4 orders won from outbound opportunities within the first nine months, with a 10+ MW qualified pipeline at different stages of evaluation. The client moved from referral- and tender-dependent, uneven order flow to an outbound-led, forecastable capacity pipeline that supports planning for people, procurement and project capacity.",
+  },
+  {
+    id: "industrial-iot",
+    sector: "Industrial IoT",
+    imageId: "case-industrial-iot",
+    headline: "Account-based pipeline for a demo-led, pilot-first enterprise sale",
+    metric: "~35%",
+    metricLabel: "Demo-to-pilot progression across 25+ qualified demos",
+    context: "An emerging Indian industrial IoT and smart-factory solutions provider with 6+ years of building and deploying plant-floor solutions — machine monitoring, OEE dashboards and maintenance analytics. Plants that saw the product liked it, but too few of the right people were seeing it. Plant teams were unfamiliar with how monitoring would change daily operations, pathways to sponsoring operations heads were limited, and maintenance, IT and finance all influenced the decision. Promising demos lost momentum without structured follow-up, and the technical team was stretched between delivery and selling. The company needed qualified plant-level conversations without diluting a technology-first brand.",
+    icp: "Operations heads, plant leadership, maintenance, IT and finance stakeholders at manufacturing plants — accounts selected by industry cluster, sector, size, operational need and downtime exposure.",
+    channels: "Synchronised calling, email and content-led engagement with role-specific messaging — separate value stories for plant heads, maintenance and finance. 6–8 touchpoints per account, with a CRM view of every demo, objection and next step.",
+    activity: "MOTSB2B selected 100+ target accounts and mapped 250+ stakeholders across each plant's buying committee. Role-tailored, multi-threaded sequences were run across each account, leading to 25+ qualified product walkthroughs with plant teams. Structured follow-up carried conversations from first demo to pilot discussion, with weekly reviews refining targeting and messaging. MOTSB2B worked as an extension of the client's growth team so the technical team could stay focused on product and delivery.",
+    qualification: "Qualification criteria and stage tracking kept only sales-ready opportunities moving. The programme prioritised relevance over reach — every conversation was with someone who could influence a pilot, and every follow-up had a clear purpose.",
+    outcome: "25+ demos; 8–10 pilot discussions",
+    outcomeFull: "40+ plant-level discussions with operations and maintenance leaders at target manufacturers. 25+ qualified demos delivered to multi-stakeholder buying teams, with 8–10 plants in pilot discussions covering scope, success criteria and rollout plans — around 35% demo-to-pilot progression. The client moved from single-contact conversations and pilots stalling after demos to mapped buying committees, multi-threaded engagement and stage-by-stage pipeline visibility.",
+  },
+  {
+    id: "specialty-chemicals",
+    sector: "Specialty Chemicals Export",
+    imageId: "case-specialty-chemicals",
+    headline: "A structured export distributor network across three regions",
+    metric: "150+",
+    metricLabel: "Qualified distributors shortlisted; 50+ distributor conversations",
+    context: "An established India-based specialty chemicals manufacturer with 15+ years of process and manufacturing expertise, supplying industrial additives, auxiliaries and treatment chemicals through distributor-led export sales across the Middle East, Africa and South-East Asia. Product quality was proven, yet export growth depended on occasional trade-portal enquiries and founder-led conversations. Distributor research was manual, buyers expected specifications, SDS and compliance details early, time-zone gaps let conversations go cold, samples went out without structured tracking, and there was little clarity on which export opportunities were real.",
+    icp: "Distributors whose portfolios and customers matched the product range — owners, purchase heads and technical buyers able to approve a distribution partnership. Lists built by geography, application segment and product fit across the Middle East, Africa and South-East Asia.",
+    channels: "Calling and email sequences that open with the right technical context, planned around regional time zones and business cultures. 5–7 touchpoints per account, with CRM tracking of every conversation and stage movement.",
+    activity: "MOTSB2B researched 400+ companies across target export regions, shortlisted 150+ qualified distributors and mapped 90+ decision-makers. Technical-commercial outreach ran across each account, and every sample, specification request and follow-up was logged and actioned. Weekly reviews and market feedback loops drove improvement. MOTSB2B operated as an ongoing extension of the client's export function rather than a one-time project.",
+    qualification: "Distributors qualified on portfolio and customer fit with the product range, region and application segment, and access to a decision-maker who could approve a partnership. The focus stayed on qualified distributor conversations that could progress through sampling and approval into long-term distribution relationships.",
+    outcome: "50+ distributor conversations; 20+ sample requests",
+    outcomeFull: "Qualified distributor enquiries doubled, replacing sporadic portal-driven leads with a consistent flow. 50+ distributor conversations with decision-makers across export regions, 20+ sample requests, and 6–8 high-potential partners in active evaluation and commercial negotiation. The client moved from enquiry-dependent, founder-led export development to planned distributor outreach with a tracked sample-to-order journey and medium-term pipeline visibility.",
+  },
 ];
 
 // ─── MODEL COMPARISON ─────────────────────────────────────────────────────────
@@ -424,7 +469,7 @@ export function ResourcesPage() {
               Real results from real engagements.
             </h1>
             <p className="text-white/55 text-lg max-w-[54ch]">
-              Five B2B pipeline engagements across Indian industrial sectors — with exact metrics, no invented numbers, and the full context of what was done and why it worked.
+              Eight B2B pipeline engagements across Indian industrial sectors — with exact metrics, no invented numbers, and the full context of what was done and why it worked.
             </p>
           </motion.div>
         </div>
@@ -432,8 +477,9 @@ export function ResourcesPage() {
 
       {/* Trust strip */}
       <div className="border-b border-border py-4 px-6 bg-white overflow-x-auto">
-        <div className="max-w-[1280px] mx-auto flex items-center gap-6 md:gap-10 flex-nowrap justify-start md:justify-center">
-          {["EPC & Environmental", "Precision Manufacturing MNC", "Industrial Automation", "Industrial Belt Export", "Steel & Alloy Trading"].map((b, i) => (
+        {/* 8 items no longer fit one centred row on desktop; wrap there, scroll on mobile */}
+        <div className="max-w-[1280px] mx-auto flex items-center gap-6 md:gap-x-10 md:gap-y-3 flex-nowrap md:flex-wrap justify-start md:justify-center">
+          {["EPC & Environmental", "Precision Manufacturing MNC", "Industrial Automation", "Industrial Belt Export", "Steel & Alloy Trading", "Solar EPC", "Industrial IoT", "Specialty Chemicals Export"].map((b, i) => (
             <div key={i} className="flex items-center gap-2 shrink-0">
               <div className="w-1.5 h-1.5 rounded-full" style={{ background: "linear-gradient(135deg,#cd3e2d,#e26c49)" }} />
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[#3a3a3a] whitespace-nowrap">{b}</span>

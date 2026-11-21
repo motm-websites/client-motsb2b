@@ -211,6 +211,134 @@ const caseStudies = [
       "The business moved from owner-dependent, unpredictable selling toward a process-driven acquisition system. The result was a broader customer base, more repeat business, stronger revenue performance, and significantly lower day-to-day owner involvement. Revenue became more predictable and the owner's time was freed for higher-value priorities.",
     engagement: "Sales Outsourcing · Inside Sales · Pipeline Management",
   },
+  {
+    imageId: "case-solar-epc",
+    sector: "Solar EPC",
+    tag: "Commercial & Industrial Solar · India",
+    profile:
+      "An established Indian solar EPC company with 8+ years of design, installation and commissioning experience. Designs and installs rooftop, ground-mounted and captive solar systems for factories, warehouses and commercial buildings. Consultative, ROI-led sales model with 3 to 12 month decision cycles.",
+    challengeHeadline: "Strong installations. Uneven orders from referrals and tenders.",
+    challenges: [
+      "New projects came mainly from word-of-mouth and public tenders.",
+      "Limited reach to CFOs, plant heads and promoters who approve energy spend.",
+      "Savings and payback were rarely discussed early enough in the conversation.",
+      "Site surveys and proposals lacked structured follow-through.",
+      "Lumpy pipeline — order flow swung widely, making planning and hiring difficult.",
+      "Engineering teams handled selling alongside delivery.",
+    ],
+    whyEngaged: [
+      "Build proactive outreach to factories and commercial facilities beyond the existing referral network.",
+      "Open direct conversations with finance heads, plant leaders and owners who control energy decisions.",
+      "Carry prospects from first call to site survey and proposal with structured follow-up.",
+      "Operate as an extended sales team alongside the client's engineering and project teams.",
+    ],
+    approach: [
+      "Consumption-based targeting — 300+ high-consumption facilities researched and prioritised by energy use, roof or land availability and fit.",
+      "Decision-maker mapping — 110+ CFOs, plant heads and promoters profiled.",
+      "Savings-led messaging opening with payback, tariff impact and sustainability goals — 6–7 touchpoints per account across calls, email and messaging.",
+      "Every survey request, proposal and revision tracked to closure.",
+      "CRM-based pipeline view of opportunity stage and expected capacity.",
+      "Weekly reviews refining segments and talking points.",
+    ],
+    metrics: [
+      { value: "300+", label: "high-consumption facilities researched" },
+      { value: "110+", label: "CFOs, plant heads and promoters mapped" },
+      { value: "6–7", label: "touchpoints per account — savings-led sequences" },
+      { value: "40+", label: "site surveys requested" },
+      { value: "60+", label: "qualified conversations with decision-makers" },
+      { value: "12–15", label: "live proposals under evaluation" },
+      { value: "3–4", label: "orders won within the first nine months" },
+      { value: "10+ MW", label: "qualified pipeline across evaluation stages" },
+    ],
+    transformation:
+      "The company moved from waiting for the next referral or tender to steadily building its own commercial and industrial pipeline — planned outbound prospecting, savings-led first conversations and a tracked survey-to-proposal journey. The result was a forecastable capacity pipeline that supports planning for people, procurement and project capacity.",
+    engagement: "Outbound Sales · Appointment Setting · Pipeline Management",
+  },
+  {
+    imageId: "case-industrial-iot",
+    sector: "Industrial IoT & Smart Factory",
+    tag: "Enterprise ABM · Pilot-Led Sales · India",
+    profile:
+      "An emerging Indian industrial IoT and smart-factory solutions provider with 6+ years of building and deploying plant-floor solutions — machine monitoring, OEE dashboards and maintenance analytics. Demo-led, pilot-first selling to manufacturing plants.",
+    challengeHeadline: "Strong technology. Too few of the right people seeing it.",
+    challenges: [
+      "Low solution awareness — plant teams unfamiliar with how monitoring would change daily operations.",
+      "Limited pathways to the operations heads who sponsor new initiatives.",
+      "Multi-stakeholder buying — maintenance, IT and finance all influenced the decision.",
+      "Promising demos lost momentum without structured follow-up, stalling pilots.",
+      "Long cycles with inconsistent engagement across contacts.",
+      "Technical team stretched between delivery and selling.",
+    ],
+    whyEngaged: [
+      "Run ABM-led outreach with account selection by industry cluster instead of mass marketing.",
+      "Reach operations, maintenance, IT and finance stakeholders within each target plant.",
+      "Apply qualification criteria and stage tracking so only sales-ready opportunities moved forward.",
+      "Carry conversations from first demo to pilot discussion — without diluting a technology-first brand.",
+    ],
+    approach: [
+      "Account-based targeting — 100+ plants selected by sector, size and downtime exposure.",
+      "Buying-committee mapping — 250+ operations, maintenance, IT and finance stakeholders profiled.",
+      "Role-specific messaging with different value stories for plant heads, maintenance and finance.",
+      "Synchronised calling, email and content-led engagement — 6–8 touchpoints per account.",
+      "CRM pilot-pipeline view of every demo, objection and next step.",
+      "Weekly reviews refining targeting and messaging.",
+    ],
+    metrics: [
+      { value: "100+", label: "target plant accounts selected" },
+      { value: "250+", label: "buying-committee stakeholders mapped" },
+      { value: "6–8", label: "touchpoints per account — tailored by role" },
+      { value: "40+", label: "plant-level discussions with operations and maintenance leaders" },
+      { value: "25+", label: "qualified demos to multi-stakeholder buying teams" },
+      { value: "8–10", label: "pilot discussions — scope, success criteria and rollout" },
+      { value: "~35%", label: "demo-to-pilot progression" },
+    ],
+    transformation:
+      "The company moved from occasional introductions and single-contact conversations to a deliberate, account-based growth motion — mapped buying committees, multi-threaded engagement and structured demo-to-pilot follow-up. Leadership gained a stage-by-stage view of how enterprise opportunities move toward pilots.",
+    engagement: "Account-Based Marketing (ABM) · Appointment Setting · Pipeline Management",
+  },
+  {
+    imageId: "case-specialty-chemicals",
+    sector: "Specialty Chemicals Export",
+    tag: "Distributor Development · Middle East, Africa & South-East Asia",
+    profile:
+      "An established India-based specialty chemicals manufacturer with 15+ years of process and manufacturing expertise. Supplies industrial additives, auxiliaries and treatment chemicals to industrial customers where consistency, documentation and compliance decide every purchase. Distributor-led export sales across the Middle East, Africa and South-East Asia.",
+    challengeHeadline: "Proven product. Export growth left to portal enquiries and founder bandwidth.",
+    challenges: [
+      "Manual, time-intensive distributor research across multiple regions.",
+      "Documentation-heavy buying — specifications, SDS and compliance details expected early.",
+      "Time-zone gaps let promising conversations go cold.",
+      "No structured tracking after samples were dispatched.",
+      "Little clarity on which export opportunities were real.",
+      "Heavy reliance on leadership bandwidth for every conversation.",
+    ],
+    whyEngaged: [
+      "Identify distributors whose portfolios and customers matched the product range.",
+      "Build direct pathways to owners, purchase heads and technical buyers who approve distribution partnerships.",
+      "Run multi-touch sequences planned around regional time zones and business cultures.",
+      "Operate as an extension of the client's own export function — executing, not just advising.",
+    ],
+    approach: [
+      "Region-based targeting — distributor lists built by geography, application segment and product fit.",
+      "Market mapping across 400+ companies; 150+ qualified distributors shortlisted.",
+      "Decision engagement — 90+ owners and procurement leaders mapped.",
+      "Technical-commercial calling and email sequences — 5–7 touchpoints per account.",
+      "Every sample, specification request and follow-up logged and actioned.",
+      "CRM tracking of every conversation and stage movement, with weekly reviews and market feedback loops.",
+    ],
+    metrics: [
+      { value: "400+", label: "companies researched across target export regions" },
+      { value: "150+", label: "qualified distributors shortlisted" },
+      { value: "90+", label: "decision-makers mapped" },
+      { value: "5–7", label: "touchpoints per account — multi-channel sequences" },
+      { value: "2×", label: "qualified distributor enquiries" },
+      { value: "50+", label: "distributor conversations across export regions" },
+      { value: "20+", label: "sample requests — hands-on product evaluation" },
+      { value: "6–8", label: "active distribution discussions in negotiation" },
+    ],
+    transformation:
+      "The company moved from reacting to scattered export enquiries to proactively building distributor relationships — planned outreach, decision-makers mapped by region and a tracked sample-to-order journey. Export development shifted from a founder-led effort to a structured, repeatable process with medium-term pipeline visibility.",
+    engagement: "Market Research · Outbound Sales · International Expansion",
+  },
 ];
 
 const proofThemes = [
@@ -222,7 +350,7 @@ const proofThemes = [
   {
     theme: "Decision-Maker Access",
     detail:
-      "C-suite, VP, procurement, purchase, engineering, plant-head, and importer stakeholders systematically targeted across all five cases — not gatekeepers or junior contacts.",
+      "C-suite, VP, procurement, purchase, engineering, plant-head, and importer stakeholders systematically targeted across all eight cases — not gatekeepers or junior contacts.",
   },
   {
     theme: "Follow-Up Discipline",
@@ -242,7 +370,7 @@ const proofThemes = [
   {
     theme: "Multi-Channel Execution",
     detail:
-      "Calling, email, LinkedIn, WhatsApp, field visits, CRM, and account-based engagement appear across all five cases — matched to the channel preferences and buying contexts of each sector.",
+      "Calling, email, LinkedIn, WhatsApp, field visits, CRM, and account-based engagement appear across all eight cases — matched to the channel preferences and buying contexts of each sector.",
   },
   {
     theme: "Precision Over Volume",
@@ -252,7 +380,7 @@ const proofThemes = [
   {
     theme: "Industrial Specialisation",
     detail:
-      "Cases span EPC, environmental services, precision manufacturing, OEM components, industrial automation, industrial belt manufacturing, export markets, and steel and alloy trading.",
+      "Cases span EPC, environmental services, precision manufacturing, OEM components, industrial automation, industrial belt manufacturing, export markets, steel and alloy trading, solar EPC, industrial IoT, and specialty chemicals.",
   },
 ];
 
@@ -289,7 +417,7 @@ export function Work() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="body-text text-muted-foreground max-w-[620px]"
           >
-            Engagements across industrial B2B — EPC, precision manufacturing, automation, export, trading, and more. Client identities are anonymised. All metrics are drawn from documented engagement data.
+            Engagements across industrial B2B — EPC, precision manufacturing, automation, export, trading, solar, industrial IoT, specialty chemicals, and more. Client identities are anonymised. All metrics are drawn from documented engagement data.
           </motion.p>
         </div>
       </section>

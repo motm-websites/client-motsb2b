@@ -297,7 +297,31 @@ export const images: Record<string, ImageEntry> = {
     label: "WEST INDIA",
   },
 
-  // ── Case Studies (5) ─────────────────────────────────────────────────────
+  // ── Case Studies (8) ─────────────────────────────────────────────────────
+
+  "case-solar-epc": {
+    id: "case-solar-epc",
+    path: "/images/case-solar-epc.webp",
+    alt: "Solar EPC case study — commercial and industrial solar pipeline built through ROI-led outreach",
+    gradient: ["#1A1206", "#2A1E0C"],
+    label: "SOLAR EPC",
+  },
+
+  "case-industrial-iot": {
+    id: "case-industrial-iot",
+    path: "/images/case-industrial-iot.webp",
+    alt: "Industrial IoT case study — account-based pipeline for a demo-led, pilot-first sale",
+    gradient: ["#0A1420", "#122236"],
+    label: "INDUSTRIAL IOT",
+  },
+
+  "case-specialty-chemicals": {
+    id: "case-specialty-chemicals",
+    path: "/images/case-specialty-chemicals.webp",
+    alt: "Specialty chemicals case study — export distributor network across the Middle East, Africa and South-East Asia",
+    gradient: ["#140A1A", "#22122C"],
+    label: "CHEMICALS EXPORT",
+  },
 
   "case-epc": {
     id: "case-epc",
