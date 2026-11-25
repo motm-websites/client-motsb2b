@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-staffing-companies-in-usa",
+    title: "B2B lead generation services for staffing companies in USA",
+    excerpt: "B2B lead generation services for staffing companies in USA, focused on employer accounts, job-order demand, and qualified sales conversations.",
+    date: "2026-11-25",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-hydraulic-companies",
     title: "market research and account mapping services for hydraulic companies",
     excerpt: "Market research and account mapping services for hydraulic companies, covering segmentation, ICPs, account priority, and buying committees.",
