@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-patna",
+    title: "sales outsourcing services in Patna",
+    excerpt: "Explore sales outsourcing services in Patna for industrial B2B teams, from prospecting and outreach to lead qualification, meetings, and reporting.",
+    date: "2026-11-25",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-semiconductor-companies",
     title: "market research and account mapping services for semiconductor companies",
     excerpt: "Market research and account mapping services for semiconductor companies, covering priority accounts, buying committees, segments, and GTM opportunities.",
