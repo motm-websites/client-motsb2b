@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-hydraulic-companies",
+    title: "market research and account mapping services for hydraulic companies",
+    excerpt: "Market research and account mapping services for hydraulic companies, covering segmentation, ICPs, account priority, and buying committees.",
+    date: "2026-11-25",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-karnataka",
     title: "B2B appointment setting services in Karnataka",
     excerpt: "B2B appointment setting services in Karnataka for industrial businesses. Review qualification criteria, outreach workflows, and calendar handoff.",
