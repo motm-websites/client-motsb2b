@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-in-indonesia",
+    title: "digital visibility and authority support in Indonesia",
+    excerpt: "Build digital visibility and authority support in Indonesia with stronger search presence, topical credibility, and measurable B2B discoverability.",
+    date: "2026-11-25",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-staffing-companies-in-usa",
     title: "B2B lead generation services for staffing companies in USA",
     excerpt: "B2B lead generation services for staffing companies in USA, focused on employer accounts, job-order demand, and qualified sales conversations.",
