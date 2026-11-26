@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-industrial-companies-in-germany",
+    title: "B2B lead generation services for industrial companies in Germany",
+    excerpt: "Learn how B2B lead generation services for industrial companies in Germany identify target accounts, qualify buyers, and create sales-ready meetings.",
+    date: "2026-11-26",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-raipur",
     title: "B2B appointment setting services in Raipur",
     excerpt: "B2B appointment setting services in Raipur for industrial teams, covering qualification, follow-up, calendar coordination, and sales handoffs.",
