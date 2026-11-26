@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-packaging-companies",
+    title: "market research and account mapping services for packaging companies",
+    excerpt: "Market research and account mapping services for packaging companies, covering segments, competitors, buying teams, and priority sales accounts.",
+    date: "2026-11-26",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-industrial-companies-in-germany",
     title: "B2B lead generation services for industrial companies in Germany",
     excerpt: "Learn how B2B lead generation services for industrial companies in Germany identify target accounts, qualify buyers, and create sales-ready meetings.",
