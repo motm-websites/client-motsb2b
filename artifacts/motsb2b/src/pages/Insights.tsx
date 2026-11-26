@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-in-raipur",
+    title: "B2B appointment setting services in Raipur",
+    excerpt: "B2B appointment setting services in Raipur for industrial teams, covering qualification, follow-up, calendar coordination, and sales handoffs.",
+    date: "2026-11-26",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "industrial-sales-outsourcing-services-in-chhattisgarh",
     title: "industrial sales outsourcing services in Chhattisgarh",
     excerpt: "Explore industrial sales outsourcing services in Chhattisgarh for prospecting, lead qualification, sales execution, and provider evaluation.",
