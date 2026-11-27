@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-iron-ore-companies",
+    title: "market research and account mapping services for iron ore companies",
+    excerpt: "Explore market research and account mapping services for iron ore companies to prioritize buyers, map stakeholders, and focus commercial outreach.",
+    date: "2026-11-27",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-manufacturing-companies-in-australia",
     title: "B2B lead generation services for manufacturing companies in Australia",
     excerpt: "Explore B2B lead generation services for manufacturing companies in Australia, from account selection and outreach to qualification and reporting.",
