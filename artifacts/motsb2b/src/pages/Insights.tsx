@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-in-udaipur",
+    title: "B2B appointment setting services in Udaipur",
+    excerpt: "B2B appointment setting services in Udaipur for industrial firms seeking qualified meetings with relevant decision-makers and clear sales handoffs.",
+    date: "2026-11-27",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-sharjah",
     title: "digital visibility and authority support in Sharjah",
     excerpt: "Digital visibility and authority support in Sharjah for B2B firms, covering search presence, expert content, and online trust for buyer research.",
