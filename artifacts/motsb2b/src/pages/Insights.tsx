@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-rajasthan",
+    title: "sales outsourcing services in Rajasthan",
+    excerpt: "Explore sales outsourcing services in Rajasthan for industrial B2B firms, from prospecting and qualification to follow-up and pipeline handoffs.",
+    date: "2026-11-27",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-turkey",
     title: "digital visibility and authority support in Turkey",
     excerpt: "Digital visibility and authority support in Turkey for industrial B2B firms seeking stronger search presence, expert credibility, and buyer trust.",
