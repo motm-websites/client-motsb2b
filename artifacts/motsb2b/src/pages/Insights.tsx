@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-in-turkey",
+    title: "digital visibility and authority support in Turkey",
+    excerpt: "Digital visibility and authority support in Turkey for industrial B2B firms seeking stronger search presence, expert credibility, and buyer trust.",
+    date: "2026-11-27",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-iron-ore-companies",
     title: "market research and account mapping services for iron ore companies",
     excerpt: "Explore market research and account mapping services for iron ore companies to prioritize buyers, map stakeholders, and focus commercial outreach.",
