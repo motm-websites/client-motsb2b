@@ -190,6 +190,7 @@ import SalesOutsourcingServicesInRajasthanPage from '@/pages/SalesOutsourcingSer
 import DigitalVisibilityAndAuthoritySupportInSwitzerlandPage from '@/pages/DigitalVisibilityAndAuthoritySupportInSwitzerlandPage';
 import B2bAppointmentSettingServicesInVasaiVirarPage from '@/pages/B2bAppointmentSettingServicesInVasaiVirarPage';
 import SalesOutsourcingServicesInAssamPage from '@/pages/SalesOutsourcingServicesInAssamPage';
+import MarketResearchAndAccountMappingServicesForThermalPlasticsCompaniesPage from '@/pages/MarketResearchAndAccountMappingServicesForThermalPlasticsCompaniesPage';
 
 const queryClient = new QueryClient();
 
@@ -428,6 +429,7 @@ function Router() {
             <Route path="/digital-visibility-and-authority-support-in-switzerland" component={DigitalVisibilityAndAuthoritySupportInSwitzerlandPage} />
             <Route path="/b2b-appointment-setting-services-in-vasai-virar" component={B2bAppointmentSettingServicesInVasaiVirarPage} />
             <Route path="/sales-outsourcing-services-in-assam" component={SalesOutsourcingServicesInAssamPage} />
+            <Route path="/market-research-and-account-mapping-services-for-thermal-plastics-companies" component={MarketResearchAndAccountMappingServicesForThermalPlasticsCompaniesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

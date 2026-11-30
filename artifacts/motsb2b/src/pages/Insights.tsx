@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-thermal-plastics-companies",
+    title: "market research and account mapping services for thermal plastics companies",
+    excerpt: "Market research and account mapping services for thermal plastics companies, prioritizing buyers, applications, buying centers, and territories.",
+    date: "2026-11-30",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-assam",
     title: "sales outsourcing services in Assam",
     excerpt: "Sales outsourcing services in Assam for industrial businesses needing prospecting, follow-up, pipeline development, and sales coordination.",
