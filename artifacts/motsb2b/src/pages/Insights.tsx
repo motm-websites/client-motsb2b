@@ -680,8 +680,8 @@ export const posts: Post[] = [
   {
     slug: "b2b-lead-generation-services-for-automotive-companies-in-germany",
     title: "B2B lead generation services for automotive companies in Germany",
-    excerpt: "B2B lead generation services for automotive companies in Germany: target accounts, qualified outreach, and sales-ready meetings for complex buyers.",
-    date: "2026-10-29",
+    excerpt: "B2B lead generation services for automotive companies in Germany, with account mapping, buyer qualification, and outreach for OEM and supplier opportunities.",
+    date: "2026-11-30",
     category: "Landing",
     readTime: "6 min",
     icon: TrendingDown,
