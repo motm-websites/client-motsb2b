@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-in-switzerland",
+    title: "digital visibility and authority support in Switzerland",
+    excerpt: "Explore digital visibility and authority support in Switzerland for B2B industrial firms, from credible content to expert signals and discoverability.",
+    date: "2026-11-30",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-rajasthan",
     title: "sales outsourcing services in Rajasthan",
     excerpt: "Explore sales outsourcing services in Rajasthan for industrial B2B firms, from prospecting and qualification to follow-up and pipeline handoffs.",
