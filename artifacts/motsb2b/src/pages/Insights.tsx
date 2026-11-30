@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-assam",
+    title: "sales outsourcing services in Assam",
+    excerpt: "Sales outsourcing services in Assam for industrial businesses needing prospecting, follow-up, pipeline development, and sales coordination.",
+    date: "2026-11-30",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-vasai-virar",
     title: "B2B appointment setting services in Vasai-Virar",
     excerpt: "B2B appointment setting services in Vasai-Virar for industrial firms, covering prospecting, qualification, and sales-ready decision-maker meetings.",
