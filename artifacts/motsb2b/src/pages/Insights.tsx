@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-in-vasai-virar",
+    title: "B2B appointment setting services in Vasai-Virar",
+    excerpt: "B2B appointment setting services in Vasai-Virar for industrial firms, covering prospecting, qualification, and sales-ready decision-maker meetings.",
+    date: "2026-11-30",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-switzerland",
     title: "digital visibility and authority support in Switzerland",
     excerpt: "Explore digital visibility and authority support in Switzerland for B2B industrial firms, from credible content to expert signals and discoverability.",
