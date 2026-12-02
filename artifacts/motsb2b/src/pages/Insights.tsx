@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-appointment-setting-services-in-ranchi",
+    title: "B2B appointment setting services in Ranchi",
+    excerpt: "Explore B2B appointment setting services in Ranchi for industrial teams, from ICP design and outreach to qualification, scheduling, and reporting.",
+    date: "2026-12-02",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-sweden",
     title: "digital visibility and authority support in Sweden",
     excerpt: "Build digital visibility and authority support in Sweden with buyer research, expertise-led content, credible positioning, and discoverability planning.",
