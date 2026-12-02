@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-in-sweden",
+    title: "digital visibility and authority support in Sweden",
+    excerpt: "Build digital visibility and authority support in Sweden with buyer research, expertise-led content, credible positioning, and discoverability planning.",
+    date: "2026-12-02",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-real-estate-companies",
     title: "market research and account mapping services for real estate companies",
     excerpt: "Market research and account mapping services for real estate companies, covering target accounts, stakeholders, signals, and priorities.",
