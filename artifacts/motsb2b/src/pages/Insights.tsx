@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-testing-and-certification-companies-in-usa",
+    title: "B2B lead generation services for testing and certification companies in USA",
+    excerpt: "Explore B2B lead generation services for testing and certification companies in USA, focused on target accounts, buyer roles, and qualified meetings.",
+    date: "2026-12-02",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-jharkhand",
     title: "sales outsourcing services in Jharkhand",
     excerpt: "Explore sales outsourcing services in Jharkhand for industrial B2B firms, including pipeline execution, handoffs, reporting, and when to outsource.",
