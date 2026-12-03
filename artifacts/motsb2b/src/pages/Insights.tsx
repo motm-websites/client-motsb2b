@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-and-account-mapping-services-for-agrochemical-companies",
+    title: "market research and account mapping services for agrochemical companies",
+    excerpt: "MOTSB2B provides market research and account mapping services for agrochemical companies, covering markets, accounts, buyers, distributors, and entry plans.",
+    date: "2026-12-03",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-nellore",
     title: "B2B appointment setting services in Nellore",
     excerpt: "B2B appointment setting services in Nellore for industrial firms seeking qualified meetings, verified contacts, follow-ups, and clear sales handoffs.",
