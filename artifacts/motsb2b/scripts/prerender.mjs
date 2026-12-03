@@ -117,6 +117,10 @@ async function main() {
   const server = await preview({
     configFile: path.join(rootDir, "vite.config.ts"),
     root: rootDir,
+    // The deploy builds with PORT=3002, which something on the VPS already
+    // listens on. This preview is only for local rendering, so let Vite pick
+    // the next free port instead of failing and skipping the prerender.
+    preview: { host: "127.0.0.1", strictPort: false },
   });
   const baseUrl = server.resolvedUrls?.local?.[0]?.replace(/\/$/, "");
   if (!baseUrl) {
