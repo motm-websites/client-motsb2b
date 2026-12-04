@@ -203,6 +203,7 @@ import MarketResearchAndAccountMappingServicesForAgrochemicalCompaniesPage from 
 import B2bLeadGenerationServicesForGreenChemicalCompaniesInGermanyPage from '@/pages/B2bLeadGenerationServicesForGreenChemicalCompaniesInGermanyPage';
 import MarketResearchAndAccountMappingServicesForConstructionCompaniesPage from '@/pages/MarketResearchAndAccountMappingServicesForConstructionCompaniesPage';
 import DigitalVisibilityAndAuthoritySupportForB2bCompaniesInTheMiddleEastPage from '@/pages/DigitalVisibilityAndAuthoritySupportForB2bCompaniesInTheMiddleEastPage';
+import B2bLeadGenerationServicesForRawMaterialsCompaniesInItalyPage from '@/pages/B2bLeadGenerationServicesForRawMaterialsCompaniesInItalyPage';
 
 const queryClient = new QueryClient();
 
@@ -454,6 +455,7 @@ function Router() {
             <Route path="/b2b-lead-generation-services-for-green-chemical-companies-in-germany" component={B2bLeadGenerationServicesForGreenChemicalCompaniesInGermanyPage} />
             <Route path="/market-research-and-account-mapping-services-for-construction-companies" component={MarketResearchAndAccountMappingServicesForConstructionCompaniesPage} />
             <Route path="/digital-visibility-and-authority-support-for-b2b-companies-in-the-middle-east" component={DigitalVisibilityAndAuthoritySupportForB2bCompaniesInTheMiddleEastPage} />
+            <Route path="/b2b-lead-generation-services-for-raw-materials-companies-in-italy" component={B2bLeadGenerationServicesForRawMaterialsCompaniesInItalyPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
