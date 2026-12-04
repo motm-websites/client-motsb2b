@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-arunachal-pradesh",
+    title: "sales outsourcing services in Arunachal Pradesh",
+    excerpt: "Sales outsourcing services in Arunachal Pradesh for industrial B2B firms needing prospecting, follow-up, meetings, and pipeline visibility.",
+    date: "2026-12-04",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-appointment-setting-services-in-mizoram",
     title: "B2B appointment setting services in Mizoram",
     excerpt: "Explore B2B appointment setting services in Mizoram for qualified decision-maker meetings, calendar coordination, and clear sales handoffs.",
