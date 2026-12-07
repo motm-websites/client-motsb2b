@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-in-guwahati",
+    title: "B2B lead generation services in Guwahati",
+    excerpt: "MOTSB2B provides B2B lead generation services in Guwahati, combining buyer research, multichannel outreach and qualification for industrial teams.",
+    date: "2026-12-07",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-for-trucking-companies",
     title: "market research and account mapping services for trucking companies",
     excerpt: "MOTSB2B delivers market research and account mapping services for trucking companies to prioritize shippers, map stakeholders, and build qualified pipelines.",
