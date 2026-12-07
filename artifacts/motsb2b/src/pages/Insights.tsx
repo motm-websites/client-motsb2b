@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-ghaziabad",
+    title: "sales outsourcing services in Ghaziabad",
+    excerpt: "Sales outsourcing services in Ghaziabad for industrial B2B teams, covering prospecting, qualification, pipeline execution, reporting, and collaboration.",
+    date: "2026-12-07",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-belgium",
     title: "digital visibility and authority support in Belgium",
     excerpt: "Explore digital visibility and authority support in Belgium for B2B industrial suppliers, from expertise content and trust signals to practical measurement.",
