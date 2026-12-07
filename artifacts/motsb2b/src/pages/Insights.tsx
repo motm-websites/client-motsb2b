@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-in-belgium",
+    title: "digital visibility and authority support in Belgium",
+    excerpt: "Explore digital visibility and authority support in Belgium for B2B industrial suppliers, from expertise content and trust signals to practical measurement.",
+    date: "2026-12-07",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-arunachal-pradesh",
     title: "sales outsourcing services in Arunachal Pradesh",
     excerpt: "Sales outsourcing services in Arunachal Pradesh for industrial B2B firms needing prospecting, follow-up, meetings, and pipeline visibility.",
