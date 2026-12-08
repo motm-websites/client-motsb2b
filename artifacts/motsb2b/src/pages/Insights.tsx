@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-in-sikkim",
+    title: "account based marketing services in Sikkim",
+    excerpt: "Account based marketing services in Sikkim for industrial B2B teams, covering account selection, stakeholder mapping, outreach and measurement.",
+    date: "2026-12-08",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-and-authority-support-in-jordan",
     title: "digital visibility and authority support in Jordan",
     excerpt: "Digital visibility and authority support in Jordan for B2B companies, covering search discoverability, AI answers, credible content and entity consistency.",
