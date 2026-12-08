@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-trucking-companies",
+    title: "B2B lead generation services for trucking companies",
+    excerpt: "B2B lead generation services for trucking companies, built around shipper accounts, buyer mapping, qualification, and sales-ready opportunities.",
+    date: "2026-12-08",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-baleshwar",
     title: "sales outsourcing services in Baleshwar",
     excerpt: "Sales outsourcing services in Baleshwar for B2B teams needing targeted prospecting, lead qualification, follow-up, reporting and clear handoffs.",
