@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-baleshwar",
+    title: "sales outsourcing services in Baleshwar",
+    excerpt: "Sales outsourcing services in Baleshwar for B2B teams needing targeted prospecting, lead qualification, follow-up, reporting and clear handoffs.",
+    date: "2026-12-08",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "account-based-marketing-services-in-sikkim",
     title: "account based marketing services in Sikkim",
     excerpt: "Account based marketing services in Sikkim for industrial B2B teams, covering account selection, stakeholder mapping, outreach and measurement.",
