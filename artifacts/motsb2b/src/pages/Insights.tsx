@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-and-authority-support-in-jordan",
+    title: "digital visibility and authority support in Jordan",
+    excerpt: "Digital visibility and authority support in Jordan for B2B companies, covering search discoverability, AI answers, credible content and entity consistency.",
+    date: "2026-12-08",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-in-guwahati",
     title: "B2B lead generation services in Guwahati",
     excerpt: "MOTSB2B provides B2B lead generation services in Guwahati, combining buyer research, multichannel outreach and qualification for industrial teams.",
