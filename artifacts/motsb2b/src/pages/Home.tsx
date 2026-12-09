@@ -4,7 +4,7 @@ import type { MotionValue } from "framer-motion";
 import { Link, useLocation } from "wouter";
 import { Building2, Network, User, Target as TargetIcon, Globe2, Factory, Settings, Gauge, Zap, Cpu, Briefcase, Monitor, Package, Wrench, Truck, Server, ShieldCheck, Users, HeartPulse, Landmark, RadioTower } from "lucide-react";
 import { ImagePanel } from "@/components/ImagePanel";
-import { images } from "@/data/images";
+import { images, type ImageEntry } from "@/data/images";
 import { MaskedHeading } from "@/components/MaskedHeading";
 import { MagneticWrapper } from "@/components/MagneticWrapper";
 import { useLeadCapture } from "@/hooks/useLeadCapture";
@@ -355,6 +355,33 @@ const INDUSTRY_TAGS = [
 const ROTATING_WORDS = ["predictable", "qualified", "measurable", "engineered", "compounding", "MOTSB2B"];
 const WORD_HOLD_MS =   [2000,          2000,        2000,          2000,          2000,           3800];
 
+// ─── Homepage-optimised images ───────────────────────────────────────────────
+// Compressed, resized copies of the homepage's heaviest images, kept in
+// public/images/home/ so the originals (and every other page using them via
+// the shared registry) stay untouched. Both hero <img>s share the same
+// srcset/sizes so the browser resolves — and downloads — a single candidate.
+
+const HERO_WIDTHS = [640, 960, 1280, 1600];
+const HERO_AVIF_SRCSET = HERO_WIDTHS.map((w) => `/images/home/hero-poster-${w}.avif ${w}w`).join(", ");
+const HERO_WEBP_SRCSET = HERO_WIDTHS.map((w) => `/images/home/hero-poster-${w}.webp ${w}w`).join(", ");
+// object-cover in a fixed-height hero (660px lg / 720px xl, 16:9 source) renders
+// the image wider than its box, so sizes tracks the height-driven width too.
+const HERO_SIZES = "(min-width: 1280px) max(57vw, 1280px), (min-width: 1024px) max(54vw, 1174px), 100vw";
+
+const HOME_OPTIMIZED_PATHS: Record<string, string> = {
+  "case-epc": "/images/home/case-epc-1200.webp",
+  "case-precision-mfg": "/images/home/case-precision-mfg-1200.webp",
+  "case-automation": "/images/home/case-automation-1200.webp",
+  "post-referral-pipelines": "/images/home/post-referral-pipelines-1200.webp",
+  "post-icp-problem": "/images/home/post-icp-problem-1200.webp",
+};
+
+function homeImage(id: string): ImageEntry {
+  const entry = images[id];
+  const path = HOME_OPTIMIZED_PATHS[id];
+  return path && entry ? { ...entry, path } : entry;
+}
+
 // ─── CountUp ─────────────────────────────────────────────────────────────────
 
 function CountUp({ end, suffix = "", className = "" }: { end: number; suffix?: string; className?: string }) {
@@ -654,7 +681,7 @@ function FeatureTabs() {
               className="h-full"
             >
               <ImagePanel
-                entry={images[features[active].imageId]}
+                entry={homeImage(features[active].imageId)}
                 aspectClass="h-full w-full"
                 className="rounded-none"
               />
@@ -788,7 +815,7 @@ function ABMParallaxRow({ step, idx, isEven }: { step: typeof abmSteps[0]; idx: 
       <div className="rounded-2xl overflow-hidden shadow-[0_8px_36px_rgba(0,0,0,0.12)] aspect-[4/3]">
         <motion.div style={{ y: imgY, scale: imgScale }} className="w-full h-[120%] -mt-[10%]">
           <ImagePanel
-            entry={images[step.imageId]}
+            entry={homeImage(step.imageId)}
             aspectClass="aspect-[4/3]"
             className="rounded-none h-full w-full"
           />
@@ -905,13 +932,20 @@ export function Home() {
             section's top/right/bottom edges. Hidden below lg; mobile
             gets a simple contained image further down instead. */}
         <div className="hidden lg:block absolute inset-y-0 right-0 w-[54%] xl:w-[57%]" aria-hidden="false">
-          <img
-            src="/images/hero-poster.jpeg"
-            alt="MOTSB2B team reviewing B2B pipeline data on an industrial manufacturing floor"
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ objectPosition: "62% center" }}
-            loading="eager"
-          />
+          <picture>
+            <source type="image/avif" srcSet={HERO_AVIF_SRCSET} sizes={HERO_SIZES} />
+            <source type="image/webp" srcSet={HERO_WEBP_SRCSET} sizes={HERO_SIZES} />
+            <img
+              src="/images/hero-poster.jpeg"
+              alt="MOTSB2B team reviewing B2B pipeline data on an industrial manufacturing floor"
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{ objectPosition: "62% center" }}
+              width={1600}
+              height={900}
+              loading="eager"
+              fetchPriority="high"
+            />
+          </picture>
           {/* Soft blend into the page background — left edge */}
           <div
             className="absolute inset-y-0 left-0 w-[45%]"
@@ -1008,13 +1042,20 @@ export function Home() {
                 style={{ background: "linear-gradient(90deg, #CD3E2D 20%, #e26c49 55%, #ff8c38 100%)" }}
                 aria-hidden="true"
               />
-              <img
-                src="/images/hero-poster.jpeg"
-                alt="MOTSB2B team reviewing B2B pipeline data on an industrial manufacturing floor"
-                className="absolute inset-0 w-full h-full object-cover"
-                style={{ objectPosition: "70% center" }}
-                loading="eager"
-              />
+              <picture>
+                <source type="image/avif" srcSet={HERO_AVIF_SRCSET} sizes={HERO_SIZES} />
+                <source type="image/webp" srcSet={HERO_WEBP_SRCSET} sizes={HERO_SIZES} />
+                <img
+                  src="/images/hero-poster.jpeg"
+                  alt="MOTSB2B team reviewing B2B pipeline data on an industrial manufacturing floor"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  style={{ objectPosition: "70% center" }}
+                  width={1600}
+                  height={900}
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              </picture>
             </div>
           </motion.div>
         </div>
@@ -1486,7 +1527,7 @@ export function Home() {
                 transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-2xl border border-border bg-white flex flex-col card-premium overflow-hidden group"
               >
-                <ParallaxCardImage entry={images[cs.imageId]} aspectClass="aspect-video" />
+                <ParallaxCardImage entry={homeImage(cs.imageId)} aspectClass="aspect-video" />
                 <div className="p-7 flex flex-col flex-1">
                   <h3 className="font-sans font-bold text-foreground text-xl mb-1 leading-snug">{cs.sector}</h3>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#9a9a9a] mb-5 block">{cs.tag}</span>
@@ -1536,7 +1577,7 @@ export function Home() {
                 className="rounded-2xl border border-border bg-white flex flex-col card-premium overflow-hidden group"
               >
                 <Link href={`/insights/${post.slug}`} className="block shrink-0">
-                  <ParallaxCardImage entry={images[post.imageId]} aspectClass="aspect-video" />
+                  <ParallaxCardImage entry={homeImage(post.imageId)} aspectClass="aspect-video" />
                 </Link>
                 <div className="p-7 flex flex-col flex-1">
                   {/* Category + read time */}
