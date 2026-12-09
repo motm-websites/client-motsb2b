@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-pipe-manufactures-gets-more-leads",
+    title: "How Pipe Manufactures gets more leads",
+    excerpt: "How Pipe Manufactures gets more leads through industrial SEO, RFQ conversion, account targeting, outreach and disciplined sales follow-up.",
+    date: "2026-12-09",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-glass-manufacturers-can-get-more-enquiries",
     title: "how glass manufacturers can get more enquiries",
     excerpt: "Learn how glass manufacturers can get more enquiries through buyer targeting, technical content, specification marketing, outreach and follow-up.",
