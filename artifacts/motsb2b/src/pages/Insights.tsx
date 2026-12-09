@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-glass-manufacturers-can-get-more-enquiries",
+    title: "how glass manufacturers can get more enquiries",
+    excerpt: "Learn how glass manufacturers can get more enquiries through buyer targeting, technical content, specification marketing, outreach and follow-up.",
+    date: "2026-12-09",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-and-account-mapping-services-in-guwahati",
     title: "market research and account mapping services in Guwahati",
     excerpt: "Market research and account mapping services in Guwahati for B2B teams, covering target accounts, buyer roles, signals and prioritisation.",
