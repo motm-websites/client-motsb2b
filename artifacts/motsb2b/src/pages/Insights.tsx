@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "digital-visibility-authority-support-in-kuwait",
+    title: "Digital Visibility & Authority Support in Kuwait",
+    excerpt: "Digital Visibility & Authority Support in Kuwait for industrial B2B teams. See how MOTSB2B connects search presence, trust and sales enablement.",
+    date: "2026-12-09",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-b2b-it-companies-can-get-more-appointments",
     title: "How B2B It Companies can get more appointments",
     excerpt: "How B2B It Companies can get more appointments: build an ICP, target accounts, outreach sequences, qualified meetings, and a measurable sales pipeline.",

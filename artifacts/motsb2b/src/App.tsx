@@ -219,6 +219,7 @@ import MarketResearchAndAccountMappingServicesInGuwahatiPage from '@/pages/Marke
 import HowGlassManufacturersCanGetMoreEnquiriesPage from '@/pages/HowGlassManufacturersCanGetMoreEnquiriesPage';
 import HowPipeManufacturesGetsMoreLeadsPage from '@/pages/HowPipeManufacturesGetsMoreLeadsPage';
 import HowB2bItCompaniesCanGetMoreAppointmentsPage from '@/pages/HowB2bItCompaniesCanGetMoreAppointmentsPage';
+import DigitalVisibilityAuthoritySupportInKuwaitPage from '@/pages/DigitalVisibilityAuthoritySupportInKuwaitPage';
 
 const queryClient = new QueryClient();
 
@@ -486,6 +487,7 @@ function Router() {
             <Route path="/how-glass-manufacturers-can-get-more-enquiries" component={HowGlassManufacturersCanGetMoreEnquiriesPage} />
             <Route path="/how-pipe-manufactures-gets-more-leads" component={HowPipeManufacturesGetsMoreLeadsPage} />
             <Route path="/how-b2b-it-companies-can-get-more-appointments" component={HowB2bItCompaniesCanGetMoreAppointmentsPage} />
+            <Route path="/digital-visibility-authority-support-in-kuwait" component={DigitalVisibilityAuthoritySupportInKuwaitPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
