@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-b2b-it-companies-can-get-more-appointments",
+    title: "How B2B It Companies can get more appointments",
+    excerpt: "How B2B It Companies can get more appointments: build an ICP, target accounts, outreach sequences, qualified meetings, and a measurable sales pipeline.",
+    date: "2026-12-09",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-pipe-manufactures-gets-more-leads",
     title: "How Pipe Manufactures gets more leads",
     excerpt: "How Pipe Manufactures gets more leads through industrial SEO, RFQ conversion, account targeting, outreach and disciplined sales follow-up.",
