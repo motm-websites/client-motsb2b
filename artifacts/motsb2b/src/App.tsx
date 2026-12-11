@@ -224,6 +224,7 @@ import AccountBasedMarketingServicesInTripuraPage from '@/pages/AccountBasedMark
 import MarketResearchAccountMappingServicesInMizoramPage from '@/pages/MarketResearchAccountMappingServicesInMizoramPage';
 import SalesOutsourcingServicesInBhubaneswarPage from '@/pages/SalesOutsourcingServicesInBhubaneswarPage';
 import DigitalVisibilityAuthoritySupportInMalaysiaPage from '@/pages/DigitalVisibilityAuthoritySupportInMalaysiaPage';
+import B2bLeadGenerationServicesForSourcingCompaniesPage from '@/pages/B2bLeadGenerationServicesForSourcingCompaniesPage';
 
 const queryClient = new QueryClient();
 
@@ -496,6 +497,7 @@ function Router() {
             <Route path="/market-research-account-mapping-services-in-mizoram" component={MarketResearchAccountMappingServicesInMizoramPage} />
             <Route path="/sales-outsourcing-services-in-bhubaneswar" component={SalesOutsourcingServicesInBhubaneswarPage} />
             <Route path="/digital-visibility-authority-support-in-malaysia" component={DigitalVisibilityAuthoritySupportInMalaysiaPage} />
+            <Route path="/b2b-lead-generation-services-for-sourcing-companies" component={B2bLeadGenerationServicesForSourcingCompaniesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
