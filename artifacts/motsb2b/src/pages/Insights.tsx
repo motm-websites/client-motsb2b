@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-bhubaneswar",
+    title: "Sales Outsourcing Services in Bhubaneswar",
+    excerpt: "Sales Outsourcing Services in Bhubaneswar for industrial B2B teams seeking targeted prospecting, qualified meetings, and accountable pipeline execution.",
+    date: "2026-12-11",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-account-mapping-services-in-mizoram",
     title: "Market Research & Account Mapping Services in Mizoram",
     excerpt: "Market Research & Account Mapping Services in Mizoram for industrial teams seeking target accounts, buying-committee research, and sales-ready prioritisation.",
