@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-in-tripura",
+    title: "Account Based Marketing Services in Tripura",
+    excerpt: "Account Based Marketing Services in Tripura for industrial B2B teams, covering account selection, research, outreach, sales alignment, and measurement.",
+    date: "2026-12-11",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-authority-support-in-kuwait",
     title: "Digital Visibility & Authority Support in Kuwait",
     excerpt: "Digital Visibility & Authority Support in Kuwait for industrial B2B teams. See how MOTSB2B connects search presence, trust and sales enablement.",
