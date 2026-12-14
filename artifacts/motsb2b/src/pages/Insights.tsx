@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "sales-outsourcing-services-in-asansol",
+    title: "Sales Outsourcing Services in Asansol",
+    excerpt: "Sales Outsourcing Services in Asansol for industrial firms, covering prospecting, qualification, sales execution, and market entry support.",
+    date: "2026-12-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "digital-visibility-authority-support-in-denmark",
     title: "Digital Visibility & Authority Support in Denmark",
     excerpt: "Digital Visibility & Authority Support in Denmark for industrial B2B teams, covering search-led content, positioning, expert resources, and sales assets.",
