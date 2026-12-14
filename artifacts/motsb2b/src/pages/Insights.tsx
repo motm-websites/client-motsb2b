@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-tinplate-manufacturing-can-generate-more-quality-leads-and-enquiries",
+    title: "how Tinplate manufacturing can generate more quality leads and enquiries",
+    excerpt: "Learn how Tinplate manufacturing can generate more quality leads and enquiries through targeting, technical content, RFQ conversion and follow-up.",
+    date: "2026-12-14",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-account-mapping-services-in-goa",
     title: "Market Research & Account Mapping Services in Goa",
     excerpt: "Market Research & Account Mapping Services in Goa for industrial B2B teams seeking priority accounts, market intelligence, and focused sales execution.",

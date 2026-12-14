@@ -230,6 +230,7 @@ import SalesOutsourcingServicesInAsansolPage from '@/pages/SalesOutsourcingServi
 import B2bLeadGenerationServicesForRenovationCompaniesPage from '@/pages/B2bLeadGenerationServicesForRenovationCompaniesPage';
 import AccountBasedMarketingServicesInMizoramPage from '@/pages/AccountBasedMarketingServicesInMizoramPage';
 import MarketResearchAccountMappingServicesInGoaPage from '@/pages/MarketResearchAccountMappingServicesInGoaPage';
+import HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage from '@/pages/HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage';
 
 const queryClient = new QueryClient();
 
@@ -508,6 +509,7 @@ function Router() {
             <Route path="/b2b-lead-generation-services-for-renovation-companies" component={B2bLeadGenerationServicesForRenovationCompaniesPage} />
             <Route path="/account-based-marketing-services-in-mizoram" component={AccountBasedMarketingServicesInMizoramPage} />
             <Route path="/market-research-account-mapping-services-in-goa" component={MarketResearchAccountMappingServicesInGoaPage} />
+            <Route path="/how-tinplate-manufacturing-can-generate-more-quality-leads-and-enquiries" component={HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
