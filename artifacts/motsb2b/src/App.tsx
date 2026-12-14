@@ -225,6 +225,14 @@ import MarketResearchAccountMappingServicesInMizoramPage from '@/pages/MarketRes
 import SalesOutsourcingServicesInBhubaneswarPage from '@/pages/SalesOutsourcingServicesInBhubaneswarPage';
 import DigitalVisibilityAuthoritySupportInMalaysiaPage from '@/pages/DigitalVisibilityAuthoritySupportInMalaysiaPage';
 import B2bLeadGenerationServicesForSourcingCompaniesPage from '@/pages/B2bLeadGenerationServicesForSourcingCompaniesPage';
+import DigitalVisibilityAuthoritySupportInDenmarkPage from '@/pages/DigitalVisibilityAuthoritySupportInDenmarkPage';
+import SalesOutsourcingServicesInAsansolPage from '@/pages/SalesOutsourcingServicesInAsansolPage';
+import B2bLeadGenerationServicesForRenovationCompaniesPage from '@/pages/B2bLeadGenerationServicesForRenovationCompaniesPage';
+import AccountBasedMarketingServicesInMizoramPage from '@/pages/AccountBasedMarketingServicesInMizoramPage';
+import MarketResearchAccountMappingServicesInGoaPage from '@/pages/MarketResearchAccountMappingServicesInGoaPage';
+import HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage from '@/pages/HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage';
+import HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmentsPage';
+import WhyPvcManufacturersNeedSalesOutsourcingServicesPage from '@/pages/WhyPvcManufacturersNeedSalesOutsourcingServicesPage';
 
 const queryClient = new QueryClient();
 
@@ -498,6 +506,14 @@ function Router() {
             <Route path="/sales-outsourcing-services-in-bhubaneswar" component={SalesOutsourcingServicesInBhubaneswarPage} />
             <Route path="/digital-visibility-authority-support-in-malaysia" component={DigitalVisibilityAuthoritySupportInMalaysiaPage} />
             <Route path="/b2b-lead-generation-services-for-sourcing-companies" component={B2bLeadGenerationServicesForSourcingCompaniesPage} />
+            <Route path="/digital-visibility-authority-support-in-denmark" component={DigitalVisibilityAuthoritySupportInDenmarkPage} />
+            <Route path="/sales-outsourcing-services-in-asansol" component={SalesOutsourcingServicesInAsansolPage} />
+            <Route path="/b2b-lead-generation-services-for-renovation-companies" component={B2bLeadGenerationServicesForRenovationCompaniesPage} />
+            <Route path="/account-based-marketing-services-in-mizoram" component={AccountBasedMarketingServicesInMizoramPage} />
+            <Route path="/market-research-account-mapping-services-in-goa" component={MarketResearchAccountMappingServicesInGoaPage} />
+            <Route path="/how-tinplate-manufacturing-can-generate-more-quality-leads-and-enquiries" component={HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage} />
+            <Route path="/how-tool-steel-manufacturers-can-generate-domestic-and-international-b2b-appointments" component={HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmentsPage} />
+            <Route path="/why-pvc-manufacturers-need-sales-outsourcing-services" component={WhyPvcManufacturersNeedSalesOutsourcingServicesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
