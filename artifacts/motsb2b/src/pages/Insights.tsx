@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "account-based-marketing-services-in-mizoram",
+    title: "Account Based Marketing Services in Mizoram",
+    excerpt: "Account Based Marketing Services in Mizoram for industrial B2B teams: ICPs, account mapping, stakeholder outreach, sales alignment and measurement.",
+    date: "2026-12-14",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-lead-generation-services-for-renovation-companies",
     title: "B2B Lead Generation Services For Renovation Companies",
     excerpt: "B2B Lead Generation Services For Renovation Companies, covering target accounts, outreach, qualification, appointments, and pipeline support.",
