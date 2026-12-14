@@ -229,6 +229,7 @@ import DigitalVisibilityAuthoritySupportInDenmarkPage from '@/pages/DigitalVisib
 import SalesOutsourcingServicesInAsansolPage from '@/pages/SalesOutsourcingServicesInAsansolPage';
 import B2bLeadGenerationServicesForRenovationCompaniesPage from '@/pages/B2bLeadGenerationServicesForRenovationCompaniesPage';
 import AccountBasedMarketingServicesInMizoramPage from '@/pages/AccountBasedMarketingServicesInMizoramPage';
+import MarketResearchAccountMappingServicesInGoaPage from '@/pages/MarketResearchAccountMappingServicesInGoaPage';
 
 const queryClient = new QueryClient();
 
@@ -506,6 +507,7 @@ function Router() {
             <Route path="/sales-outsourcing-services-in-asansol" component={SalesOutsourcingServicesInAsansolPage} />
             <Route path="/b2b-lead-generation-services-for-renovation-companies" component={B2bLeadGenerationServicesForRenovationCompaniesPage} />
             <Route path="/account-based-marketing-services-in-mizoram" component={AccountBasedMarketingServicesInMizoramPage} />
+            <Route path="/market-research-account-mapping-services-in-goa" component={MarketResearchAccountMappingServicesInGoaPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
