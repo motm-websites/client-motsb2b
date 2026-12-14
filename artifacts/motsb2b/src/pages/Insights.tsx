@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-tool-steel-manufacturers-can-generate-domestic-and-international-b2b-appointments",
+    title: "How Tool Steel Manufacturers Can Generate Domestic and International B2B Appointments",
+    excerpt: "How Tool Steel Manufacturers Can Generate Domestic and International B2B Appointments through buyer targeting, outreach, qualification and export follow-up.",
+    date: "2026-12-14",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-tinplate-manufacturing-can-generate-more-quality-leads-and-enquiries",
     title: "how Tinplate manufacturing can generate more quality leads and enquiries",
     excerpt: "Learn how Tinplate manufacturing can generate more quality leads and enquiries through targeting, technical content, RFQ conversion and follow-up.",

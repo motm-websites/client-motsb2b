@@ -231,6 +231,7 @@ import B2bLeadGenerationServicesForRenovationCompaniesPage from '@/pages/B2bLead
 import AccountBasedMarketingServicesInMizoramPage from '@/pages/AccountBasedMarketingServicesInMizoramPage';
 import MarketResearchAccountMappingServicesInGoaPage from '@/pages/MarketResearchAccountMappingServicesInGoaPage';
 import HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage from '@/pages/HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage';
+import HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmentsPage';
 
 const queryClient = new QueryClient();
 
@@ -510,6 +511,7 @@ function Router() {
             <Route path="/account-based-marketing-services-in-mizoram" component={AccountBasedMarketingServicesInMizoramPage} />
             <Route path="/market-research-account-mapping-services-in-goa" component={MarketResearchAccountMappingServicesInGoaPage} />
             <Route path="/how-tinplate-manufacturing-can-generate-more-quality-leads-and-enquiries" component={HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage} />
+            <Route path="/how-tool-steel-manufacturers-can-generate-domestic-and-international-b2b-appointments" component={HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmentsPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
