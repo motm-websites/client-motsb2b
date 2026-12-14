@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-digital-marketing-for-engineering-plastics-industry",
+    title: "B2B Digital Marketing for Engineering Plastics Industry",
+    excerpt: "B2B Digital Marketing for Engineering Plastics Industry: build technical visibility, qualify buyers, align sales follow-up, and measure pipeline quality.",
+    date: "2026-12-14",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "why-pvc-manufacturers-need-sales-outsourcing-services",
     title: "Why PVC Manufacturers Need Sales Outsourcing Services",
     excerpt: "Why PVC Manufacturers Need Sales Outsourcing Services: a guide to expanding industrial sales coverage, pipeline activity, and buyer reach.",
