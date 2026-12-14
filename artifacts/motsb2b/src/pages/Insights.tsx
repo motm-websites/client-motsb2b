@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-lead-generation-services-for-renovation-companies",
+    title: "B2B Lead Generation Services For Renovation Companies",
+    excerpt: "B2B Lead Generation Services For Renovation Companies, covering target accounts, outreach, qualification, appointments, and pipeline support.",
+    date: "2026-12-14",
+    category: "Landing",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "sales-outsourcing-services-in-asansol",
     title: "Sales Outsourcing Services in Asansol",
     excerpt: "Sales Outsourcing Services in Asansol for industrial firms, covering prospecting, qualification, sales execution, and market entry support.",
