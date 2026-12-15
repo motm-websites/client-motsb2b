@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "why-plastic-pipes-and-fittings-need-sales-outsourcing-services",
+    title: "Why Plastic pipes and fittings Need Sales Outsourcing Services",
+    excerpt: "Why Plastic pipes and fittings Need Sales Outsourcing Services: B2B guide to channels, follow-up, quotes, and partner selection.",
+    date: "2026-12-15",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-rotational-moulding-can-get-domestic-and-international-b2b-appointments",
     title: "How Rotational moulding Can Get Domestic and International B2B Appointments",
     excerpt: "How Rotational moulding Can Get Domestic and International B2B Appointments: target buyers, qualify meetings, and build export-ready outreach.",

@@ -235,6 +235,7 @@ import HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmen
 import WhyPvcManufacturersNeedSalesOutsourcingServicesPage from '@/pages/WhyPvcManufacturersNeedSalesOutsourcingServicesPage';
 import B2bDigitalMarketingForEngineeringPlasticsIndustryPage from '@/pages/B2bDigitalMarketingForEngineeringPlasticsIndustryPage';
 import HowRotationalMouldingCanGetDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowRotationalMouldingCanGetDomesticAndInternationalB2bAppointmentsPage';
+import WhyPlasticPipesAndFittingsNeedSalesOutsourcingServicesPage from '@/pages/WhyPlasticPipesAndFittingsNeedSalesOutsourcingServicesPage';
 
 const queryClient = new QueryClient();
 
@@ -518,6 +519,7 @@ function Router() {
             <Route path="/why-pvc-manufacturers-need-sales-outsourcing-services" component={WhyPvcManufacturersNeedSalesOutsourcingServicesPage} />
             <Route path="/b2b-digital-marketing-for-engineering-plastics-industry" component={B2bDigitalMarketingForEngineeringPlasticsIndustryPage} />
             <Route path="/how-rotational-moulding-can-get-domestic-and-international-b2b-appointments" component={HowRotationalMouldingCanGetDomesticAndInternationalB2bAppointmentsPage} />
+            <Route path="/why-plastic-pipes-and-fittings-need-sales-outsourcing-services" component={WhyPlasticPipesAndFittingsNeedSalesOutsourcingServicesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
