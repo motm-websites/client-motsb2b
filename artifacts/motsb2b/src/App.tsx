@@ -237,6 +237,7 @@ import B2bDigitalMarketingForEngineeringPlasticsIndustryPage from '@/pages/B2bDi
 import HowRotationalMouldingCanGetDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowRotationalMouldingCanGetDomesticAndInternationalB2bAppointmentsPage';
 import WhyPlasticPipesAndFittingsNeedSalesOutsourcingServicesPage from '@/pages/WhyPlasticPipesAndFittingsNeedSalesOutsourcingServicesPage';
 import B2bDigitalMarketingForRailAndSpecialSteelProductsPage from '@/pages/B2bDigitalMarketingForRailAndSpecialSteelProductsPage';
+import HowCanPlasticExtrusionCanGenerateMoreQualityLeadsPage from '@/pages/HowCanPlasticExtrusionCanGenerateMoreQualityLeadsPage';
 
 const queryClient = new QueryClient();
 
@@ -522,6 +523,7 @@ function Router() {
             <Route path="/how-rotational-moulding-can-get-domestic-and-international-b2b-appointments" component={HowRotationalMouldingCanGetDomesticAndInternationalB2bAppointmentsPage} />
             <Route path="/why-plastic-pipes-and-fittings-need-sales-outsourcing-services" component={WhyPlasticPipesAndFittingsNeedSalesOutsourcingServicesPage} />
             <Route path="/b2b-digital-marketing-for-rail-and-special-steel-products" component={B2bDigitalMarketingForRailAndSpecialSteelProductsPage} />
+            <Route path="/how-can-plastic-extrusion-can-generate-more-quality-leads" component={HowCanPlasticExtrusionCanGenerateMoreQualityLeadsPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

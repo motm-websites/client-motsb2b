@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-can-plastic-extrusion-can-generate-more-quality-leads",
+    title: "How Can Plastic extrusion can generate more quality leads",
+    excerpt: "How Can Plastic extrusion can generate more quality leads: build a practical system for targeting buyers, improving technical content and qualifying inquiries.",
+    date: "2026-12-15",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-digital-marketing-for-rail-and-special-steel-products",
     title: "B2B Digital Marketing for Rail and special steel products",
     excerpt: "B2B Digital Marketing for Rail and special steel products for qualified opportunities through technical content, ABM and sales follow-up.",
