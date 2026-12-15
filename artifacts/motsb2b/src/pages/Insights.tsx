@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-account-mapping-services-for-structural-steel-sections",
+    title: "Market Research & Account Mapping Services For Structural steel sections",
+    excerpt: "Market Research & Account Mapping Services For Structural steel sections helps suppliers prioritise projects, buyers, and sales outreach.",
+    date: "2026-12-15",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-can-plastic-extrusion-can-generate-more-quality-leads",
     title: "How Can Plastic extrusion can generate more quality leads",
     excerpt: "How Can Plastic extrusion can generate more quality leads: build a practical system for targeting buyers, improving technical content and qualifying inquiries.",
