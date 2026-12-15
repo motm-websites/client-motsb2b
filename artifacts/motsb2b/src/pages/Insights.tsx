@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-rotational-moulding-can-get-domestic-and-international-b2b-appointments",
+    title: "How Rotational moulding Can Get Domestic and International B2B Appointments",
+    excerpt: "How Rotational moulding Can Get Domestic and International B2B Appointments: target buyers, qualify meetings, and build export-ready outreach.",
+    date: "2026-12-15",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-digital-marketing-for-engineering-plastics-industry",
     title: "B2B Digital Marketing for Engineering Plastics Industry",
     excerpt: "B2B Digital Marketing for Engineering Plastics Industry: build technical visibility, qualify buyers, align sales follow-up, and measure pipeline quality.",

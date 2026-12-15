@@ -234,6 +234,7 @@ import HowTinplateManufacturingCanGenerateMoreQualityLeadsAndEnquiriesPage from 
 import HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmentsPage';
 import WhyPvcManufacturersNeedSalesOutsourcingServicesPage from '@/pages/WhyPvcManufacturersNeedSalesOutsourcingServicesPage';
 import B2bDigitalMarketingForEngineeringPlasticsIndustryPage from '@/pages/B2bDigitalMarketingForEngineeringPlasticsIndustryPage';
+import HowRotationalMouldingCanGetDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowRotationalMouldingCanGetDomesticAndInternationalB2bAppointmentsPage';
 
 const queryClient = new QueryClient();
 
@@ -516,6 +517,7 @@ function Router() {
             <Route path="/how-tool-steel-manufacturers-can-generate-domestic-and-international-b2b-appointments" component={HowToolSteelManufacturersCanGenerateDomesticAndInternationalB2bAppointmentsPage} />
             <Route path="/why-pvc-manufacturers-need-sales-outsourcing-services" component={WhyPvcManufacturersNeedSalesOutsourcingServicesPage} />
             <Route path="/b2b-digital-marketing-for-engineering-plastics-industry" component={B2bDigitalMarketingForEngineeringPlasticsIndustryPage} />
+            <Route path="/how-rotational-moulding-can-get-domestic-and-international-b2b-appointments" component={HowRotationalMouldingCanGetDomesticAndInternationalB2bAppointmentsPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
