@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-digital-marketing-for-rail-and-special-steel-products",
+    title: "B2B Digital Marketing for Rail and special steel products",
+    excerpt: "B2B Digital Marketing for Rail and special steel products for qualified opportunities through technical content, ABM and sales follow-up.",
+    date: "2026-12-15",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "why-plastic-pipes-and-fittings-need-sales-outsourcing-services",
     title: "Why Plastic pipes and fittings Need Sales Outsourcing Services",
     excerpt: "Why Plastic pipes and fittings Need Sales Outsourcing Services: B2B guide to channels, follow-up, quotes, and partner selection.",
