@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "why-magnesium-products-need-sales-outsourcing-services",
+    title: "Why Magnesium products Need Sales Outsourcing Services",
+    excerpt: "Why Magnesium products Need Sales Outsourcing Services: a guide to technical prospecting, account targeting, and B2B pipeline execution.",
+    date: "2026-12-16",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-digital-marketing-for-brass-and-bronze-manufacturing",
     title: "B2B Digital Marketing for Brass and bronze manufacturing",
     excerpt: "B2B Digital Marketing for Brass and bronze manufacturing: a practical framework for technical visibility, RFQ generation, outreach and pipeline measurement.",

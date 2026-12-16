@@ -240,6 +240,7 @@ import B2bDigitalMarketingForRailAndSpecialSteelProductsPage from '@/pages/B2bDi
 import HowCanPlasticExtrusionCanGenerateMoreQualityLeadsPage from '@/pages/HowCanPlasticExtrusionCanGenerateMoreQualityLeadsPage';
 import MarketResearchAccountMappingServicesForStructuralSteelSectionsPage from '@/pages/MarketResearchAccountMappingServicesForStructuralSteelSectionsPage';
 import B2bDigitalMarketingForBrassAndBronzeManufacturingPage from '@/pages/B2bDigitalMarketingForBrassAndBronzeManufacturingPage';
+import WhyMagnesiumProductsNeedSalesOutsourcingServicesPage from '@/pages/WhyMagnesiumProductsNeedSalesOutsourcingServicesPage';
 
 const queryClient = new QueryClient();
 
@@ -528,6 +529,7 @@ function Router() {
             <Route path="/how-can-plastic-extrusion-can-generate-more-quality-leads" component={HowCanPlasticExtrusionCanGenerateMoreQualityLeadsPage} />
             <Route path="/market-research-account-mapping-services-for-structural-steel-sections" component={MarketResearchAccountMappingServicesForStructuralSteelSectionsPage} />
             <Route path="/b2b-digital-marketing-for-brass-and-bronze-manufacturing" component={B2bDigitalMarketingForBrassAndBronzeManufacturingPage} />
+            <Route path="/why-magnesium-products-need-sales-outsourcing-services" component={WhyMagnesiumProductsNeedSalesOutsourcingServicesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
