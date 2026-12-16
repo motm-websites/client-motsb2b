@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-account-mapping-services-for-tool-steel-manufacturing",
+    title: "Market Research & Account Mapping Services For Tool steel manufacturing",
+    excerpt: "Market Research & Account Mapping Services For Tool steel manufacturing to identify target accounts, map buying groups, and prioritize sales outreach.",
+    date: "2026-12-16",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-nickel-and-specialty-alloys-can-get-domestic-and-international-b2b-appointments",
     title: "How Nickel and specialty alloys Can Get Domestic and International B2B Appointments",
     excerpt: "How Nickel and specialty alloys Can Get Domestic and International B2B Appointments through account mapping, qualification, outreach and export sales follow-up.",
