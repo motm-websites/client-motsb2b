@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-zinc-production-and-die-casting-can-get-more-leads",
+    title: "How Zinc production and die casting Can get more leads",
+    excerpt: "How Zinc production and die casting Can get more leads: practical OEM targeting, RFQ, SEO, outreach, CRM, and trade show follow-up guidance.",
+    date: "2026-12-16",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "why-magnesium-products-need-sales-outsourcing-services",
     title: "Why Magnesium products Need Sales Outsourcing Services",
     excerpt: "Why Magnesium products Need Sales Outsourcing Services: a guide to technical prospecting, account targeting, and B2B pipeline execution.",
