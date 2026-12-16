@@ -242,6 +242,7 @@ import MarketResearchAccountMappingServicesForStructuralSteelSectionsPage from '
 import B2bDigitalMarketingForBrassAndBronzeManufacturingPage from '@/pages/B2bDigitalMarketingForBrassAndBronzeManufacturingPage';
 import WhyMagnesiumProductsNeedSalesOutsourcingServicesPage from '@/pages/WhyMagnesiumProductsNeedSalesOutsourcingServicesPage';
 import HowZincProductionAndDieCastingCanGetMoreLeadsPage from '@/pages/HowZincProductionAndDieCastingCanGetMoreLeadsPage';
+import HowNickelAndSpecialtyAlloysCanGetDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowNickelAndSpecialtyAlloysCanGetDomesticAndInternationalB2bAppointmentsPage';
 
 const queryClient = new QueryClient();
 
@@ -532,6 +533,7 @@ function Router() {
             <Route path="/b2b-digital-marketing-for-brass-and-bronze-manufacturing" component={B2bDigitalMarketingForBrassAndBronzeManufacturingPage} />
             <Route path="/why-magnesium-products-need-sales-outsourcing-services" component={WhyMagnesiumProductsNeedSalesOutsourcingServicesPage} />
             <Route path="/how-zinc-production-and-die-casting-can-get-more-leads" component={HowZincProductionAndDieCastingCanGetMoreLeadsPage} />
+            <Route path="/how-nickel-and-specialty-alloys-can-get-domestic-and-international-b2b-appointments" component={HowNickelAndSpecialtyAlloysCanGetDomesticAndInternationalB2bAppointmentsPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-nickel-and-specialty-alloys-can-get-domestic-and-international-b2b-appointments",
+    title: "How Nickel and specialty alloys Can Get Domestic and International B2B Appointments",
+    excerpt: "How Nickel and specialty alloys Can Get Domestic and International B2B Appointments through account mapping, qualification, outreach and export sales follow-up.",
+    date: "2026-12-16",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-zinc-production-and-die-casting-can-get-more-leads",
     title: "How Zinc production and die casting Can get more leads",
     excerpt: "How Zinc production and die casting Can get more leads: practical OEM targeting, RFQ, SEO, outreach, CRM, and trade show follow-up guidance.",
