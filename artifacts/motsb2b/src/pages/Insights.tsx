@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-digital-marketing-for-brass-and-bronze-manufacturing",
+    title: "B2B Digital Marketing for Brass and bronze manufacturing",
+    excerpt: "B2B Digital Marketing for Brass and bronze manufacturing: a practical framework for technical visibility, RFQ generation, outreach and pipeline measurement.",
+    date: "2026-12-16",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-account-mapping-services-for-structural-steel-sections",
     title: "Market Research & Account Mapping Services For Structural steel sections",
     excerpt: "Market Research & Account Mapping Services For Structural steel sections helps suppliers prioritise projects, buyers, and sales outreach.",

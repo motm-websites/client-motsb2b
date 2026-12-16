@@ -239,6 +239,7 @@ import WhyPlasticPipesAndFittingsNeedSalesOutsourcingServicesPage from '@/pages/
 import B2bDigitalMarketingForRailAndSpecialSteelProductsPage from '@/pages/B2bDigitalMarketingForRailAndSpecialSteelProductsPage';
 import HowCanPlasticExtrusionCanGenerateMoreQualityLeadsPage from '@/pages/HowCanPlasticExtrusionCanGenerateMoreQualityLeadsPage';
 import MarketResearchAccountMappingServicesForStructuralSteelSectionsPage from '@/pages/MarketResearchAccountMappingServicesForStructuralSteelSectionsPage';
+import B2bDigitalMarketingForBrassAndBronzeManufacturingPage from '@/pages/B2bDigitalMarketingForBrassAndBronzeManufacturingPage';
 
 const queryClient = new QueryClient();
 
@@ -526,6 +527,7 @@ function Router() {
             <Route path="/b2b-digital-marketing-for-rail-and-special-steel-products" component={B2bDigitalMarketingForRailAndSpecialSteelProductsPage} />
             <Route path="/how-can-plastic-extrusion-can-generate-more-quality-leads" component={HowCanPlasticExtrusionCanGenerateMoreQualityLeadsPage} />
             <Route path="/market-research-account-mapping-services-for-structural-steel-sections" component={MarketResearchAccountMappingServicesForStructuralSteelSectionsPage} />
+            <Route path="/b2b-digital-marketing-for-brass-and-bronze-manufacturing" component={B2bDigitalMarketingForBrassAndBronzeManufacturingPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
