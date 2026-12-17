@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-account-mapping-services-for-blowers-and-industrial-fans",
+    title: "Market Research & Account Mapping Services For Blowers and industrial fans",
+    excerpt: "Market Research & Account Mapping Services For Blowers and industrial fans helps suppliers identify target accounts, applications, buyer roles, and sales priorities.",
+    date: "2026-12-17",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-digital-marketing-for-industrial-ovens-and-furnaces",
     title: "B2B Digital Marketing for Industrial ovens and furnaces",
     excerpt: "B2B Digital Marketing for Industrial ovens and furnaces, for manufacturers seeking technical visibility, qualified accounts and better sales follow-up.",
