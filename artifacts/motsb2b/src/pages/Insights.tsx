@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-digital-marketing-for-industrial-ovens-and-furnaces",
+    title: "B2B Digital Marketing for Industrial ovens and furnaces",
+    excerpt: "B2B Digital Marketing for Industrial ovens and furnaces, for manufacturers seeking technical visibility, qualified accounts and better sales follow-up.",
+    date: "2026-12-17",
+    category: "Landing",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-account-mapping-services-for-tool-steel-manufacturing",
     title: "Market Research & Account Mapping Services For Tool steel manufacturing",
     excerpt: "Market Research & Account Mapping Services For Tool steel manufacturing to identify target accounts, map buying groups, and prioritize sales outreach.",
