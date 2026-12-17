@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-to-get-best-appointments-for-power-generation-equipment",
+    title: "How to get best appointments for Power generation equipment",
+    excerpt: "How to get best appointments for Power generation equipment: target buyers, qualify demand, book meetings, and manage B2B follow-up.",
+    date: "2026-12-17",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "why-industrial-cleaning-machinery-need-lead-generation-services",
     title: "Why Industrial cleaning machinery Need Lead Generation Services",
     excerpt: "Why Industrial cleaning machinery Need Lead Generation Services: learn how qualified B2B pipeline building supports complex equipment sales.",
