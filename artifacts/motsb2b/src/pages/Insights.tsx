@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-to-improve-sales-for-vacuum-pumps-and-systems",
+    title: "How to Improve Sales for Vacuum pumps and systems",
+    excerpt: "How to Improve Sales for Vacuum pumps and systems: target applications, win RFQs, build technical proof, and grow industrial B2B pipeline.",
+    date: "2026-12-17",
+    category: "Guide",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-account-mapping-services-for-blowers-and-industrial-fans",
     title: "Market Research & Account Mapping Services For Blowers and industrial fans",
     excerpt: "Market Research & Account Mapping Services For Blowers and industrial fans helps suppliers identify target accounts, applications, buyer roles, and sales priorities.",

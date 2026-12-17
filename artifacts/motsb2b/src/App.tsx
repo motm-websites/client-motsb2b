@@ -246,6 +246,7 @@ import HowNickelAndSpecialtyAlloysCanGetDomesticAndInternationalB2bAppointmentsP
 import MarketResearchAccountMappingServicesForToolSteelManufacturingPage from '@/pages/MarketResearchAccountMappingServicesForToolSteelManufacturingPage';
 import B2bDigitalMarketingForIndustrialOvensAndFurnacesPage from '@/pages/B2bDigitalMarketingForIndustrialOvensAndFurnacesPage';
 import MarketResearchAccountMappingServicesForBlowersAndIndustrialFansPage from '@/pages/MarketResearchAccountMappingServicesForBlowersAndIndustrialFansPage';
+import HowToImproveSalesForVacuumPumpsAndSystemsPage from '@/pages/HowToImproveSalesForVacuumPumpsAndSystemsPage';
 
 const queryClient = new QueryClient();
 
@@ -540,6 +541,7 @@ function Router() {
             <Route path="/market-research-account-mapping-services-for-tool-steel-manufacturing" component={MarketResearchAccountMappingServicesForToolSteelManufacturingPage} />
             <Route path="/b2b-digital-marketing-for-industrial-ovens-and-furnaces" component={B2bDigitalMarketingForIndustrialOvensAndFurnacesPage} />
             <Route path="/market-research-account-mapping-services-for-blowers-and-industrial-fans" component={MarketResearchAccountMappingServicesForBlowersAndIndustrialFansPage} />
+            <Route path="/how-to-improve-sales-for-vacuum-pumps-and-systems" component={HowToImproveSalesForVacuumPumpsAndSystemsPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
