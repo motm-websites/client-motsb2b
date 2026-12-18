@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "market-research-account-mapping-services-for-agricultural-machinery",
+    title: "Market Research & Account Mapping Services For Agricultural machinery",
+    excerpt: "Market Research & Account Mapping Services For Agricultural machinery: explore research scope, account prioritization, buyer mapping, and deliverables.",
+    date: "2026-12-18",
+    category: "Landing",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-to-improve-sales-for-surface-treatment-machinery",
     title: "How to Improve Sales for Surface treatment machinery",
     excerpt: "How to Improve Sales for Surface treatment machinery: find buyers, qualify applications, demonstrate value and follow up on industrial opportunities.",
