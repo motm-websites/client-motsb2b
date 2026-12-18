@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-to-get-best-appointments-for-refrigeration-and-cooling-machinery",
+    title: "How to get best appointments for Refrigeration and cooling machinery",
+    excerpt: "How to get best appointments for Refrigeration and cooling machinery: identify buyers, plan outreach and qualify B2B meetings.",
+    date: "2026-12-18",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-digital-marketing-for-material-handling-machinery",
     title: "B2B Digital Marketing for Material handling machinery",
     excerpt: "B2B Digital Marketing for Material handling machinery: reach industrial buyers through search, technical content and LinkedIn, and qualify sales inquiries.",
