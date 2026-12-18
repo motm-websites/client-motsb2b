@@ -249,6 +249,7 @@ import MarketResearchAccountMappingServicesForBlowersAndIndustrialFansPage from 
 import HowToImproveSalesForVacuumPumpsAndSystemsPage from '@/pages/HowToImproveSalesForVacuumPumpsAndSystemsPage';
 import WhyIndustrialCleaningMachineryNeedLeadGenerationServicesPage from '@/pages/WhyIndustrialCleaningMachineryNeedLeadGenerationServicesPage';
 import HowToGetBestAppointmentsForPowerGenerationEquipmentPage from '@/pages/HowToGetBestAppointmentsForPowerGenerationEquipmentPage';
+import WhyCranesAndHoistsNeedLeadGenerationServicesPage from '@/pages/WhyCranesAndHoistsNeedLeadGenerationServicesPage';
 
 const queryClient = new QueryClient();
 
@@ -546,6 +547,7 @@ function Router() {
             <Route path="/how-to-improve-sales-for-vacuum-pumps-and-systems" component={HowToImproveSalesForVacuumPumpsAndSystemsPage} />
             <Route path="/why-industrial-cleaning-machinery-need-lead-generation-services" component={WhyIndustrialCleaningMachineryNeedLeadGenerationServicesPage} />
             <Route path="/how-to-get-best-appointments-for-power-generation-equipment" component={HowToGetBestAppointmentsForPowerGenerationEquipmentPage} />
+            <Route path="/why-cranes-and-hoists-need-lead-generation-services" component={WhyCranesAndHoistsNeedLeadGenerationServicesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

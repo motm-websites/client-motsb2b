@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "why-cranes-and-hoists-need-lead-generation-services",
+    title: "Why Cranes and hoists Need Lead Generation Services",
+    excerpt: "Why Cranes and hoists Need Lead Generation Services helps industrial suppliers build qualified pipelines through targeting, outreach, and ROI tracking.",
+    date: "2026-12-18",
+    category: "Insights",
+    readTime: "7 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-to-get-best-appointments-for-power-generation-equipment",
     title: "How to get best appointments for Power generation equipment",
     excerpt: "How to get best appointments for Power generation equipment: target buyers, qualify demand, book meetings, and manage B2B follow-up.",
