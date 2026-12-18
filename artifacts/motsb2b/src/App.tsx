@@ -252,6 +252,7 @@ import HowToGetBestAppointmentsForPowerGenerationEquipmentPage from '@/pages/How
 import WhyCranesAndHoistsNeedLeadGenerationServicesPage from '@/pages/WhyCranesAndHoistsNeedLeadGenerationServicesPage';
 import B2bDigitalMarketingForMaterialHandlingMachineryPage from '@/pages/B2bDigitalMarketingForMaterialHandlingMachineryPage';
 import HowToGetBestAppointmentsForRefrigerationAndCoolingMachineryPage from '@/pages/HowToGetBestAppointmentsForRefrigerationAndCoolingMachineryPage';
+import HowToImproveSalesForSurfaceTreatmentMachineryPage from '@/pages/HowToImproveSalesForSurfaceTreatmentMachineryPage';
 
 const queryClient = new QueryClient();
 
@@ -552,6 +553,7 @@ function Router() {
             <Route path="/why-cranes-and-hoists-need-lead-generation-services" component={WhyCranesAndHoistsNeedLeadGenerationServicesPage} />
             <Route path="/b2b-digital-marketing-for-material-handling-machinery" component={B2bDigitalMarketingForMaterialHandlingMachineryPage} />
             <Route path="/how-to-get-best-appointments-for-refrigeration-and-cooling-machinery" component={HowToGetBestAppointmentsForRefrigerationAndCoolingMachineryPage} />
+            <Route path="/how-to-improve-sales-for-surface-treatment-machinery" component={HowToImproveSalesForSurfaceTreatmentMachineryPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

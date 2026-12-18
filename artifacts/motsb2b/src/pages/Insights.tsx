@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-to-improve-sales-for-surface-treatment-machinery",
+    title: "How to Improve Sales for Surface treatment machinery",
+    excerpt: "How to Improve Sales for Surface treatment machinery: find buyers, qualify applications, demonstrate value and follow up on industrial opportunities.",
+    date: "2026-12-18",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-to-get-best-appointments-for-refrigeration-and-cooling-machinery",
     title: "How to get best appointments for Refrigeration and cooling machinery",
     excerpt: "How to get best appointments for Refrigeration and cooling machinery: identify buyers, plan outreach and qualify B2B meetings.",
