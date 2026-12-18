@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-digital-marketing-for-material-handling-machinery",
+    title: "B2B Digital Marketing for Material handling machinery",
+    excerpt: "B2B Digital Marketing for Material handling machinery: reach industrial buyers through search, technical content and LinkedIn, and qualify sales inquiries.",
+    date: "2026-12-18",
+    category: "Landing",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "why-cranes-and-hoists-need-lead-generation-services",
     title: "Why Cranes and hoists Need Lead Generation Services",
     excerpt: "Why Cranes and hoists Need Lead Generation Services helps industrial suppliers build qualified pipelines through targeting, outreach, and ROI tracking.",
