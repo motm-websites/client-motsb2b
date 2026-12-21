@@ -257,6 +257,7 @@ import MarketResearchAccountMappingServicesForAgriculturalMachineryPage from '@/
 import PowerfulStrategiesToBoostYourConstructionSalesPage from '@/pages/PowerfulStrategiesToBoostYourConstructionSalesPage';
 import HowCanGearManufacturingCompaniesGetMoreB2bAppointmentsPage from '@/pages/HowCanGearManufacturingCompaniesGetMoreB2bAppointmentsPage';
 import WhyDoGrindingAndHoningCompaniesNeedB2bDigitalMarketingsPage from '@/pages/WhyDoGrindingAndHoningCompaniesNeedB2bDigitalMarketingsPage';
+import HowCanMarketResearchGenerateMoreB2bOpportunitiesForPowderCoatingCompaniesPage from '@/pages/HowCanMarketResearchGenerateMoreB2bOpportunitiesForPowderCoatingCompaniesPage';
 
 const queryClient = new QueryClient();
 
@@ -562,6 +563,7 @@ function Router() {
             <Route path="/powerful-strategies-to-boost-your-construction-sales" component={PowerfulStrategiesToBoostYourConstructionSalesPage} />
             <Route path="/how-can-gear-manufacturing-companies-get-more-b2b-appointments" component={HowCanGearManufacturingCompaniesGetMoreB2bAppointmentsPage} />
             <Route path="/why-do-grinding-and-honing-companies-need-b2b-digital-marketings" component={WhyDoGrindingAndHoningCompaniesNeedB2bDigitalMarketingsPage} />
+            <Route path="/how-can-market-research-generate-more-b2b-opportunities-for-powder-coating-companies" component={HowCanMarketResearchGenerateMoreB2bOpportunitiesForPowderCoatingCompaniesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

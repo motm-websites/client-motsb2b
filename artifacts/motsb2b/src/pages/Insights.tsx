@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-can-market-research-generate-more-b2b-opportunities-for-powder-coating-companies",
+    title: "How Can Market Research Generate More B2B Opportunities for Powder Coating Companies",
+    excerpt: "How Can Market Research Generate More B2B Opportunities for Powder Coating Companies: Find buyers, assess local demand and qualify leads.",
+    date: "2026-12-21",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "why-do-grinding-and-honing-companies-need-b2b-digital-marketings",
     title: "Why Do Grinding and Honing Companies Need B2B Digital Marketings",
     excerpt: "Why Do Grinding and Honing Companies Need B2B Digital Marketings: Reach qualified buyers with capability content, targeted channels and RFQ tracking.",
