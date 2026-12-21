@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "what-are-the-benefits-of-b2b-lead-generation-for-hydraulic-press-companies",
+    title: "What Are the Benefits of B2B Lead Generation for Hydraulic Press Companies",
+    excerpt: "What Are the Benefits of B2B Lead Generation for Hydraulic Press Companies? Explore buyer fit, outreach channels and pipeline measurement.",
+    date: "2026-12-21",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-can-market-research-generate-more-b2b-opportunities-for-powder-coating-companies",
     title: "How Can Market Research Generate More B2B Opportunities for Powder Coating Companies",
     excerpt: "How Can Market Research Generate More B2B Opportunities for Powder Coating Companies: Find buyers, assess local demand and qualify leads.",
