@@ -255,6 +255,7 @@ import HowToGetBestAppointmentsForRefrigerationAndCoolingMachineryPage from '@/p
 import HowToImproveSalesForSurfaceTreatmentMachineryPage from '@/pages/HowToImproveSalesForSurfaceTreatmentMachineryPage';
 import MarketResearchAccountMappingServicesForAgriculturalMachineryPage from '@/pages/MarketResearchAccountMappingServicesForAgriculturalMachineryPage';
 import PowerfulStrategiesToBoostYourConstructionSalesPage from '@/pages/PowerfulStrategiesToBoostYourConstructionSalesPage';
+import HowCanGearManufacturingCompaniesGetMoreB2bAppointmentsPage from '@/pages/HowCanGearManufacturingCompaniesGetMoreB2bAppointmentsPage';
 
 const queryClient = new QueryClient();
 
@@ -558,6 +559,7 @@ function Router() {
             <Route path="/how-to-improve-sales-for-surface-treatment-machinery" component={HowToImproveSalesForSurfaceTreatmentMachineryPage} />
             <Route path="/market-research-account-mapping-services-for-agricultural-machinery" component={MarketResearchAccountMappingServicesForAgriculturalMachineryPage} />
             <Route path="/powerful-strategies-to-boost-your-construction-sales" component={PowerfulStrategiesToBoostYourConstructionSalesPage} />
+            <Route path="/how-can-gear-manufacturing-companies-get-more-b2b-appointments" component={HowCanGearManufacturingCompaniesGetMoreB2bAppointmentsPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

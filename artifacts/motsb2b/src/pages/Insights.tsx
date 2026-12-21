@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-can-gear-manufacturing-companies-get-more-b2b-appointments",
+    title: "How Can Gear Manufacturing Companies Get More B2B Appointments",
+    excerpt: "How Can Gear Manufacturing Companies Get More B2B Appointments? Find suitable OEMs, tailor outreach, qualify meetings and track results.",
+    date: "2026-12-21",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "powerful-strategies-to-boost-your-construction-sales",
     title: "Powerful Strategies to Boost your Construction Sales",
     excerpt: "Powerful Strategies to Boost your Construction Sales: prospect for projects, qualify leads, improve bids and follow up with buyers.",
