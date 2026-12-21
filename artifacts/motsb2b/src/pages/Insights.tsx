@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "powerful-strategies-to-boost-your-construction-sales",
+    title: "Powerful Strategies to Boost your Construction Sales",
+    excerpt: "Powerful Strategies to Boost your Construction Sales: prospect for projects, qualify leads, improve bids and follow up with buyers.",
+    date: "2026-12-21",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "market-research-account-mapping-services-for-agricultural-machinery",
     title: "Market Research & Account Mapping Services For Agricultural machinery",
     excerpt: "Market Research & Account Mapping Services For Agricultural machinery: explore research scope, account prioritization, buyer mapping, and deliverables.",
