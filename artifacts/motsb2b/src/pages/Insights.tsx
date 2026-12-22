@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "looking-for-more-b2b-appointments-for-your-metal-spinning-industries",
+    title: "Looking For more b2b appointments for your Metal spinning industries",
+    excerpt: "Looking For more b2b appointments for your Metal spinning industries? Target buyers, start conversations, and qualify meetings with MOTSB2B.",
+    date: "2026-12-22",
+    category: "Landing",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-can-we-improve-leads-for-seamless-steel-pipes",
     title: "How Can we improve leads for Seamless steel pipes",
     excerpt: "How Can we improve leads for Seamless steel pipes: target industrial buyers, improve product pages, choose channels and qualify inquiries.",
