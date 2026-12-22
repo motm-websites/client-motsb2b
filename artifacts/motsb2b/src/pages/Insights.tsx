@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-can-market-research-generate-more-b2b-opportunities-for-steel-bars-and-rods-companies",
+    title: "How Can Market Research Generate More B2B Opportunities for Steel bars and rods Companies",
+    excerpt: "How Can Market Research Generate More B2B Opportunities for Steel bars and rods Companies: Find, prioritize and qualify buyers.",
+    date: "2026-12-22",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "powerful-strategies-to-boost-your-cold-forging-sales-across-world",
     title: "Powerful Strategies to Boost your Cold forging Sales across world",
     excerpt: "Powerful Strategies to Boost your Cold forging Sales across world: find buyers, assess export markets and build a qualified sales pipeline.",
