@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-can-we-improve-leads-for-seamless-steel-pipes",
+    title: "How Can we improve leads for Seamless steel pipes",
+    excerpt: "How Can we improve leads for Seamless steel pipes: target industrial buyers, improve product pages, choose channels and qualify inquiries.",
+    date: "2026-12-22",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "what-are-the-benefits-of-b2b-lead-generation-for-hydraulic-press-companies",
     title: "What Are the Benefits of B2B Lead Generation for Hydraulic Press Companies",
     excerpt: "What Are the Benefits of B2B Lead Generation for Hydraulic Press Companies? Explore buyer fit, outreach channels and pipeline measurement.",

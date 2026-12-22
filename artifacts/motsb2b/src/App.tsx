@@ -259,6 +259,7 @@ import HowCanGearManufacturingCompaniesGetMoreB2bAppointmentsPage from '@/pages/
 import WhyDoGrindingAndHoningCompaniesNeedB2bDigitalMarketingsPage from '@/pages/WhyDoGrindingAndHoningCompaniesNeedB2bDigitalMarketingsPage';
 import HowCanMarketResearchGenerateMoreB2bOpportunitiesForPowderCoatingCompaniesPage from '@/pages/HowCanMarketResearchGenerateMoreB2bOpportunitiesForPowderCoatingCompaniesPage';
 import WhatAreTheBenefitsOfB2bLeadGenerationForHydraulicPressCompaniesPage from '@/pages/WhatAreTheBenefitsOfB2bLeadGenerationForHydraulicPressCompaniesPage';
+import HowCanWeImproveLeadsForSeamlessSteelPipesPage from '@/pages/HowCanWeImproveLeadsForSeamlessSteelPipesPage';
 
 const queryClient = new QueryClient();
 
@@ -566,6 +567,7 @@ function Router() {
             <Route path="/why-do-grinding-and-honing-companies-need-b2b-digital-marketings" component={WhyDoGrindingAndHoningCompaniesNeedB2bDigitalMarketingsPage} />
             <Route path="/how-can-market-research-generate-more-b2b-opportunities-for-powder-coating-companies" component={HowCanMarketResearchGenerateMoreB2bOpportunitiesForPowderCoatingCompaniesPage} />
             <Route path="/what-are-the-benefits-of-b2b-lead-generation-for-hydraulic-press-companies" component={WhatAreTheBenefitsOfB2bLeadGenerationForHydraulicPressCompaniesPage} />
+            <Route path="/how-can-we-improve-leads-for-seamless-steel-pipes" component={HowCanWeImproveLeadsForSeamlessSteelPipesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
