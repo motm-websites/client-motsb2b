@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "powerful-strategies-to-boost-your-cold-forging-sales-across-world",
+    title: "Powerful Strategies to Boost your Cold forging Sales across world",
+    excerpt: "Powerful Strategies to Boost your Cold forging Sales across world: find buyers, assess export markets and build a qualified sales pipeline.",
+    date: "2026-12-22",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-digital-marketing-for-plastic-masterbatches",
     title: "B2B Digital Marketing for Plastic masterbatches",
     excerpt: "B2B Digital Marketing for Plastic masterbatches: reach industrial buyers with technical content, qualified leads and sales follow-up.",
