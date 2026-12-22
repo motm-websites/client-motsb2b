@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-digital-marketing-for-plastic-masterbatches",
+    title: "B2B Digital Marketing for Plastic masterbatches",
+    excerpt: "B2B Digital Marketing for Plastic masterbatches: reach industrial buyers with technical content, qualified leads and sales follow-up.",
+    date: "2026-12-22",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "looking-for-more-b2b-appointments-for-your-metal-spinning-industries",
     title: "Looking For more b2b appointments for your Metal spinning industries",
     excerpt: "Looking For more b2b appointments for your Metal spinning industries? Target buyers, start conversations, and qualify meetings with MOTSB2B.",
