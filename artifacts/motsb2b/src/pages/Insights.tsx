@@ -61,7 +61,7 @@ export const posts: Post[] = [
     slug: "looking-for-more-b2b-appointments-for-your-metal-spinning-industries",
     title: "Looking For more b2b appointments for your Metal spinning industries",
     excerpt: "Looking For more b2b appointments for your Metal spinning industries? Target buyers, start conversations, and qualify meetings with MOTSB2B.",
-    date: "2026-12-22",
+    date: "2026-12-23",
     category: "Landing",
     readTime: "5 min",
     icon: TrendingDown,
