@@ -41,7 +41,7 @@ export const posts: Post[] = [
     slug: "powerful-strategies-to-boost-your-cold-forging-sales-across-world",
     title: "Powerful Strategies to Boost your Cold forging Sales across world",
     excerpt: "Powerful Strategies to Boost your Cold forging Sales across world: find buyers, assess export markets and build a qualified sales pipeline.",
-    date: "2026-12-22",
+    date: "2026-12-23",
     category: "Guide",
     readTime: "5 min",
     icon: TrendingDown,
