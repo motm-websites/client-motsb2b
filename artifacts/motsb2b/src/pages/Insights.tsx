@@ -71,7 +71,7 @@ export const posts: Post[] = [
     slug: "how-can-we-improve-leads-for-seamless-steel-pipes",
     title: "How Can we improve leads for Seamless steel pipes",
     excerpt: "How Can we improve leads for Seamless steel pipes: target industrial buyers, improve product pages, choose channels and qualify inquiries.",
-    date: "2026-12-23",
+    date: "2026-12-24",
     category: "Guide",
     readTime: "5 min",
     icon: TrendingDown,
