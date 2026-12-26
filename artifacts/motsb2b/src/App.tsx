@@ -266,6 +266,7 @@ import PowerfulStrategiesToBoostYourColdForgingSalesAcrossWorldPage from '@/page
 import HowCanMarketResearchGenerateMoreB2bOpportunitiesForSteelBarsAndRodsCompaniesPage from '@/pages/HowCanMarketResearchGenerateMoreB2bOpportunitiesForSteelBarsAndRodsCompaniesPage';
 import HowCanWeImproveLeadsForPowerGenerationEquipmentPage from '@/pages/HowCanWeImproveLeadsForPowerGenerationEquipmentPage';
 import HowCanMarketResearchGenerateMoreB2bOpportunitiesForCranesAndHoistsPage from '@/pages/HowCanMarketResearchGenerateMoreB2bOpportunitiesForCranesAndHoistsPage';
+import B2bDigitalMarketingForSpecialPurposeMachinesSpmPage from '@/pages/B2bDigitalMarketingForSpecialPurposeMachinesSpmPage';
 
 const queryClient = new QueryClient();
 
@@ -580,6 +581,7 @@ function Router() {
             <Route path="/how-can-market-research-generate-more-b2b-opportunities-for-steel-bars-and-rods-companies" component={HowCanMarketResearchGenerateMoreB2bOpportunitiesForSteelBarsAndRodsCompaniesPage} />
             <Route path="/how-can-we-improve-leads-for-power-generation-equipment" component={HowCanWeImproveLeadsForPowerGenerationEquipmentPage} />
             <Route path="/how-can-market-research-generate-more-b2b-opportunities-for-cranes-and-hoists" component={HowCanMarketResearchGenerateMoreB2bOpportunitiesForCranesAndHoistsPage} />
+            <Route path="/b2b-digital-marketing-for-special-purpose-machines-spm" component={B2bDigitalMarketingForSpecialPurposeMachinesSpmPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

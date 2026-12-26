@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-digital-marketing-for-special-purpose-machines-spm",
+    title: "B2B Digital Marketing for Special purpose machines (SPM)",
+    excerpt: "B2B Digital Marketing for Special purpose machines (SPM): reach industrial buyers with journey-based content, search visibility and lead qualification.",
+    date: "2026-12-26",
+    category: "Landing",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-can-market-research-generate-more-b2b-opportunities-for-cranes-and-hoists",
     title: "How Can Market Research Generate More B2B Opportunities for Cranes and hoists",
     excerpt: "How Can Market Research Generate More B2B Opportunities for Cranes and hoists? Find buyers, project signals, qualification criteria, and outreach ideas.",
