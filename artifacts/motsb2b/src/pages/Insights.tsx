@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-can-market-research-generate-more-b2b-opportunities-for-cranes-and-hoists",
+    title: "How Can Market Research Generate More B2B Opportunities for Cranes and hoists",
+    excerpt: "How Can Market Research Generate More B2B Opportunities for Cranes and hoists? Find buyers, project signals, qualification criteria, and outreach ideas.",
+    date: "2026-12-26",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-can-we-improve-leads-for-power-generation-equipment",
     title: "How Can we improve leads for Power generation equipment",
     excerpt: "How Can we improve leads for Power generation equipment: target industrial buyers, choose channels, qualify inquiries and track opportunities.",
