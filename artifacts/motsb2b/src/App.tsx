@@ -268,6 +268,7 @@ import HowCanWeImproveLeadsForPowerGenerationEquipmentPage from '@/pages/HowCanW
 import HowCanMarketResearchGenerateMoreB2bOpportunitiesForCranesAndHoistsPage from '@/pages/HowCanMarketResearchGenerateMoreB2bOpportunitiesForCranesAndHoistsPage';
 import B2bDigitalMarketingForSpecialPurposeMachinesSpmPage from '@/pages/B2bDigitalMarketingForSpecialPurposeMachinesSpmPage';
 import LookingForMoreB2bAppointmentsForYourAgriculturalMachineryIndustriesPage from '@/pages/LookingForMoreB2bAppointmentsForYourAgriculturalMachineryIndustriesPage';
+import PowerfulStrategiesToBoostYourIndustrialOvensAndFurnacesSalesAcrossWorldPage from '@/pages/PowerfulStrategiesToBoostYourIndustrialOvensAndFurnacesSalesAcrossWorldPage';
 
 const queryClient = new QueryClient();
 
@@ -584,6 +585,7 @@ function Router() {
             <Route path="/how-can-market-research-generate-more-b2b-opportunities-for-cranes-and-hoists" component={HowCanMarketResearchGenerateMoreB2bOpportunitiesForCranesAndHoistsPage} />
             <Route path="/b2b-digital-marketing-for-special-purpose-machines-spm" component={B2bDigitalMarketingForSpecialPurposeMachinesSpmPage} />
             <Route path="/looking-for-more-b2b-appointments-for-your-agricultural-machinery-industries" component={LookingForMoreB2bAppointmentsForYourAgriculturalMachineryIndustriesPage} />
+            <Route path="/powerful-strategies-to-boost-your-industrial-ovens-and-furnaces-sales-across-world" component={PowerfulStrategiesToBoostYourIndustrialOvensAndFurnacesSalesAcrossWorldPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

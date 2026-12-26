@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "powerful-strategies-to-boost-your-industrial-ovens-and-furnaces-sales-across-world",
+    title: "Powerful Strategies to Boost your Industrial ovens and furnaces Sales across world",
+    excerpt: "Powerful Strategies to Boost your Industrial ovens and furnaces Sales across world: select markets, assess distributors and qualify leads.",
+    date: "2026-12-26",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "looking-for-more-b2b-appointments-for-your-agricultural-machinery-industries",
     title: "Looking For more b2b appointments for your Agricultural machinery industries",
     excerpt: "Looking For more b2b appointments for your Agricultural machinery industries? Explore buyer targeting, qualification, outreach and meeting metrics.",
