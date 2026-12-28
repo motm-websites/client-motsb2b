@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "lead-generation-strategies-for-surface-treatment-machinery",
+    title: "Lead Generation Strategies for Surface treatment machinery",
+    excerpt: "Lead Generation Strategies for Surface treatment machinery: reach industrial buyers, qualify inquiries, and measure pipeline quality.",
+    date: "2026-12-28",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-can-market-research-generate-more-b2b-opportunities-for-waterjet-cutting-machines",
     title: "How Can Market Research Generate More B2B Opportunities for Waterjet cutting machines",
     excerpt: "How Can Market Research Generate More B2B Opportunities for Waterjet cutting machines: identify buyers, qualify signals, and plan outreach.",
