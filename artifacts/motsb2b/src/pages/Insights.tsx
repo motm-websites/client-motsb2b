@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-digital-marketing-for-edm-and-wire-cut-machines",
+    title: "B2B Digital Marketing for EDM and wire-cut machines",
+    excerpt: "B2B Digital Marketing for EDM and wire-cut machines: reach machine buyers with technical content, targeted campaigns and qualified RFQs.",
+    date: "2026-12-28",
+    category: "Insights",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "powerful-strategies-to-boost-your-industrial-ovens-and-furnaces-sales-across-world",
     title: "Powerful Strategies to Boost your Industrial ovens and furnaces Sales across world",
     excerpt: "Powerful Strategies to Boost your Industrial ovens and furnaces Sales across world: select markets, assess distributors and qualify leads.",
