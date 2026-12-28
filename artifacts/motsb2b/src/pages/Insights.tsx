@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-woodworking-machinery-can-get-domestic-and-international-b2b-appointments",
+    title: "How Woodworking machinery Can Get Domestic and International B2B Appointments",
+    excerpt: "How Woodworking machinery Can Get Domestic and International B2B Appointments: find buyers and distributors, qualify prospects, and follow up.",
+    date: "2026-12-28",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "lead-generation-strategies-for-surface-treatment-machinery",
     title: "Lead Generation Strategies for Surface treatment machinery",
     excerpt: "Lead Generation Strategies for Surface treatment machinery: reach industrial buyers, qualify inquiries, and measure pipeline quality.",
