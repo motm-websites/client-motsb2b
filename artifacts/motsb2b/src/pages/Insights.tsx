@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "powerful-strategies-to-boost-your-construction-machinery-sales-across-world",
+    title: "Powerful Strategies to Boost your Construction machinery Sales across world",
+    excerpt: "Powerful Strategies to Boost your Construction machinery Sales across world: prioritize markets, recruit distributors, generate leads and measure performance.",
+    date: "2026-12-28",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-woodworking-machinery-can-get-domestic-and-international-b2b-appointments",
     title: "How Woodworking machinery Can Get Domestic and International B2B Appointments",
     excerpt: "How Woodworking machinery Can Get Domestic and International B2B Appointments: find buyers and distributors, qualify prospects, and follow up.",

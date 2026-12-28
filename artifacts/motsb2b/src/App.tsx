@@ -273,6 +273,7 @@ import B2bDigitalMarketingForEdmAndWireCutMachinesPage from '@/pages/B2bDigitalM
 import HowCanMarketResearchGenerateMoreB2bOpportunitiesForWaterjetCuttingMachinesPage from '@/pages/HowCanMarketResearchGenerateMoreB2bOpportunitiesForWaterjetCuttingMachinesPage';
 import LeadGenerationStrategiesForSurfaceTreatmentMachineryPage from '@/pages/LeadGenerationStrategiesForSurfaceTreatmentMachineryPage';
 import HowWoodworkingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowWoodworkingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage';
+import PowerfulStrategiesToBoostYourConstructionMachinerySalesAcrossWorldPage from '@/pages/PowerfulStrategiesToBoostYourConstructionMachinerySalesAcrossWorldPage';
 
 const queryClient = new QueryClient();
 
@@ -594,6 +595,7 @@ function Router() {
             <Route path="/how-can-market-research-generate-more-b2b-opportunities-for-waterjet-cutting-machines" component={HowCanMarketResearchGenerateMoreB2bOpportunitiesForWaterjetCuttingMachinesPage} />
             <Route path="/lead-generation-strategies-for-surface-treatment-machinery" component={LeadGenerationStrategiesForSurfaceTreatmentMachineryPage} />
             <Route path="/how-woodworking-machinery-can-get-domestic-and-international-b2b-appointments" component={HowWoodworkingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage} />
+            <Route path="/powerful-strategies-to-boost-your-construction-machinery-sales-across-world" component={PowerfulStrategiesToBoostYourConstructionMachinerySalesAcrossWorldPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
