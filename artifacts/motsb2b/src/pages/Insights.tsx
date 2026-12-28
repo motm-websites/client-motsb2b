@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-can-market-research-generate-more-b2b-opportunities-for-waterjet-cutting-machines",
+    title: "How Can Market Research Generate More B2B Opportunities for Waterjet cutting machines",
+    excerpt: "How Can Market Research Generate More B2B Opportunities for Waterjet cutting machines: identify buyers, qualify signals, and plan outreach.",
+    date: "2026-12-28",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "b2b-digital-marketing-for-edm-and-wire-cut-machines",
     title: "B2B Digital Marketing for EDM and wire-cut machines",
     excerpt: "B2B Digital Marketing for EDM and wire-cut machines: reach machine buyers with technical content, targeted campaigns and qualified RFQs.",

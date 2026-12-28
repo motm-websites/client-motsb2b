@@ -270,6 +270,7 @@ import B2bDigitalMarketingForSpecialPurposeMachinesSpmPage from '@/pages/B2bDigi
 import LookingForMoreB2bAppointmentsForYourAgriculturalMachineryIndustriesPage from '@/pages/LookingForMoreB2bAppointmentsForYourAgriculturalMachineryIndustriesPage';
 import PowerfulStrategiesToBoostYourIndustrialOvensAndFurnacesSalesAcrossWorldPage from '@/pages/PowerfulStrategiesToBoostYourIndustrialOvensAndFurnacesSalesAcrossWorldPage';
 import B2bDigitalMarketingForEdmAndWireCutMachinesPage from '@/pages/B2bDigitalMarketingForEdmAndWireCutMachinesPage';
+import HowCanMarketResearchGenerateMoreB2bOpportunitiesForWaterjetCuttingMachinesPage from '@/pages/HowCanMarketResearchGenerateMoreB2bOpportunitiesForWaterjetCuttingMachinesPage';
 
 const queryClient = new QueryClient();
 
@@ -588,6 +589,7 @@ function Router() {
             <Route path="/looking-for-more-b2b-appointments-for-your-agricultural-machinery-industries" component={LookingForMoreB2bAppointmentsForYourAgriculturalMachineryIndustriesPage} />
             <Route path="/powerful-strategies-to-boost-your-industrial-ovens-and-furnaces-sales-across-world" component={PowerfulStrategiesToBoostYourIndustrialOvensAndFurnacesSalesAcrossWorldPage} />
             <Route path="/b2b-digital-marketing-for-edm-and-wire-cut-machines" component={B2bDigitalMarketingForEdmAndWireCutMachinesPage} />
+            <Route path="/how-can-market-research-generate-more-b2b-opportunities-for-waterjet-cutting-machines" component={HowCanMarketResearchGenerateMoreB2bOpportunitiesForWaterjetCuttingMachinesPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>
