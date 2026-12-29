@@ -98,7 +98,8 @@ export function Footer() {
         aria-hidden="true"
       />
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-10">
+      {/* pb-36 keeps the bottom bar clear of the floating buttons in Layout */}
+      <div className="relative max-w-7xl mx-auto px-6 pt-16 pb-36">
 
         {/* ── Main grid ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr] gap-10 lg:gap-8 mb-14">
