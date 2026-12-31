@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-can-market-research-generate-more-b2b-opportunities-for-printing-and-converting-machinery",
+    title: "How Can Market Research Generate More B2B Opportunities for Printing and converting machinery",
+    excerpt: "How Can Market Research Generate More B2B Opportunities for Printing and converting machinery: Segment buyers, spot signals, and prioritize outreach.",
+    date: "2026-12-31",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "powerful-strategies-to-boost-your-construction-machinery-sales-across-world",
     title: "Powerful Strategies to Boost your Construction machinery Sales across world",
     excerpt: "Powerful Strategies to Boost your Construction machinery Sales across world: prioritize markets, recruit distributors, generate leads and measure performance.",
