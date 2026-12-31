@@ -276,6 +276,7 @@ import HowWoodworkingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage 
 import PowerfulStrategiesToBoostYourConstructionMachinerySalesAcrossWorldPage from '@/pages/PowerfulStrategiesToBoostYourConstructionMachinerySalesAcrossWorldPage';
 import HowCanMarketResearchGenerateMoreB2bOpportunitiesForPrintingAndConvertingMachineryPage from '@/pages/HowCanMarketResearchGenerateMoreB2bOpportunitiesForPrintingAndConvertingMachineryPage';
 import LeadGenerationStrategiesForCompressorsAndCompressedAirEquipmentPage from '@/pages/LeadGenerationStrategiesForCompressorsAndCompressedAirEquipmentPage';
+import PowerfulStrategiesToBoostYourRubberProcessingMachinerySalesAcrossWorldPage from '@/pages/PowerfulStrategiesToBoostYourRubberProcessingMachinerySalesAcrossWorldPage';
 
 const queryClient = new QueryClient();
 
@@ -600,6 +601,7 @@ function Router() {
             <Route path="/powerful-strategies-to-boost-your-construction-machinery-sales-across-world" component={PowerfulStrategiesToBoostYourConstructionMachinerySalesAcrossWorldPage} />
             <Route path="/how-can-market-research-generate-more-b2b-opportunities-for-printing-and-converting-machinery" component={HowCanMarketResearchGenerateMoreB2bOpportunitiesForPrintingAndConvertingMachineryPage} />
             <Route path="/lead-generation-strategies-for-compressors-and-compressed-air-equipment" component={LeadGenerationStrategiesForCompressorsAndCompressedAirEquipmentPage} />
+            <Route path="/powerful-strategies-to-boost-your-rubber-processing-machinery-sales-across-world" component={PowerfulStrategiesToBoostYourRubberProcessingMachinerySalesAcrossWorldPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

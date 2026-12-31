@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "powerful-strategies-to-boost-your-rubber-processing-machinery-sales-across-world",
+    title: "Powerful Strategies to Boost your Rubber processing machinery Sales across world",
+    excerpt: "Powerful Strategies to Boost your Rubber processing machinery Sales across world: choose markets, find buyers and build distributor support.",
+    date: "2026-12-31",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "lead-generation-strategies-for-compressors-and-compressed-air-equipment",
     title: "Lead Generation Strategies for Compressors and compressed air equipment",
     excerpt: "Lead Generation Strategies for Compressors and compressed air equipment: reach industrial buyers with content, search, outreach and qualification.",
