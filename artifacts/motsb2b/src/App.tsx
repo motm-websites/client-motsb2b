@@ -277,6 +277,7 @@ import PowerfulStrategiesToBoostYourConstructionMachinerySalesAcrossWorldPage fr
 import HowCanMarketResearchGenerateMoreB2bOpportunitiesForPrintingAndConvertingMachineryPage from '@/pages/HowCanMarketResearchGenerateMoreB2bOpportunitiesForPrintingAndConvertingMachineryPage';
 import LeadGenerationStrategiesForCompressorsAndCompressedAirEquipmentPage from '@/pages/LeadGenerationStrategiesForCompressorsAndCompressedAirEquipmentPage';
 import PowerfulStrategiesToBoostYourRubberProcessingMachinerySalesAcrossWorldPage from '@/pages/PowerfulStrategiesToBoostYourRubberProcessingMachinerySalesAcrossWorldPage';
+import HowMiningAndQuarryingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowMiningAndQuarryingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage';
 
 const queryClient = new QueryClient();
 
@@ -602,6 +603,7 @@ function Router() {
             <Route path="/how-can-market-research-generate-more-b2b-opportunities-for-printing-and-converting-machinery" component={HowCanMarketResearchGenerateMoreB2bOpportunitiesForPrintingAndConvertingMachineryPage} />
             <Route path="/lead-generation-strategies-for-compressors-and-compressed-air-equipment" component={LeadGenerationStrategiesForCompressorsAndCompressedAirEquipmentPage} />
             <Route path="/powerful-strategies-to-boost-your-rubber-processing-machinery-sales-across-world" component={PowerfulStrategiesToBoostYourRubberProcessingMachinerySalesAcrossWorldPage} />
+            <Route path="/how-mining-and-quarrying-machinery-can-get-domestic-and-international-b2b-appointments" component={HowMiningAndQuarryingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

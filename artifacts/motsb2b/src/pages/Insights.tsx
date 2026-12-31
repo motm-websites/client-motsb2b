@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "how-mining-and-quarrying-machinery-can-get-domestic-and-international-b2b-appointments",
+    title: "How Mining and quarrying machinery Can Get Domestic and International B2B Appointments",
+    excerpt: "How Mining and quarrying machinery Can Get Domestic and International B2B Appointments: find buyers, plan outreach and qualify meetings.",
+    date: "2026-12-31",
+    category: "Guide",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "powerful-strategies-to-boost-your-rubber-processing-machinery-sales-across-world",
     title: "Powerful Strategies to Boost your Rubber processing machinery Sales across world",
     excerpt: "Powerful Strategies to Boost your Rubber processing machinery Sales across world: choose markets, find buyers and build distributor support.",
