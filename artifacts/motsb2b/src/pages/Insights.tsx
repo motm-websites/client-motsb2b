@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "lead-generation-strategies-for-compressors-and-compressed-air-equipment",
+    title: "Lead Generation Strategies for Compressors and compressed air equipment",
+    excerpt: "Lead Generation Strategies for Compressors and compressed air equipment: reach industrial buyers with content, search, outreach and qualification.",
+    date: "2026-12-31",
+    category: "Guide",
+    readTime: "6 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-can-market-research-generate-more-b2b-opportunities-for-printing-and-converting-machinery",
     title: "How Can Market Research Generate More B2B Opportunities for Printing and converting machinery",
     excerpt: "How Can Market Research Generate More B2B Opportunities for Printing and converting machinery: Segment buyers, spot signals, and prioritize outreach.",
