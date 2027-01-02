@@ -22,6 +22,7 @@ import { createElement as h, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Router } from "wouter";
+import { ContactForm } from "@/components/ContactForm";
 import { Navbar } from "@/components/layout/Navbar";
 import { ContactModalProvider, useContactModal } from "@/hooks/useContactModal";
 
@@ -47,6 +48,10 @@ flushSync(() =>
   createRoot(host).render(h(Router, { aroundNav }, h(ContactModalProvider, null, h(Header)))),
 );
 oldNav.remove();
+
+// Opt-in per page: only pages with this placeholder get the inline contact form.
+const formHost = document.querySelector("[data-contact-form]");
+if (formHost) createRoot(formHost).render(h(ContactForm));
 `;
 const { output } = await build({
   configFile: join(__dirname, "..", "vite.config.ts"),
