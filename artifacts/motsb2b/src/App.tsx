@@ -278,6 +278,7 @@ import HowCanMarketResearchGenerateMoreB2bOpportunitiesForPrintingAndConvertingM
 import LeadGenerationStrategiesForCompressorsAndCompressedAirEquipmentPage from '@/pages/LeadGenerationStrategiesForCompressorsAndCompressedAirEquipmentPage';
 import PowerfulStrategiesToBoostYourRubberProcessingMachinerySalesAcrossWorldPage from '@/pages/PowerfulStrategiesToBoostYourRubberProcessingMachinerySalesAcrossWorldPage';
 import HowMiningAndQuarryingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage from '@/pages/HowMiningAndQuarryingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage';
+import B2bDigitalMarketingForBoilersAndSteamGenerationEquipmentPage from '@/pages/B2bDigitalMarketingForBoilersAndSteamGenerationEquipmentPage';
 
 const queryClient = new QueryClient();
 
@@ -604,6 +605,7 @@ function Router() {
             <Route path="/lead-generation-strategies-for-compressors-and-compressed-air-equipment" component={LeadGenerationStrategiesForCompressorsAndCompressedAirEquipmentPage} />
             <Route path="/powerful-strategies-to-boost-your-rubber-processing-machinery-sales-across-world" component={PowerfulStrategiesToBoostYourRubberProcessingMachinerySalesAcrossWorldPage} />
             <Route path="/how-mining-and-quarrying-machinery-can-get-domestic-and-international-b2b-appointments" component={HowMiningAndQuarryingMachineryCanGetDomesticAndInternationalB2bAppointmentsPage} />
+            <Route path="/b2b-digital-marketing-for-boilers-and-steam-generation-equipment" component={B2bDigitalMarketingForBoilersAndSteamGenerationEquipmentPage} />
             <Route>
               <PageTransition locationKey="not-found"><NotFound /></PageTransition>
             </Route>

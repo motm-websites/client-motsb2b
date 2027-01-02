@@ -28,6 +28,16 @@ type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "b2b-digital-marketing-for-boilers-and-steam-generation-equipment",
+    title: "B2B Digital Marketing for Boilers and steam generation equipment",
+    excerpt: "B2B Digital Marketing for Boilers and steam generation equipment: reach industrial buyers, qualify inquiries and improve sales handoff.",
+    date: "2027-01-02",
+    category: "Landing",
+    readTime: "5 min",
+    icon: TrendingDown,
+    image: images,
+  },
+  {
     slug: "how-mining-and-quarrying-machinery-can-get-domestic-and-international-b2b-appointments",
     title: "How Mining and quarrying machinery Can Get Domestic and International B2B Appointments",
     excerpt: "How Mining and quarrying machinery Can Get Domestic and International B2B Appointments: find buyers, plan outreach and qualify meetings.",
